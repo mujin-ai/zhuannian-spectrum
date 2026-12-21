@@ -8,6 +8,16 @@
 
 网页版免安装，由你手动点选。色光只在体验网页里显示，不读取聊天。自己写的词和选的照片只在本页使用。去飞书时，只有你选中的建议和主动勾选的颜色会带入链接，在飞书确认提交后才会送达。
 
+## 一起选标志
+
+**[转一转，选一款你愿意每天看见的配色](https://mujin-ai.github.io/zhuannian-spectrum/mark.html)**
+
+[![同一个九色缠绕标志，左边是明彩，右边是灰调。点图进入标志共创。](mark-colors.png)](https://mujin-ai.github.io/zhuannian-spectrum/mark.html)
+
+两款可以放大、转动、换底色。也可以选「想随时切换」「两款都不合适」或「还没想好」。选中明彩或灰调后，可以在体验页的左上角试用这一款。
+
+选择只供预览。点「去飞书确认提交」会把这一项带到共创表第 5 题。想说说理由，可以另起一行写。其他题都可跳过，最后在飞书点「提交」才会送达。只做内部整理，不公开个人答复。
+
 ## 在对话里，它会是什么样子？
 
 [看 53 秒演示](https://icnctq2bi1yo.feishu.cn/file/WvL2b3vcHoi1TlxTQuHcJyAQnde)　·　[匿名留一个词、一种颜色或一幅画](https://icnctq2bi1yo.feishu.cn/share/base/form/shrcnG7jfFpeuwwWsikvFTQBzSc)　·　[看 17 种色样](#你的颜色可以在色谱之外)
