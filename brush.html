@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>轻轻添一笔｜转念色谱</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="一句日常话，一圈色光，一张随手就能画的纸。照自己的心意，试着给喜欢的事留一点今天。">
+<meta name="description" content="说一句日常话，看看屏幕亮起什么颜色。你最清楚，那是不是你此刻的感受。">
 <meta property="og:title" content="轻轻添一笔｜转念色谱">
-<meta property="og:description" content="换个颜色，看看它在说什么心情。画一笔，给自己一点掌声。">
-<meta property="og:url" content="https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=2">
+<meta property="og:description" content="不用先选颜色。说说刚刚发生的事，看看屏幕怎么回应。">
+<meta property="og:url" content="https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23225c53'/%3E%3Cpath d='M10 32V21a12 12 0 0 1 24 0M17 32V21a5 5 0 0 1 10 0v8' fill='none' stroke='ivory' stroke-width='4'/%3E%3Ccircle cx='34' cy='30' r='3' fill='orange'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
 :root{--ink:#183e3b;--muted:#526866;--paper:#faf8f1;--teal:#195c53;--line:#c5d1c9;--song:"Songti SC",STSong,"Noto Serif SC","Source Han Serif SC",SimSun,serif;--tint:#41698b}
@@ -474,6 +474,71 @@ body.quick.lit #entryLine{margin:5px 0 0;font-size:clamp(15px,1.4vw,19px);line-h
 #movieBar button{min-height:44px}
 @media(max-width:365px){#tones i{width:12px;height:12px}#tones small{font-size:12px}}
 
+#entryTitle{font-size:clamp(26px,3vw,44px);overflow-wrap:anywhere;text-wrap:balance}
+#entry .entryHands{width:min(100%,430px)}
+#sayBox label{display:block;font-size:clamp(15px,1.24vw,18px);color:#375b56;margin-bottom:8px}
+#sayText,#ownFeeling{width:100%;display:block;resize:none;border:1px solid #89aaa2;border-radius:16px;padding:12px 16px;background:#fffefb;color:var(--ink);font:inherit;font-size:18px;line-height:1.5;margin:0 0 12px;box-shadow:0 4px 15px #184e4410}
+#sayText::placeholder,#ownFeeling::placeholder{color:#6b7c76;opacity:1}
+#sayText:focus,#ownFeeling:focus{outline:2px solid #166354;outline-offset:1px}
+#sayHint{line-height:1.48;color:#7e481d;font-weight:600;font-size:16px;margin-bottom:10px}
+#sayStart{text-align:center}
+#sayPrivacy{font-size:14px;line-height:1.5;color:#4d6561;text-wrap:balance}
+#saySample{font-size:16px;margin:4px 0}
+#adjustSay{display:flex;align-items:center;justify-content:space-around;gap:6px;width:100%;margin-bottom:8px}
+#adjustSay button{flex:1;font-size:16px;text-decoration:none;border:1px solid #395b551f;background:#fffdf4cc;min-height:44px;border-radius:22px}
+#adjustSay button[aria-expanded=true]{background:#204f49;color:white}
+#entryMeaning{overflow-wrap:anywhere;text-wrap:balance}
+#entryMeaning:before{flex:none}
+#entryLine{color:#314f4b}
+#altWords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#altWords button{font-size:17px;padding:6px 3px;background:white;border:1px solid var(--line)}
+#chooseFeeling label{font-size:15px;display:block;margin:8px 0}
+#chooseFeeling #applyWord,#unsure{width:100%}
+#unsure{margin-top:8px}
+@media(max-width:800px){
+ body.quick main{padding:12px 0 max(15px,env(safe-area-inset-bottom))}
+ body.quick #entry{gap:clamp(10px,2.3svh,20px)}
+ body.quick #entryTitle{font-size:clamp(22px,7.05vw,33px);letter-spacing:0}
+ body.quick #entryMeaning{margin-top:5px}
+ body.quick #entryLine{font-size:clamp(14px,4.1vw,17px)}
+ #entry .entryHands{width:100%}
+ #sayBox label{font-size:clamp(14px,4.05vw,17px)}
+ #sayText{padding:10px 14px;line-height:1.4;font-size:17px;margin-bottom:10px}
+ body[data-moment=start] #morning{max-width:44svh}
+ body[data-moment=draw] #morning{max-width:48svh}
+ body[data-moment=done] #morning{max-width:35svh}
+ #adjustSay{margin-bottom:8px}
+ #entrySwatches{margin-bottom:8px}
+ #sayPrivacy{font-size:clamp(13px,3.65vw,15px)}
+}
+@media(max-height:590px) and (max-width:800px){
+ body.quick #entry{gap:8px}
+ body.quick main{padding:9px 0}
+ body[data-moment=start] #morning{max-width:35svh}
+ body[data-moment=draw] #morning{max-width:41svh}
+ body[data-moment=done] #morning{max-width:30svh}
+ #sayText{padding:8px 12px;line-height:1.34;margin-bottom:8px}
+ #sayBox label{margin-bottom:6px}
+ #saySample{margin:0}
+ #adjustSay{margin-bottom:6px}
+ #adjustSay button{font-size:15px}
+}
+@media(max-height:460px) and (orientation:landscape) and (min-width:555px){
+ body.quick #entry{gap:5px 15px}
+ body.quick #entryTitle{font-size:21px}
+ body.quick #entryLine{font-size:14px}
+ body.quick main{padding:3px 0}
+ #sayText{font-size:16px;line-height:1.25;margin-bottom:6px;padding:6px 10px}
+ #sayBox label,#sayPrivacy,#sayHint{font-size:13px;line-height:1.3;margin-bottom:4px}
+ #saySample{margin:0}
+ body.quick #entry .solid{min-height:44px}
+ body.quick #morning{max-width:88svh}
+ body.quick #adjustSay button{font-size:14px}
+ body.quick #entryMeaning{margin-top:2px}
+ body[data-moment=done] .commentTiny{display:none}
+ body.quick #entrySwatches{margin-bottom:4px}
+}
+
 </style>
 </head>
 <body class="quick">
@@ -484,19 +549,33 @@ body.quick.lit #entryLine{margin:5px 0 0;font-size:clamp(15px,1.4vw,19px);line-h
   <nav><button id="full" class="outline" hidden>全屏体验</button><button id="reset" hidden>收起色光</button><button class="feedback outline"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-8 8c-2 0-3.1-.55-4.1-1L3 20l1.4-5a8.5 8.5 0 1 1 15.6-3z"/><path d="M8 10h8M8 14h5"/></svg>提建议</button></nav>
 </header>
 <main>
-<section id="entry" aria-label="给今天留一笔">
+<section id="entry" aria-label="说一句话，看看屏幕怎么回应">
   <div class="entryText">
-    <h1 id="entryTitle" tabindex="-1">等忙完这一阵，<br>我再画画吧。</h1>
+    <h1 id="entryTitle" tabindex="-1">这会儿，想说点什么？</h1>
     <p id="entryMeaning" aria-live="polite" hidden></p>
     <p id="entryLine" hidden></p>
   </div>
   <div id="morning">
     <img id="sapling" width="980" height="700" alt="石缝中长出两片绿叶，阳光正从山间照来。">
-    <canvas id="gold" width="1470" height="1050" aria-label="在新芽旁画一笔，也可按下方按钮自动添一笔"></canvas>
+    <canvas id="gold" width="1470" height="1050" aria-label="在画面里添一笔，也可按下方按钮自动添一笔"></canvas>
   </div>
   <div class="entryHands">
+    <div id="sayBox">
+      <label for="sayText">可以打字，也可以用键盘上的麦克风说。</label>
+      <textarea id="sayText" aria-describedby="sayPrivacy" maxlength="420" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" enterkeyhint="send" placeholder="比如，怎么又轮到我了？"></textarea>
+      <p id="sayHint" role="status" hidden></p>
+    </div>
     <div id="entrySwatches" role="group" aria-label="换个颜色" hidden></div>
     <button id="entryBegin" class="solid">看看屏幕怎么回应 <span aria-hidden="true">→</span></button>
+    <div id="sayStart">
+      <button id="saySample" class="link">用一句例子试试</button>
+      <p id="sayPrivacy">本页只按中文词句提示，不上传、不保存原话。</p>
+    </div>
+    <div id="adjustSay" hidden>
+      <button id="sayAgain" class="link">再说一句</button>
+      <button id="sayChange" aria-haspopup="dialog" class="link">换个词</button>
+      <button id="adjustHue" aria-controls="entrySwatches" aria-expanded="false" class="link">换颜色</button>
+    </div>
     <button id="entryDraw" class="solid" hidden>轻轻添一笔</button>
     <section id="entryFinish" hidden>
       <button class="solid" id="entryApplaud">为这一笔喝彩 <span aria-hidden="true">✧</span></button>
@@ -574,6 +653,15 @@ body.quick.lit #entryLine{margin:5px 0 0;font-size:clamp(15px,1.4vw,19px);line-h
   <p><a href="./index.html">自由试色</a><button id="shareBtn" class="link">分享体验</button><button class="link" id="help">怎么玩</button></p>
   <p><a href="./mark.html">一起选标志</a><button class="link" id="credits">素材致谢</button></p>
 </footer>
+<dialog id="chooseFeeling" aria-labelledby="feelTitle">
+    <h2 id="feelTitle">怎样说更贴切？</h2>
+    <p>选一个更像你的词，或者用自己的话。</p>
+    <div id="altWords"></div>
+    <label for="ownFeeling">你的词</label>
+    <input id="ownFeeling" type="text" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="写下自己的感受">
+    <button id="applyWord" class="solid">就用这个词</button>
+    <button class="link" id="unsure">还说不清，先收起色光</button>
+</dialog>
 <dialog id="colors" aria-labelledby="colorsTitle">
   <h2 id="colorsTitle">哪种颜色更像你的心情？</h2>
   <p class="hueNote">这里给每种颜色配了一种感受。你也可以有自己的理解。</p><div id="tones"></div>
@@ -612,9 +700,9 @@ body.quick.lit #entryLine{margin:5px 0 0;font-size:clamp(15px,1.4vw,19px);line-h
 <dialog id="share" aria-labelledby="shareTitle">
   <h2 id="shareTitle">把体验分享给朋友</h2>
   <p>二维码和网址只打开初始页面，不含你的选择、画作或文字。</p>
-  <img id="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqCAAAAADuBlLmAAAAOGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAACoAIABAAAAAEAAAHqoAMABAAAAAEAAAHqAAAAAN0DpLIAAA9BSURBVHgB7Z3Lrly3DgXt4P7/L9/MUhNiQYJ0+jSpyojga5OrognRtv/+/4//vaHAP2+s6ZZ//oj6mf8LRC3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUVy3qZxR4ZlFftaifUeCZRX3Von5GgWcW9VWL+hkFnlnUV/0M6v+dbPr3pPi/Wv5VTvqt+v5r8ocKfJXFN4iu1lKBRb/chTxq9638jdzPV531GRQV9SCYeRVRZ30GRUU9CGZeRdRZn0FRUQ+CmVcRddZnUFTUg2DmVUSd9RkUPbqWocP+FSdfj4hWnfGRh0WU+SprNa+qzb48y/536Ze/m6O+6qzPoKioB8HMq4g66zMoKupBMPMqos76DIqKehDMvIqosz6DoqIeBDOvIuqsz6DopWsZiuTLTr4UEa264CMPiwkqq6rNvqpL/hr9qtrKlyvy16p+2eerzvoMiop6EMy8iqizPoOioh4EM68i6qzPoKioB8HMq4g66zMoKupBMPMqos76DIpev5b9nDb5esTlaTWPSanFR5cqio88aoni+33LV/37DD40gag/JPTvf0bUv8/gQxOI+kNC//5nRP37DD40gag/JPTvf0bUv8/gQxOI+kNC//5nRP37DD40wZdey7hBVZcnopVKVQV5VS0VVZTayqpq97tUnW/7fNW3Ff3afqL+WjS3BxP1bUW/tp+ovxbN7cFEfVvRr+0n6q9Fc3swUd9W9Gv7ifpr0dweTNS3Ff3aftevZXcuRdUNKmtYfbfqgo9+1OZoVYEPiy50JoqVo+TdsXzVd3Rs0EXUDSDdGVHUd3Rs0EXUDSDdGVHUd3Rs0EXUDSDdGVHUd3Rs0EXUDSDdGVHUd3Rs0OXStYz70MnOdOGOdOLLs6x+gy6rs1BRWXSpoj/n81X/nLZf1lnUXwbk58YR9c9p+2WdRf1lQH5uHFH/nLZf1lnUXwbk58YR9c9p+2WdRf1lQH5uHFH/nLZf1vnoWsa96c5WVb/Kx9e4POU8Kior1/KNXLuaV3X5hM9X/QmVv+Ibov4KDJ8YQtSfUPkrviHqr8DwiSFE/QmVv+Ibov4KDJ8YQtSfUPkrviHqr8DwiSFE/QmVv+IbR9cyNuBSlC9PVQU+rNUu5DFB1YXoakXuQr8qDx95fJdotqglb78Ltb5qtBhuiXo4YNYTNVoMt0Q9HDDriRothluiHg6Y9USNFsMtUQ8HzHqiRovh1qVrWaVSde0hj7sPeZWPCqzVvKoCHxb9Kh/zEcWiljx85GGRhw+LWiyiJ5av+kS9VrWiboXrZFhRn6jXqlbUrXCdDCvqE/Va1Yq6Fa6TYUV9ol6rWlG3wnUyrKhP1GtV+/fkJsPdJ3chr9Kmqq0qqjz6UUFe5aMCizx8WPTDd6fiTmemypavOuszKCrqQTDzKqLO+gyKinoQzLyKqLM+g6KiHgQzryLqrM+gqKgHwcyriDrrMyh6/bdl1R2JqxBRfJWaRKkgDx95OUoFeVVt5aOWKBZROuMjj2hlVRX4qop9n696X7OmFaJuCm5/bFHva9a0QtRNwe2PLep9zZpWiLopuP2xRb2vWdMKUTcFtz+2qPc1a1pxdC1bvQWhDRXVLYjoagV52ao65wqi1DIzPiwqyMO3b9H5Tj9f9T6DphWibgpuf2xR72vWtELUTcHtjy3qfc2aVoi6Kbj9sUW9r1nTClE3Bbc/tqj3NWta8YN/EjPfeKpbUOVD1yqKjzy+SxQfeVjk4asqqryqgjy6ZF/uQvTE8lWfqNeqVtStcJ0MK+oT9VrViroVrpNhRX2iXqtaUbfCdTKsqE/Ua1Ur6la4ToYV9Yl6rWqPflvGplyF8OX7EBVV3moX8uhX+fgG0VWL2uobRKt+VRRf7pej1deyz1ed9RkUFfUgmHkVUWd9BkVFPQhmXkXUWZ9BUVEPgplXEXXWZ1BU1INg5lVEnfUZFL10LeMChDZce4hWPirIw1dZq13Iw6q+sRplFrpQSxQrR6suuYLO+5avel+zphWibgpuf2xR72vWtELUTcHtjy3qfc2aVoi6Kbj9sUW9r1nTClE3Bbc/tqj3NWtacelaVm1f3YIqH7U5Sh4WtyVqiVbWagX9qorKx9eI4sPa75z70Tlbvuqsz6CoqAfBzKuIOuszKCrqQTDzKqLO+gyKinoQzLyKqLM+g6KiHgQzryLqrM+g6PW/t4zLDlehO3rlzkTz15iKisq32oU8+uHDqr6Bjzy6VFHy9i1f9b5mTStE3RTc/tii3tesaYWom4LbH1vU+5o1rRB1U3D7Y4t6X7OmFaJuCm5/bFHva9a04uhaxs7cePBhcffJeVUFvsqq+vG11Qryqtr8jSpKP6yqM1Es+lFR+ahYtXzVq0q1zxN1e4SrC4h6Van2eaJuj3B1AVGvKtU+T9TtEa4uIOpVpdrnibo9wtUFRL2qVPu8oz+JyRUHHbjx4KusKo9+WDlvP7o6C3nVN4hiVXnsgZUrqi5UnFi+6hP1WtWKuhWuk2FFfaJeq1pRt8J1MqyoT9RrVSvqVrhOhhX1iXqtakXdCtfJsKI+Ua9V7dG1LF92uA+Rh0UUvYjiw6KCPHzkYRGlguiqRZfVitW81c4n0zOLrxothluiHg6Y9USNFsMtUQ8HzHqiRovhlqiHA2Y9UaPFcEvUwwGznqjRYrh1dC2rtDm5AFHLfQhf9TXyqig+ulQVRKmorKqWvKpLVZHziFa1fG3f8lXva9a0QtRNwe2PLep9zZpWiLopuP2xRb2vWdMKUTcFtz+2qPc1a1oh6qbg9scW9b5mTSuOrmWrlx3yskon9yG+kbtUebkiz0w/8qp+5FXRO7V0qSxfdaXKSJ+oR2KtlhJ1pcpIn6hHYq2WEnWlykifqEdirZYSdaXKSJ+oR2KtlhJ1pcpI39Hf8s8FqNKmugpRUUXpUuXhI2/fyt/d70cF8/GNOz6+QWd8q5avelWp9nmibo9wdQFRryrVPk/U7RGuLiDqVaXa54m6PcLVBUS9qlT7PFG3R7i6gKhXlWqfd3Qtq7a/cx/KVyG+wQRVRZVHRWWtdqny6Md3yat8uYLoHctXfUfHBl1E3QDSnRFFfUfHBl1E3QDSnRFFfUfHBl1E3QDSnRFFfUfHBl1E3QDSnRFFfUfHBl1+8E9iVvehypdVqiq4QVGb84hSsW/xXfplH9/IeUSpqL5BdN/yVe9r1rRC1E3B7Y8t6n3NmlaIuim4/bFFva9Z0wpRNwW3P7ao9zVrWiHqpuD2xxb1vmZNK45+W3Zyz6EW5bgZET3x0bmy6FxFV31MSkXVmTyi+KjNFrU5r4r6qitVRvpEPRJrtZSoK1VG+kQ9Emu1lKgrVUb6RD0Sa7WUqCtVRvpEPRJrtZSoK1VG+o5+W5YVqW5BXHuw6EIFUXyredRSsW/xXfpVPqJ8gzx8VR7RyqKi6ldVZJ+vOuszKCrqQTDzKqLO+gyKinoQzLyKqLM+g6KiHgQzryLqrM+gqKgHwcyriDrrMyh6/bdlXHb2rz1UZIWrb6xWVHnVd/lGVVH56HKnln7V1/Z9vup9zZpWiLopuP2xRb2vWdMKUTcFtz+2qPc1a1oh6qbg9scW9b5mTStE3RTc/tii3tesacXRb8uqe86qr9IrX5mqzlWXykdt/kaOrnZhAirwYfE1rFxB7b7lq97XrGmFqJuC2x9b1PuaNa0QdVNw+2OLel+zphWibgpuf2xR72vWtELUTcHtjy3qfc2aVhxdy7jxnGx/+z7EVLnzapR+bJlrycOiS66t8iofnVctX/WqUu3zRN0e4eoCol5Vqn2eqNsjXF1A1KtKtc8TdXuEqwuIelWp9nmibo9wdQFRryrVPu/oWsb2+QJEHhYXIHy3u1Tf4GtE+S5WFaW2sqioonSuovjIy/2oWLV81atKtc8TdXuEqwuIelWp9nmibo9wdQFRryrVPk/U7RGuLiDqVaXa54m6PcLVBUS9qlT7vEvXMnTINx5uQVRUVtVltbbqt++rvlZNlTuvVvC1qoJo/lqO+qqzPoOioh4EM68i6qzPoKioB8HMq4g66zMoKupBMPMqos76DIqKehDMvIqosz6DotevZXe04T7E9Qir+kZVQR5RfFh0rvJWo/TDot9ql6qCfieWr/pEvVa1om6F62RYUZ+o16pW1K1wnQwr6hP1WtWKuhWuk2FFfaJeq1pRt8J1MqyoT9RrVful1zJuS1lNbktVHlH64aMCH3lVFB9WVbvvox8T5C5UrFq+6lWl2ueJuj3C1QVEvapU+zxRt0e4uoCoV5Vqnyfq9ghXFxD1qlLt80TdHuHqAqJeVap93vVrGTeefW24FFW1VWcqVqNU8A1qsao8Kior19Iv5xGtvnHi81WfqNeqVtStcJ0MK+oT9VrViroVrpNhRX2iXqtaUbfCdTKsqE/Ua1Ur6la4ToYV9Yl6rWovXcu4BZ1sX12K6IxFHlYVZZYqig+Lfli5C9F9i28wwX6X1Qpf9apS7fNE3R7h6gKiXlWqfZ6o2yNcXUDUq0q1zxN1e4SrC4h6Van2eaJuj3B1AVGvKtU+7y8Xm/a7uEBUwFcd5ZkUFPUkmnEXUUd5JgVFPYlm3EXUUZ5JQVFPohl3EXWUZ1JQ1JNoxl1EHeWZFBT1JJpxF1FHeSYFRT2JZtxF1FGeSUFRT6IZdxF1lGdSUNSTaMZdRB3lmRQU9SSacRdRR3kmBUU9iWbcRdRRnklBUU+iGXcRdZRnUlDUk2jGXUQd5ZkUFPUkmnEXUUd5JgVFPYlm3EXUUZ5JQVFPohl3EXWUZ1JQ1JNoxl1EHeWZFBT1JJpxF1FHeSYFRT2JZtxF1FGeSUFRT6IZdxF1lGdSUNSTaMZdRB3lmRQU9SSacRdRR3kmBUU9iWbcRdRRnklBUU+iGXcRdZRnUlDUk2jGXUQd5ZkUFPUkmnEXUUd5JgVFPYlm3EXUUZ5JQVFPohl3EXWUZ1JQ1JNoxl1EHeWZFBT1JJpxF1FHeSYF/wWxLFToswGbYAAAAABJRU5ErkJggg==" width="232" height="232" alt="轻轻添一笔手机体验二维码">
-  <p class="url">https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=2</p>
-  <a class="outline" href="data:image/png;base64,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" download="轻轻添一笔·手机体验.png">保存本页二维码</a>
+  <img id="qr" src="data:image/png;base64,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" width="232" height="232" alt="轻轻添一笔手机体验二维码">
+  <p class="url">https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=3</p>
+  <a class="outline" href="data:image/png;base64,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" download="轻轻添一笔·手机体验.png">保存本页二维码</a>
   <button id="systemShare" class="solid" hidden>选择分享方式</button>
   <p id="shareHint" role="status">也可以直接选取上面的网址分享。</p>
 </dialog>
@@ -1518,7 +1606,7 @@ $('quiet').onclick = () => finish(false);
 $('replay').onclick = watch;
 $('skip').onclick = () => endFilm();
 
-const publicLink='https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=2';
+const publicLink='https://mujin-ai.github.io/zhuannian-spectrum/brush.html?v=3';
 $('shareBtn').onclick=()=>openPanel('share');
 $('systemShare').hidden=!navigator.share;
 $('systemShare').onclick=async()=>{
@@ -1558,19 +1646,123 @@ $('suggestions').addEventListener('close',forget);
 $('help').onclick=()=>openPanel('guide');
 $('credits').onclick=()=>openPanel('about');
 openStory(false);forget();
-// The quick path is independent of any user profile and never reads previous answers.
+// This is a small, explainable Chinese phrase matcher. All outputs are fixed wording.
+// There is no storage, network, microphone, history or diagnosis.
+const inferMood=(()=>{
+ const direct=[
+  [7,'想静一静',/想静静|想静一静|想安静一会|想一个人(待|呆|静|坐)|想自己(待|呆)一会/],
+  [4,'委屈',/明明不是.{0,7}意思|为什么.{0,4}不听我|没人.{0,3}替我|怎么.{0,4}都怪我|没做错.{0,6}怪我|就不能.{0,6}给我.{0,4}(时间|机会)|我也需要有人/],
+  [4,'委屈',/明明.{0,8}(不是我|我没|不关我|我也尽力)|凭什么(要|让|得|是)我|都要我去|明明.{0,8}(被骂|错怪|怪我)|我都已经尽力了|说了也没人听/],
+  [4,'失落',/没心情|心里.{0,3}空空|心里.{0,3}发空|开心不起来|高兴不起来|怎么都笑不出|心凉了|白费功夫|没人理我|心情.{0,3}(不好|不太好|不怎么好|不大好)/],
+  [3,'疲惫',/我累$|[好很太]困[啊了呀呐]?$|困死|又困又累|不想起|想睡一觉|想好好睡|想放个假|提不起精神|想躺平|想歇歇|身心俱疲|好想休息|好想躺|真想躺|又熬夜|忙到现在|还在.{0,3}加班|不想干了/],
+  [3,'无聊',/无聊|没意思透了|无所事事|好没趣/],
+  [4,'郁闷',/郁闷|心情很糟|不痛快|垂头丧气|心里.{0,4}(发堵|压得慌|沉甸甸)/],
+  [2,'不安',/心里.{0,4}乱|好乱啊|在怕什么|好担忧|怕得|心跳加速|有点儿?慌|一团乱麻|脑子.{0,3}乱|心情.{0,3}乱/],
+  [13,'烦躁',/真.{0,2}无语|好无语|不想理他|不想理她|忍不了|我烦$|烦透|烦人|烦死|心情.{0,3}烦|一肚子火/],
+  [8,'放松',/放松了|很放松|好放松|舒服多了|终于可以歇|感觉轻松|如释重负/],
+  [6,'平静',/我挺好的|我很好[啊呀]?$|心情还行|挺安静的|心里很静|心平气和/],
+  [10,'喜欢',/(?:真的|特别|很|非常|太|好|我)喜欢(?!吃|上网|用|喝|买)|好爱呀/],
+  [10,'想念',/想你了|想他了|想她了|好想回家|很想回家/],
+  [15,'开心',/心情.{0,4}(很好|好极|很棒|不错|真好|真棒|大好|特别好)|真美好|美滋滋|美极了|太美了|好好玩|太好玩|太有意思|喜出望外|美妙|笑得合不拢嘴|太幸运|真幸运|好激动|很激动|太激动/],
+  [0,'羞愧',/羞愧|羞耻|丢脸|丢人|没脸|无地自容|想钻.{0,3}地缝/],
+  [0,'想躲起来',/想躲|想藏起来|不想见人|不敢见人|不敢抬头|特别尴尬|好尴尬/],
+  [0,'不太自信',/不够好|不如别人|好没用|一无是处|自卑|不自信|我不配|觉得自己.{0,4}没用|不值得被|怀疑自己|自我怀疑|我怎么这么笨/],
+  [1,'自豪',/骄傲|自豪|挺佩服自己|为自己点赞|自己真棒|我真厉害|我做到了/],
+  [2,'有压力',/有压力|压力.{0,4}(大|重|山)|压得.{0,6}(喘|透)|喘不过气|快要崩溃|顶不住|绷得太紧/],
+  [2,'担心',/担心|担忧|放心不下|牵挂|操心|发愁|愁死|愁得|怕.{0,6}(搞砸|迟到|来不及|漏|出错|考|失去|赶不上|失败|做不到|做不好|错过|被|来不及|麻烦)/],
+  [2,'焦虑',/焦虑|焦急|忧虑|着急|心急|急死|火烧眉毛|静不下心|坐立不安|心烦意乱|心乱如麻|心里乱|心里.{0,2}乱糟糟/],
+  [2,'害怕',/害怕|恐惧|恐慌|吓死|吓得|吓坏|后怕|越想越怕|我.{0,2}好怕|心惊|发怵|胆战心惊|提心吊胆/],
+  [2,'紧张',/紧张|心慌|慌张|心跳.{0,2}快|手心.{0,3}汗|捏.{0,2}汗|心跳到嗓子眼|慌得|好慌/],
+  [2,'不安',/不安(?!排|装|全)|忐忑|不踏实|七上八下|没底|心.{0,3}悬着|心神不宁|睡不着|失眠|心里.{0,3}打鼓/],
+  [3,'疲惫',/疲惫|疲倦|疲劳|心好?累|好累|很累|太累|真累|有点儿?累|累[了啊死坏惨瘫得透趴到爆呀哇]|^累$|精疲力尽|筋疲力尽|吃不消|累觉不爱|扛不动|累成|身心俱疲|没电了|浑身没劲|😩|😫/],
+  [3,'无力',/无力|无助|无奈|没力气|没办法了|没劲|没精神|提不起|打不起精神|使不上劲|有心无力|一点劲|撑不住|撑不下去|一点动力|什么都不想[做干动]|啥也不想[做干动]|动不了|不想动|不想起床|不想上班|不想说话|懒得动|想躺平|好想躺|只想躺|心好空|麻木/],
+  [4,'委屈',/委屈|冤枉|不公平|没人理解我|谁.{0,2}理解我|没人心疼|没人.{0,3}(看见我|在乎我|听我)|鼻子.{0,2}酸|憋屈|心酸|窝囊|有苦说不出|被忽视|被误解/],
+  [4,'失落',/失落|失望|落空|遗憾|可惜了|白忙|空欢喜|错过了|高兴不起来|开心不起来|没盼头|不开心|不高兴|不快乐|有点儿?丧/],
+  [4,'沮丧',/沮丧|低落|消沉|灰心|泄气|挫败|心灰意冷|看不到希望|没希望|一败涂地|打击很大|心情.{0,4}(不好|糟|差)|好失败|垂头丧气|好丧/],
+  [4,'孤单',/孤单|孤独|寂寞|空落落|空荡荡|没.?人陪|没人说话|没人懂|没人听|连个说话的人|只剩我一个/],
+  [4,'难过',/难过|悲伤|伤心|悲哀|难受|悲痛|心痛|想哭|哭了|眼泪|掉泪|眼圈.{0,3}红|心碎|心塞|心里.{0,3}(堵|闷|酸|苦|涩)|闷闷不乐|不是滋味|😭|😢|🥺|😔|🙁/],
+  [5,'困惑',/困惑|迷茫|困扰|迷惑|不理解|搞不懂|不明白|想不明白|想不通|看不懂|糊涂|懵了|摸不着头脑|不知道.{0,4}(怎么办|如何是好|往哪走|怎么选|该选)|纠结/],
+  [5,'心里清楚了',/理清|弄懂了|搞懂了|明白了|看清了|想明白了|知道怎么做了|有头绪了|思路.{0,2}清晰/],
+  [6,'平静',/平静|平和|平复|安宁|安定下来|安静下来|静下来了|心静|安稳|踏实|安心|心里.{0,2}静|安下心|安然|心如止水/],
+  [7,'从容',/从容|不慌不忙|不着急|不赶时间|慢慢来|顺其自然|不急了|不急不躁|淡定|自在|挺轻松|很轻松|好轻松|好惬意|悠闲/],
+  [8,'释然',/释然|释怀|想开了|放下了|想通了|放过自己|接受了|看开了|如释重负|松了?.{0,3}口气|轻松多了|好多了|好受多了|没事了|放心了|缓过来了|雨过天晴|总算结束了/],
+  [9,'期待',/期待|盼着|盼望|好想(?!哭|躲|睡|歇|放假|躺|休息|你|妈妈|爸爸|他|她|家|回家)|真想再|渴望|向往|羡慕|巴不得|等不及|迫不及待|要是能.{1,24}就好|好希望/],
+  [10,'想念',/想念|思念|想家|好想你|好想他|好想她|好想爸|好想妈|好想我[爸妈]|怀念|挂念|想妈妈|想爸爸/],
+  [10,'温暖',/温暖|暖心|暖暖|心里一暖|心头一热|被爱|被惦记|被懂得|被理解|被看见|心疼|好感动|很感动|感动了|感恩|幸福|爱你|🥰|❤️/],
+  [11,'豁然开朗',/豁然开朗|一下子开朗|眼前一亮|茅塞顿开|恍然大悟|一下子通透|醍醐灌顶|柳暗花明/],
+  [12,'内疚',/内疚|愧疚|自责|过意不去|亏欠|很愧|怪我自己|都是我的错|都怪我|怪自己|对不起(他|她|家人|孩子|父母|自己)|良心不安/],
+  [12,'后悔',/后悔|懊悔|懊恼|早知道|早知如此|我不该|当初就该|真不该|悔不当初/],
+  [13,'反感',/反感|讨厌|恶心死|真恶心|厌恶|很抵触|很排斥|忍无可忍/],
+  [13,'烦躁',/烦躁|烦恼|烦(?!请|劳|人家|琐|难|我帮)(?=[啊了死透人得惨呀呐爆心着呢闷]|$)|心烦|有点烦|好烦|很烦|烦不烦|受不了|够了$|没完没了|不耐烦|抓狂|真是服了|😤/],
+  [13,'生气',/生气|气愤|愤怒|火大|火冒三丈|气死|气炸|气坏|气到|气得|气不打|好气|真气|越想越气|气人|来气|可恶|太过分|发火|恼火|窝火|欺负人|😡|😠|🤬/],
+  [14,'有了勇气',/勇气|勇敢|敢于|鼓起勇|豁出去了|硬着头皮|敢试|我敢|敢迈|准备好了/],
+  [15,'开心',/开心|高兴|快乐|喜悦|兴奋|惊喜|特别棒|好棒|太棒|真棒|太好了|太好啦|真好[啊呀了]?$|好幸福|好美|满足感|好满足|笑出声|哈哈哈|笑死我|乐开花|嘴角.{0,5}(下来|翘|上扬|上扬|压不住)|忍不住笑|好幸运|🥳|😁|😄|😊|🤣|😆/],
+  [16,'有了干劲',/干劲|充满动力|充满希望|有希望了|跃跃欲试|有信心|有动力|动力十足|我决定了|愿意.{0,5}试|想试试看|今天就开始|现在就开始|先迈.{0,3}步|先试.{0,4}步|试一试|迈出了第一步/]
+ ];
+ const hints=[
+  [4,'委屈',/(怎么|凭什么|为什么|为啥).{0,6}(又|总|老|全|都|还).{0,7}(我|轮到)|又(得|是|要|让|轮到|剩下)我(来|去|干|一个人|收拾|承担|了)|每次.{0,4}(让我|是我)|没人.{0,4}(提我|看见|在意|听我|问我|注意到)|明明.{0,14}(没做错|做了|努力|出了力|帮了)|我做什么都不对|都怪到我|好心.{0,6}没好报|我也想被|谁来.{0,4}(管我|帮我|照顾我)/],
+  [4,'失落',/又没(有)?(做|画|赶|考|等|办|完|成|过)|努力了?.{0,6}还是没|还是没.{0,5}(成|完|做好|通过|成功|回我|等到)|一直没.{0,4}回我|等了.{0,7}没.{0,4}来|怎么都做不好|说好的.{0,6}(又|没)|白等|被拒绝|又失败|又搞砸|全白费|没有人记得/],
+  [2,'担心',/万一.{1,16}(呢|怎么办|不|又|没|错)|总怕|生怕|就怕|我怕|还是怕|怕自己|怕来不及|老是想.{0,5}怎么办|会不会.{0,10}(迟到|来不及|出错|失败|又|不好|不行)|来不及了|等消息.{0,6}(看|刷)|一直.{0,3}(刷|看)手机|翻来覆去|辗转反侧|脑子.{0,5}停不下来/],
+  [3,'疲惫',/忙了?.{0,3}(整?天|从早到晚|整夜|一宿|一天|一晚上)|忙到现在|忙不完|忙得.{0,8}(没|不)|又要加班|加班到|总有.{0,4}做不完|干不完|做不完的|连.{0,6}(坐|歇|喘|喝口水).{0,7}(没|不)|好想休息|只想.{0,6}(睡|躺|休息|歇|瘫)|想瘫|眼睛.{0,3}睁不开|不想干了|不想说一句话/],
+  [13,'烦躁',/能不能.{0,6}(别|不要|安静)|别再.{0,6}(催|烦|说)|一直催|又在催|催个不停|一遍又一遍|说了.{0,3}遍|又来了[啊呀！!]*$|烂摊子|还要等多久|怎么还没完|有完没完/],
+  [12,'后悔',/要是当时|就不该|要是没说|说重了|又搞砸了/],
+  [10,'温暖',/有人.{0,6}(记得|特意|给我留)|还记得我|给我留了.{0,6}(灯|饭|汤)|给了我一个拥抱/],
+  [15,'开心',/终于.{0,9}(做到|成功|完成|考上|通过|实现|做完|学会|找到了|等到)|收到.{0,4}(好消息|录取通知)|太顺利了|美好的一天/],
+  [7,'从容',/慢一点也|不必赶|不赶了|慢一点没关系/],
+  [16,'有了干劲',/打算先|可以先试|先做一点|就从.{0,6}开始|我愿意.{0,6}开始/]
+ ];
+ const others=/他|她|他们|她们|对方|朋友|同事|同学|老婆|丈夫|老公|家人|老师|同桌|邻居|[爸妈]爸?|妈妈|孩子|小孩|儿子|女儿|你|您|别人|大家|同伴|妹妹|弟弟|姐姐|哥哥|同事|小[王刘李张赵陈黄]/g;
+ const negatives=/(?:不再|不是|不太|不怎么|不|没那么|没觉得|没有|没|并非|千万别|不要|无需|不会|不觉得|没有感到|并没有|谈不上|好像不|用不着|不能|没法)(?:再|很|太|真|觉得|感到|感觉|特别|那么|什么|什么好|一点儿?|那么的|是|多|够)?$/;
+ const reported=/(?:他说|她说|你说|别人说|有人说|转述|引用|告诉我|他说他|她说她|说自己|说他|说她|问我|听说|听人说|说你|举例|假如我|如果我|假设|比如我)/;
+ const educational=/翻译|造句|的意思是|是什么(?:意思|情绪|颜色)|什么意思|怎么读|这个词|这个字|举个例子|怎么写|代表什么|举例说明|歌词|这句话|讲个故事|请分析|写一首|帮我写/;
+ return function inferMood(raw){
+   const line=String(raw||'').slice(0,420).replace(/[“「『《‘"'【][^”」』》’"'】]*[”」』》’"'】]/g,'。').replace(/[\s\u200b-\u200d\ufeff]/gu,'').replace(/麻烦(?:你|您|请|帮|问|一下|了|事|大|小|多|$)/g,'');
+   if(!line||educational.test(line))return null;
+   const pieces=line.replace(/(?:但是|可是|不过|而是|但我|可我|此刻|现在|这会儿|如今|此时|其实|后来|结果却|然而)/g,(a,j)=>j&&line[j-1]==='到'?a:'，'+a).split(/[。！？，、；,;!?\n…～]+/).filter(Boolean);
+   let best=null,otherSpeaker=false;
+   for(let n=0;n<pieces.length;n++){
+     const p=pieces[n];
+     if(/^(?:别|你别|您别|请你|请不要|不要再|希望你|祝你|愿你|你要|但愿|祝大家|愿大家)/.test(p)){otherSpeaker=true;continue}
+     if(/^(?:我|但我|可我|这会|现在|而我|可是我|自己|其实我|心里|此刻)/.test(p))otherSpeaker=false;
+     if(reported.test(p)){otherSpeaker=true;continue}
+     if(/^(?:之前|以前|从前|过去|曾经|昨天|上周|原来|一开始|本来|刚才|小时候|那时|曾有|上次)/.test(p)&&n<pieces.length-1)continue;
+     if(/^(?:现在|此刻|这会儿|如今|此时)/.test(p)&&best&&!/^(?:现在|此刻|这会儿|如今|此时)(?:还是|依然|仍然|也|更)/.test(p)&&
+        !(best.tone===8&&/(?:不再|不|没那么)(?:难过|生气|担心|烦|害怕)/.test(p)))best=null;
+     for(const [list,strength] of [[direct,3],[hints,1]]){
+       for(const [tone,word,pattern] of list){
+         const m=pattern.exec(p);
+         if(!m)continue;
+         const before=p.slice(0,m.index),after=p.slice(m.index+m[0].length);
+         if(negatives.test(before)||/(?:想要|希望能|希望我|以为会|假如|要是|想让人|如果|可能会|学会|装作|假装|让我别|看起来|别让|你能|不该)(?:很|更|再)?$/.test(before))continue;
+         if(/^不起来/.test(after)||/^(?:吗|是什么|怎么办才好|的时候应该|这个词|的反义词)/.test(after)&&!before.includes('我'))continue;
+         if(/(?:开不开心|生不生气|担不担心|难不难过|高不高兴|累不累|不开心吗|不开心吧|不紧张吗|快不快乐|开开心心每一天)/.test(p))continue;
+         const subject=before.replace(/想家|别人都说|我自己|我本人/g,'我').replace(/^(因为|虽然|当|看见|看到|听到)/,'');
+         const who=subject.match(others);
+         const self=subject.lastIndexOf('我');
+         if(/(?:我觉得|我认为|我看|我想|我知道|我发现|我猜|我感觉|好像)(?:他|她|你|妈妈|爸爸|我?朋友|我?同事|孩子)(?:现在|今天|也|是|很|特别|有点|一定|比较|应该|好像|非常|好|不|可能)*$/.test(before))continue;
+         if(who&&self<=subject.lastIndexOf(who[who.length-1])&&!/(?:让|令|使|害得|气得|弄得)我|为.+感到|对.+感到|替.+感到|我.{0,3}(觉得|感到|替|对|为|因为|怕)|没人|连个|没人提|都不|轮到|我的心|看得我|想起|给我/.test(before))continue;
+         if(otherSpeaker&&self<0&&!m[0].includes('我'))continue;
+         if(!before&&/^(?:你|他|她|您|大家)/.test(p))continue;
+         if(word==='失落'&&/没有不开心|没有不高兴|没不开心|不是不开心/.test(p))continue;
+         const score=strength+(n+1)/pieces.length*.55+(.2*m.index/Math.max(p.length,1))+
+           (/^(?:但|可我|而是|只是|其实|现在|这会|如今|此刻|结果|不过|后来)/.test(p)?1.3:0)+
+           (/我|心里/.test(before)?.24:0)+(/特别|太|非常|简直|真的很/.test(before)?.28:0);
+         if(!best||score>=best.score)best={tone,word,score};
+       }
+     }
+     if(/^(?:他|她|你|您|朋友|同事|孩子|老师|我[的]?(爸|妈|同事|朋友|孩子|女儿|儿子))/.test(p)&&!/(?:让我|使我|但我|我却)/.test(p))otherSpeaker=true;
+   }
+   return best?{tone:best.tone,word:best.word}:null;
+ };
+})();
+
 (()=>{
  const paper=$('gold'), ink=paper.getContext('2d'), ratio=paper.width/980;
- $('sapling').src=art[0][3];
- let finger=null, last=null, task=0, timedPath=false;
- const auto=$('entryDraw');
- const palette=$('entrySwatches'),meaning=$('entryMeaning'),marks=[];
- const thoughts=[
-   '先别看我的画。','这幅画，我很满意。','万一画不好呢？','画笔都懒得拿。',
-   '想画，又没画成。','我知道怎么画了。','慢慢画，不着急。','画多少都可以。',
-   '没画完，也没关系。','真想再画一会儿。','想和你一起画。','原来还能这样画。',
-   '说好要画，又忘了。','又把我的时间占了！','画不好也敢试试。','能画画，真开心！','现在就画一笔。'
- ];
+ const auto=$('entryDraw'), palette=$('entrySwatches'), meaning=$('entryMeaning'), marks=[];
+ const field=$('sayText'), hint=$('sayHint'), title=$('entryTitle'), edit=$('ownFeeling');
+ let finger=null,last=null,task=0,timedPath=false,composing=false,guess=null,example=0;
+ let personal=false,manualHue=false;
+ const samples=['怎么又轮到我了？','忙了一整天，连坐下来的功夫都没有。','明天就要上台了，手心直冒汗。','总算能松口气了。','收到好消息，嘴角就没下来过！'];
  const favorites=[4,13,15,16,6];
  const colors=favorites.map(i=>{
    const b=btn('',()=>applyQuickColor(tones[i]));
@@ -1579,53 +1771,85 @@ openStory(false);forget();
    return b;
  });
  const more=btn('更多',()=>$('palette').onclick());
- more.setAttribute('aria-haspopup','dialog');
- more.setAttribute('aria-label','更多颜色，也可以自己调色');palette.append(more);
+ more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-label','更多颜色，也可以自己调色');palette.append(more);
+ const showPalette=visible=>{
+   palette.hidden=!visible;
+   $('adjustHue').setAttribute('aria-expanded',String(visible));
+   $('adjustHue').textContent=visible?'收起选色':'换颜色';
+ };
+ $('adjustHue').onclick=()=>showPalette(palette.hidden);
+ function questionFor(w){
+   if(w==='想静一静')return '是不是想静一静？';
+   if(['平静','从容','自在','温暖','自豪','开心','释然','豁然开朗'].includes(w))return '这会儿，觉得'+w+'吗？';
+   if(['有压力','想躲起来','心里清楚了','有了勇气','有了干劲','不太自信'].includes(w))return '这会儿，'+w+'吗？';
+   return '会不会有点'+w+'？';
+ }
+ const picturesByTone=[3,0,2,3,0,2,1,1,1,2,3,2,3,1,0,0,0];
+ function sceneFor(i){
+   const image=art[picturesByTone[i]||0];
+   $('sapling').src=image[3];$('sapling').alt=image[2];
+ }
  function describe(){
-   const i=tones.indexOf(tone), done=body.dataset.moment==='done';
-   $('entryTitle').textContent=done?'今天，画了一笔。':thoughts[i]?'“'+thoughts[i]+'”':'这一笔，随心画。';
-   meaning.textContent=i<0?'自选色 · 感受由你来定':tone[0]+' · '+feelings[i];
-   $('entryLine').textContent=done?'哪种颜色更像你此刻的心情？':'你会选什么颜色？试着在画里划一下。';
+   const i=tones.indexOf(tone),done=body.dataset.moment==='done';
+   title.textContent=done?'今天，画了一笔。':personal?guess.word:manualHue?'这一笔，随心画。':questionFor(guess.word);
+   const label=manualHue&&!personal?feelings[i]:guess.word;
+   meaning.textContent=i<0?'自选色 · '+(personal?label:'感受由你来定'):tone[0]+(done||manualHue?' · '+label:'');
+   $('entryLine').textContent=done?'画完这一笔，感觉有变化吗？':manualHue?'这圈光，像你此刻的心情吗？':'这是一个猜测。你也可以换个词。';
+   if(personal&&!done)$('entryLine').textContent='用自己的话，说出自己的感受。';
    colors.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===favorites[j])));
    more.classList.toggle('picked',!favorites.includes(i));
  }
+ function repaint(){
+   if(!marks.length)return;
+   ink.clearRect(0,0,980,700);
+   for(const [draw,...args] of marks)draw(...args,true);
+ }
  applyQuickColor=value=>{
    if(!body.classList.contains('quick')||body.dataset.moment==='start')return;
-   tone=value;
-   level=1;renderLight();describe();
-   if(marks.length){
-     ink.clearRect(0,0,980,700);
-     for(const [draw,...args] of marks)draw(...args,true);
+   manualHue=true;tone=value;
+   if(!personal){
+     const i=tones.indexOf(value);
+     guess=i<0?{word:'这一笔，随心画。',tone:i}:{word:feelings[i],tone:i};
    }
+   level=1;renderLight();describe();repaint();
  };
  function blank(){
-   clearTimeout(task);task=0;timedPath=false;finger=last=null;
-   marks.length=0;
+   clearTimeout(task);task=0;timedPath=false;finger=last=null;marks.length=0;
+   auto.disabled=false;
    ink.setTransform(1,0,0,1,0,0);ink.clearRect(0,0,paper.width,paper.height);
    ink.setTransform(ratio,0,0,ratio,0,0);ink.lineCap='round';ink.lineJoin='round';
  }
+ function clearInput(){
+   composing=false;field.value=edit.value='';
+   hint.hidden=true;hint.textContent='';field.removeAttribute('aria-invalid');
+   $('saySample').hidden=false;$('saySample').textContent='用一句例子试试';
+ }
+ function forgetQuick(){
+   clearInput();guess=null;personal=manualHue=false;
+   title.textContent='这会儿，想说点什么？';
+   meaning.textContent=$('entryLine').textContent='';
+   $('myColor').value=tones[4][1];
+ }
  function display(phase,focus=true){
    const start=phase==='start',paintNow=phase==='draw';
-   body.dataset.moment=phase;
-   if(start)$('entryTitle').replaceChildren('等忙完这一阵，',document.createElement('br'),'我再画画吧。');
-   $('entryLine').hidden=palette.hidden=meaning.hidden=start;
-   $('entryBegin').hidden=!start;
+   body.dataset.moment=phase;body.classList.add('quick');
+   $('entryLine').hidden=meaning.hidden=$('adjustSay').hidden=start;
+   $('entryBegin').hidden=$('sayBox').hidden=$('sayStart').hidden=!start;
    auto.hidden=!paintNow;auto.disabled=false;
-   $('entryFinish').hidden=phase!=='done';
-   $('entryReset').hidden=start;
+   $('entryFinish').hidden=phase!=='done';$('entryReset').hidden=start;
    paper.setAttribute('aria-hidden',String(!paintNow));
-   body.classList.add('quick');
+   showPalette(false);
    level=start?0:1;
-   if(start||paintNow)tone=tones[4];
-   if(!start)describe();
+   if(start){forgetQuick();tone=tones[4];sceneFor(4)}
+   else describe();
    renderLight();
    if(focus)topOfPage('entryTitle');
  }
  function leaveEntry(){
-   blank();body.classList.remove('quick');delete body.dataset.moment;level=0;renderLight();
+   blank();forgetQuick();body.classList.remove('quick');delete body.dataset.moment;level=0;renderLight();
  }
  function resetEntry(){blank();display('start')}
- function dot(x,y,r,repaint=false){
+  function dot(x,y,r,repaint=false){
    if(!repaint)marks.push([dot,x,y,r]);
    const light=ink.createRadialGradient(x,y,r*.08,x,y,r);
    light.addColorStop(0,'#ffffff');light.addColorStop(.17,tone[1]);light.addColorStop(.45,tone[1]+'ef');light.addColorStop(1,tone[1]+'00');
@@ -1685,9 +1909,64 @@ openStory(false);forget();
    }
    drawTick(origin);
  }
- $('entryBegin').onclick=()=>{blank();display('draw')};
+
+ function say(){
+   if(composing||body.dataset.moment!=='start'||!body.classList.contains('quick'))return;
+   const line=field.value.trim();
+   if(!line){
+     hint.textContent='随便说一句就好，也可以点下面的例子。';
+     hint.hidden=false;field.setAttribute('aria-invalid','true');field.focus();return;
+   }
+   field.blur();
+   const suggestion=inferMood(line);
+   clearInput();
+   if(!suggestion){
+     hint.textContent='这句还猜不准。刚才哪件事让你在意？';
+     hint.hidden=false;topOfPage('entryTitle');return;
+   }
+   blank();guess=suggestion;personal=manualHue=false;tone=tones[guess.tone];
+   sceneFor(guess.tone);display('draw');
+ }
+ $('entryBegin').onclick=say;
+ field.oncompositionstart=()=>{composing=true};
+ field.oncompositionend=()=>{composing=false};
+ field.onkeydown=e=>{
+   if(e.key!=='Enter'||e.isComposing||e.keyCode===229||composing||e.shiftKey)return;
+   e.preventDefault();say();
+ };
+ field.oninput=()=>{
+   hint.hidden=true;field.removeAttribute('aria-invalid');
+   $('saySample').hidden=!!field.value.trim();
+ };
+ $('saySample').onclick=()=>{
+   field.value=samples[example++%samples.length];
+   field.removeAttribute('aria-invalid');hint.hidden=true;
+   $('saySample').textContent='换一句例子';
+ };
+ $('sayAgain').onclick=()=>{resetEntry();field.focus()};
+ const dlg=$('chooseFeeling');
+ function change(word,i){
+   if(!word)return;
+   personal=true;manualHue=false;
+   if(i!==null){tone=tones[i];if(!marks.length)sceneFor(i)}
+   guess={word,tone:tones.indexOf(tone)};
+   edit.value='';dlg.close();describe();renderLight();repaint();topOfPage('entryTitle');
+ }
+ for(const [word,i] of [['委屈',4],['疲惫',3],['不安',2],['困惑',5],['生气',13],['难过',4],['期待',9],['平静',6],['开心',15]]){
+   $('altWords').append(btn(word,()=>change(word,i)));
+ }
+ $('sayChange').onclick=()=>openPanel('chooseFeeling');
+ $('applyWord').onclick=()=>{
+   const word=edit.value.trim();
+   if(!word){edit.focus();return}
+   change(word,inferMood(word)?.tone??null);
+ };
+ edit.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('applyWord').click()}};
+ dlg.addEventListener('close',()=>{edit.value=''});
+ $('unsure').onclick=()=>{dlg.close();resetEntry()};
  auto.onclick=slowLine;
- $('entryReset').onclick=$('redoEntry').onclick=resetEntry;
+ $('entryReset').onclick=resetEntry;
+ $('redoEntry').onclick=()=>{blank();display('draw')};
  $('deeper').onclick=()=>{leaveEntry();index=0;reset()};
  const again=$('again').onclick;
  let fromEntry=false;
@@ -1696,7 +1975,15 @@ openStory(false);forget();
    if(!fromEntry){again();return}
    fromEntry=false;cheerTitle='为自己';index=0;again();resetEntry();
  };
- $('entryTitle').setAttribute('aria-live','polite');
+ function cleanup(){
+   clearInput();
+   if(!body.classList.contains('quick'))return;
+   for(const pane of [dlg,$('colors')])if(pane.open)pane.close();
+   blank();display('start',false);
+ }
+ window.addEventListener('pagehide',cleanup);
+ window.addEventListener('pageshow',e=>{if(e.persisted)cleanup()});
+ title.setAttribute('aria-live','polite');
  blank();display('start',false);
 })();
 
