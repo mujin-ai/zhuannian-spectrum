@@ -1,0 +1,585 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#113655"><meta name="referrer" content="no-referrer"><meta name="description" content="给一句心里话换个说法，用手指帮小船接住一颗石头。"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>一叶心舟 · 转念色谱</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff9e9;background:#102a40;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;min-height:46px;border-radius:30px;padding:8px 17px;transition:background .25s,transform .22s;touch-action:manipulation}button:hover{background:#ffffff20}button:active{transform:scale(.966)}button:focus-visible,textarea:focus{outline:3px solid #fac579;outline-offset:4px}
+header{position:fixed;inset: max(env(safe-area-inset-top),14px) 4% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header span{font:600 clamp(15px,1.6vw,20px)/1.4 'Songti SC',STSong,serif;letter-spacing:2px;display:flex;align-items:center;gap:9px}
+header svg{width:34px}header button{pointer-events:auto}#reset{font-size:16px;background:#06223a43;border:1px solid #fffbdd61;min-height:42px}
+[hidden]{display:none!important}
+#top,#lower{position:fixed;left:0;right:0;text-align:center;padding:0 14px;pointer-events:none}
+#top{top:13%;text-shadow:0 2px 14px #04244096}
+#lower{bottom: max(6%,calc(env(safe-area-inset-bottom) + 12px));max-width:670px;margin:auto}
+#top button,#lower button{pointer-events:auto}
+h1{margin:0;font-size:clamp(24px,4.5vh,46px);font-family:'Songti SC','Source Han Serif SC',STSong,serif;line-height:1.38;font-weight:600;letter-spacing:.035em;text-wrap:balance;overflow-wrap:anywhere}
+#top p{font-size:clamp(16px,2.12vh,21px);font-weight:500;margin:1.4vh auto 0;letter-spacing:.055em;line-height:1.6;text-wrap:balance}
+#top label{display:block;font-size:15px;margin-bottom:8px;color:#ffe2a9}
+.cta{background:linear-gradient(175deg,#fffce9,#ffebc2);color:#163852;font-weight:650;box-shadow:0 7px 24px #0013273a,inset 0 2px 1px #fff6;border:1px solid #fffc;letter-spacing:.02em;min-height:55px;padding:12px 25px;font-size:clamp(18px,2.55vh,24px)}
+.cta:hover{background:#fffbdb;box-shadow:0 3px 18px #ffefc162}
+.faint{border:1px solid #fff9e77d;background:#07213557;backdrop-filter:blur(9px)}
+#lower .intro{font-size:17px;margin:0 0 14px;letter-spacing:.08em}
+#lower .boatTag{font-size:16px;line-height:1.5;margin:0 0 1.6vh;text-shadow:0 1px 6px #051a37;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+#lower>.row+.row{margin-top:1.1vh}#lower .row>button:not(.cta){font-size:17px;font-weight:500}
+small{font-size:14px;font-weight:400}#lower .row.link button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#ffffff80;min-height:42px}
+#lower .row.link{gap:0}
+#lower .row.link button+button:before{content:''}
+.panel{background:linear-gradient(#fffdf4,#f7efda);border-radius:26px;color:#153e47;width:min(460px,94vw);padding:24px 22px 23px;max-height:87dvh;overflow:auto;box-shadow:0 12px 66px #021a3870;position:relative}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:#03142d80;backdrop-filter:blur(5px);padding:8px;z-index:6}
+.panel h2{font:600 24px/1.4 'Songti SC',STSong,serif;margin:2px 40px 12px 0}.panel p{line-height:1.6;font-size:16px;color:#456364;margin:6px 0 12px}.panel textarea{border:1px solid #baae98;background:#fffdf9;border-radius:13px;padding:13px;font-size:19px;resize:none;width:100%;height:104px}
+.panel .x{position:absolute;right:10px;top:9px;font-size:28px}.panel button{background:#163f4c12}.panel button:hover{background:#163f4c23}.panel .go{color:white;background:#123f4f;width:100%;font-size:18px;margin-top:11px}.panel .go:disabled{opacity:.48}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips button{padding:8px 15px;font-size:17px}
+.panel .foot{font-size:14px;margin-top:10px;text-align:center}.panel .other{display:flex;gap:6px;margin-top:15px}.panel .other input{width:65%;background:#fff9;border:1px solid #b3bdb9;border-radius:12px;padding:9px}.panel .other button{flex:1}
+.reveal{animation:show .55s ease both}@keyframes show{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:540px){#top{top:max(13%,calc(env(safe-area-inset-top) + 60px))}h1{font-size:clamp(21px,6.4vw,30px)}#top p{font-size:clamp(16px,4.55vw,19px)}#lower{bottom:max(4%,calc(env(safe-area-inset-bottom) + 10px))}.row{gap:7px}#lower .row>button:not(.cta){padding-inline:12px;font-size:16px}#lower .row.link button{padding-inline:10px}.cta{min-height:52px;padding:10px 19px}.panel{padding:21px 18px}.chips button{min-height:43px;padding:7px 12px}}
+@media(max-height:686px){header{top:6px}#top{top:12%}#top label{margin-bottom:3px}#top p{margin-top:5px}#lower{bottom:2.3%}#lower .boatTag{margin-bottom:4px;font-size:15px}button{min-height:41px}.cta{min-height:47px;font-size:18px;padding-block:8px}#lower>.row+.row{margin-top:2px}}
+@media(max-height:480px) and (orientation:landscape){header{top:5px;inset-inline:2%}header span{font-size:14px}#top{top:5%;max-width:64%;margin:auto}h1{font-size:22px}#top label{display:none}#top p{font-size:15px;line-height:1.35}#lower{max-width:100%;bottom:2%;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:0 8px}#lower .boatTag,#lower .intro{display:none}#lower .row>button:not(.cta){font-size:15px;padding:6px 10px}#lower .cta{min-height:42px;font-size:16px;padding:8px 15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.address{word-break:break-all;font:15px/1.6 system-ui;background:#173f4d10;padding:9px 12px;border-radius:10px;user-select:all}
+#top p{max-width:96%;color:#fff8e8;font-weight:600}
+@media(max-width:375px){#lower .row>button:not(.cta){font-size:15px;padding-inline:9px}}
+@media(max-height:480px) and (orientation:landscape){#lower .row>button:not(.cta){font-size:14px;padding-inline:8px}#top p{margin-top:0}}
+#veil.handoff{background:#12354a}#veil.handoff .go{margin-top:7px}.address{font-size:14px}.cta{max-width:100%;overflow-wrap:anywhere}
+.row.fixed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:365px;margin:auto}
+#lower .row.fixed>button{padding-inline:2px}
+.count{display:block;opacity:.8;font-size:15px}
+#lower .row.fixed>button:disabled{opacity:.72}
+@media(max-height:480px) and (orientation:landscape){.row.fixed{width:min(48%,345px);margin-inline:0}.count{font-size:13px}#lower .row.fixed>button{font-size:14px;padding-inline:0}}
+</style></head><body>
+<canvas id="lake" role="img" aria-label="映着天光的湖面和一只小纸船"></canvas>
+<header><span><svg viewBox="0 0 40 40" fill="none"><path d="M3 18 20 6l17 12-8 11H11Z" fill="#fff2ca"/><path d="m3 18 17 5 17-5-8 11H11Z" fill="#f6bf75"/><path d="m20 6-2 16 13-3Z" fill="#d6975c"/><path d="M7 34q6-3 12 0t12 0" stroke="#ffecc5" stroke-width="2" stroke-linecap="round"/></svg>转念色谱</span><button id="reset" hidden>重来</button></header>
+<div id="top" aria-live="polite"></div><div id="lower"></div>
+<div id="veil" hidden><section role="dialog" aria-modal="true" class="panel" aria-labelledby="caption"><button class="x" aria-label="关闭">×</button><div id="inner"></div></section></div>
+<script>// This is a small, explainable Chinese phrase matcher. All outputs are fixed wording.
+// There is no storage, network, microphone, history or diagnosis.
+const inferMood=(()=>{
+ const direct=[
+  [7,'想静一静',/想静静|想静一静|想安静一会|想一个人(待|呆|静|坐)|想自己(待|呆)一会/],
+  [4,'委屈',/明明不是.{0,7}意思|为什么.{0,4}不听我|没人.{0,3}替我|怎么.{0,4}都怪我|没做错.{0,6}怪我|就不能.{0,6}给我.{0,4}(时间|机会)|我也需要有人/],
+  [4,'委屈',/明明.{0,8}(不是我|我没|不关我|我也尽力)|凭什么(要|让|得|是)我|都要我去|明明.{0,8}(被骂|错怪|怪我)|我都已经尽力了|说了也没人听/],
+  [4,'失落',/没心情|心里.{0,3}空空|心里.{0,3}发空|开心不起来|高兴不起来|怎么都笑不出|心凉了|白费功夫|没人理我|心情.{0,3}(不好|不太好|不怎么好|不大好)/],
+  [3,'疲惫',/我累$|[好很太]困[啊了呀呐]?$|困死|又困又累|不想起|想睡一觉|想好好睡|想放个假|提不起精神|想躺平|想歇歇|身心俱疲|好想休息|好想躺|真想躺|又熬夜|忙到现在|还在.{0,3}加班|不想干了/],
+  [3,'无聊',/无聊|没意思透了|无所事事|好没趣/],
+  [4,'郁闷',/郁闷|心情很糟|不痛快|垂头丧气|心里.{0,4}(发堵|压得慌|沉甸甸)/],
+  [2,'不安',/心里.{0,4}乱|好乱啊|在怕什么|好担忧|怕得|心跳加速|有点儿?慌|一团乱麻|脑子.{0,3}乱|心情.{0,3}乱/],
+  [13,'烦躁',/真.{0,2}无语|好无语|不想理他|不想理她|忍不了|我烦$|烦透|烦人|烦死|心情.{0,3}烦|一肚子火/],
+  [8,'放松',/放松了|很放松|好放松|舒服多了|终于可以歇|感觉轻松|如释重负/],
+  [6,'平静',/我挺好的|我很好[啊呀]?$|心情还行|挺安静的|心里很静|心平气和/],
+  [10,'喜欢',/(?:真的|特别|很|非常|太|好|我)喜欢(?!吃|上网|用|喝|买)|好爱呀/],
+  [10,'想念',/想你了|想他了|想她了|好想回家|很想回家/],
+  [15,'开心',/心情.{0,4}(很好|好极|很棒|不错|真好|真棒|大好|特别好)|真美好|美滋滋|美极了|太美了|好好玩|太好玩|太有意思|喜出望外|美妙|笑得合不拢嘴|太幸运|真幸运|好激动|很激动|太激动/],
+  [0,'羞愧',/羞愧|羞耻|丢脸|丢人|没脸|无地自容|想钻.{0,3}地缝/],
+  [0,'想躲起来',/想躲|想藏起来|不想见人|不敢见人|不敢抬头|特别尴尬|好尴尬/],
+  [0,'不太自信',/不够好|不如别人|好没用|一无是处|自卑|不自信|我不配|觉得自己.{0,4}没用|不值得被|怀疑自己|自我怀疑|我怎么这么笨/],
+  [1,'自豪',/骄傲|自豪|挺佩服自己|为自己点赞|自己真棒|我真厉害|我做到了/],
+  [2,'有压力',/有压力|压力.{0,4}(大|重|山)|压得.{0,6}(喘|透)|喘不过气|快要崩溃|顶不住|绷得太紧/],
+  [2,'担心',/担心|担忧|放心不下|牵挂|操心|发愁|愁死|愁得|怕.{0,6}(搞砸|迟到|来不及|漏|出错|考|失去|赶不上|失败|做不到|做不好|错过|被|来不及|麻烦)/],
+  [2,'焦虑',/焦虑|焦急|忧虑|着急|心急|急死|火烧眉毛|静不下心|坐立不安|心烦意乱|心乱如麻|心里乱|心里.{0,2}乱糟糟/],
+  [2,'害怕',/害怕|恐惧|恐慌|吓死|吓得|吓坏|后怕|越想越怕|我.{0,2}好怕|心惊|发怵|胆战心惊|提心吊胆/],
+  [2,'紧张',/紧张|心慌|慌张|心跳.{0,2}快|手心.{0,3}汗|捏.{0,2}汗|心跳到嗓子眼|慌得|好慌/],
+  [2,'不安',/不安(?!排|装|全)|忐忑|不踏实|七上八下|没底|心.{0,3}悬着|心神不宁|睡不着|失眠|心里.{0,3}打鼓/],
+  [3,'疲惫',/疲惫|疲倦|疲劳|心好?累|好累|很累|太累|真累|有点儿?累|累[了啊死坏惨瘫得透趴到爆呀哇]|^累$|精疲力尽|筋疲力尽|吃不消|累觉不爱|扛不动|累成|身心俱疲|没电了|浑身没劲|😩|😫/],
+  [3,'无力',/无力|无助|无奈|没力气|没办法了|没劲|没精神|提不起|打不起精神|使不上劲|有心无力|一点劲|撑不住|撑不下去|一点动力|什么都不想[做干动]|啥也不想[做干动]|动不了|不想动|不想起床|不想上班|不想说话|懒得动|想躺平|好想躺|只想躺|心好空|麻木/],
+  [4,'委屈',/委屈|冤枉|不公平|没人理解我|谁.{0,2}理解我|没人心疼|没人.{0,3}(看见我|在乎我|听我)|鼻子.{0,2}酸|憋屈|心酸|窝囊|有苦说不出|被忽视|被误解/],
+  [4,'失落',/失落|失望|落空|遗憾|可惜了|白忙|空欢喜|错过了|高兴不起来|开心不起来|没盼头|不开心|不高兴|不快乐|有点儿?丧/],
+  [4,'沮丧',/沮丧|低落|消沉|灰心|泄气|挫败|心灰意冷|看不到希望|没希望|一败涂地|打击很大|心情.{0,4}(不好|糟|差)|好失败|垂头丧气|好丧/],
+  [4,'孤单',/孤单|孤独|寂寞|空落落|空荡荡|没.?人陪|没人说话|没人懂|没人听|连个说话的人|只剩我一个/],
+  [4,'难过',/难过|悲伤|伤心|悲哀|难受|悲痛|心痛|想哭|哭了|眼泪|掉泪|眼圈.{0,3}红|心碎|心塞|心里.{0,3}(堵|闷|酸|苦|涩)|闷闷不乐|不是滋味|😭|😢|🥺|😔|🙁/],
+  [5,'困惑',/困惑|迷茫|困扰|迷惑|不理解|搞不懂|不明白|想不明白|想不通|看不懂|糊涂|懵了|摸不着头脑|不知道.{0,4}(怎么办|如何是好|往哪走|怎么选|该选)|纠结/],
+  [5,'心里清楚了',/理清|弄懂了|搞懂了|明白了|看清了|想明白了|知道怎么做了|有头绪了|思路.{0,2}清晰/],
+  [6,'平静',/平静|平和|平复|安宁|安定下来|安静下来|静下来了|心静|安稳|踏实|安心|心里.{0,2}静|安下心|安然|心如止水/],
+  [7,'从容',/从容|不慌不忙|不着急|不赶时间|慢慢来|顺其自然|不急了|不急不躁|淡定|自在|挺轻松|很轻松|好轻松|好惬意|悠闲/],
+  [8,'释然',/释然|释怀|想开了|放下了|想通了|放过自己|接受了|看开了|如释重负|松了?.{0,3}口气|轻松多了|好多了|好受多了|没事了|放心了|缓过来了|雨过天晴|总算结束了/],
+  [9,'期待',/期待|盼着|盼望|好想(?!哭|躲|睡|歇|放假|躺|休息|你|妈妈|爸爸|他|她|家|回家)|真想再|渴望|向往|羡慕|巴不得|等不及|迫不及待|要是能.{1,24}就好|好希望/],
+  [10,'想念',/想念|思念|想家|好想你|好想他|好想她|好想爸|好想妈|好想我[爸妈]|怀念|挂念|想妈妈|想爸爸/],
+  [10,'温暖',/温暖|暖心|暖暖|心里一暖|心头一热|被爱|被惦记|被懂得|被理解|被看见|心疼|好感动|很感动|感动了|感恩|幸福|爱你|🥰|❤️/],
+  [11,'豁然开朗',/豁然开朗|一下子开朗|眼前一亮|茅塞顿开|恍然大悟|一下子通透|醍醐灌顶|柳暗花明/],
+  [12,'内疚',/内疚|愧疚|自责|过意不去|亏欠|很愧|怪我自己|都是我的错|都怪我|怪自己|对不起(他|她|家人|孩子|父母|自己)|良心不安/],
+  [12,'后悔',/后悔|懊悔|懊恼|早知道|早知如此|我不该|当初就该|真不该|悔不当初/],
+  [13,'反感',/反感|讨厌|恶心死|真恶心|厌恶|很抵触|很排斥|忍无可忍/],
+  [13,'烦躁',/烦躁|烦恼|烦(?!请|劳|人家|琐|难|我帮)(?=[啊了死透人得惨呀呐爆心着呢闷]|$)|心烦|有点烦|好烦|很烦|烦不烦|受不了|够了$|没完没了|不耐烦|抓狂|真是服了|😤/],
+  [13,'生气',/生气|气愤|愤怒|火大|火冒三丈|气死|气炸|气坏|气到|气得|气不打|好气|真气|越想越气|气人|来气|可恶|太过分|发火|恼火|窝火|欺负人|😡|😠|🤬/],
+  [14,'有了勇气',/勇气|勇敢|敢于|鼓起勇|豁出去了|硬着头皮|敢试|我敢|敢迈|准备好了/],
+  [15,'开心',/开心|高兴|快乐|喜悦|兴奋|惊喜|特别棒|好棒|太棒|真棒|太好了|太好啦|真好[啊呀了]?$|好幸福|好美|满足感|好满足|笑出声|哈哈哈|笑死我|乐开花|嘴角.{0,5}(下来|翘|上扬|上扬|压不住)|忍不住笑|好幸运|🥳|😁|😄|😊|🤣|😆/],
+  [16,'有了干劲',/干劲|充满动力|充满希望|有希望了|跃跃欲试|有信心|有动力|动力十足|我决定了|愿意.{0,5}试|想试试看|今天就开始|现在就开始|先迈.{0,3}步|先试.{0,4}步|试一试|迈出了第一步/]
+ ];
+ const hints=[
+  [4,'委屈',/(怎么|凭什么|为什么|为啥).{0,6}(又|总|老|全|都|还).{0,7}(我|轮到)|又(得|是|要|让|轮到|剩下)我(来|去|干|一个人|收拾|承担|了)|每次.{0,4}(让我|是我)|没人.{0,4}(提我|看见|在意|听我|问我|注意到)|明明.{0,14}(没做错|做了|努力|出了力|帮了)|我做什么都不对|都怪到我|好心.{0,6}没好报|我也想被|谁来.{0,4}(管我|帮我|照顾我)/],
+  [4,'失落',/又没(有)?(做|画|赶|考|等|办|完|成|过)|努力了?.{0,6}还是没|还是没.{0,5}(成|完|做好|通过|成功|回我|等到)|一直没.{0,4}回我|等了.{0,7}没.{0,4}来|怎么都做不好|说好的.{0,6}(又|没)|白等|被拒绝|又失败|又搞砸|全白费|没有人记得/],
+  [2,'担心',/万一.{1,16}(呢|怎么办|不|又|没|错)|总怕|生怕|就怕|我怕|还是怕|怕自己|怕来不及|老是想.{0,5}怎么办|会不会.{0,10}(迟到|来不及|出错|失败|又|不好|不行)|来不及了|等消息.{0,6}(看|刷)|一直.{0,3}(刷|看)手机|翻来覆去|辗转反侧|脑子.{0,5}停不下来/],
+  [3,'疲惫',/忙了?.{0,3}(整?天|从早到晚|整夜|一宿|一天|一晚上)|忙到现在|忙不完|忙得.{0,8}(没|不)|又要加班|加班到|总有.{0,4}做不完|干不完|做不完的|连.{0,6}(坐|歇|喘|喝口水).{0,7}(没|不)|好想休息|只想.{0,6}(睡|躺|休息|歇|瘫)|想瘫|眼睛.{0,3}睁不开|不想干了|不想说一句话/],
+  [13,'烦躁',/能不能.{0,6}(别|不要|安静)|别再.{0,6}(催|烦|说)|一直催|又在催|催个不停|一遍又一遍|说了.{0,3}遍|又来了[啊呀！!]*$|烂摊子|还要等多久|怎么还没完|有完没完/],
+  [12,'后悔',/要是当时|就不该|要是没说|说重了|又搞砸了/],
+  [10,'温暖',/有人.{0,6}(记得|特意|给我留)|还记得我|给我留了.{0,6}(灯|饭|汤)|给了我一个拥抱/],
+  [15,'开心',/终于.{0,9}(做到|成功|完成|考上|通过|实现|做完|学会|找到了|等到)|收到.{0,4}(好消息|录取通知)|太顺利了|美好的一天/],
+  [7,'从容',/慢一点也|不必赶|不赶了|慢一点没关系/],
+  [16,'有了干劲',/打算先|可以先试|先做一点|就从.{0,6}开始|我愿意.{0,6}开始/]
+ ];
+ const others=/他|她|他们|她们|对方|朋友|同事|同学|老婆|丈夫|老公|家人|老师|同桌|邻居|[爸妈]爸?|妈妈|孩子|小孩|儿子|女儿|你|您|别人|大家|同伴|妹妹|弟弟|姐姐|哥哥|同事|小[王刘李张赵陈黄]/g;
+ const negatives=/(?:不再|不是|不太|不怎么|不|没那么|没觉得|没有|没|并非|千万别|不要|无需|不会|不觉得|没有感到|并没有|谈不上|好像不|用不着|不能|没法)(?:再|很|太|真|觉得|感到|感觉|特别|那么|什么|什么好|一点儿?|那么的|是|多|够)?$/;
+ const reported=/(?:他说|她说|你说|别人说|有人说|转述|引用|告诉我|他说他|她说她|说自己|说他|说她|问我|听说|听人说|说你|举例|假如我|如果我|假设|比如我)/;
+ const educational=/翻译|造句|的意思是|是什么(?:意思|情绪|颜色)|什么意思|怎么读|这个词|这个字|举个例子|怎么写|代表什么|举例说明|歌词|这句话|讲个故事|请分析|写一首|帮我写/;
+ return function inferMood(raw){
+   const line=String(raw||'').slice(0,420).replace(/[“「『《‘"'【][^”」』》’"'】]*[”」』》’"'】]/g,'。').replace(/[\s\u200b-\u200d\ufeff]/gu,'').replace(/麻烦(?:你|您|请|帮|问|一下|了|事|大|小|多|$)/g,'');
+   if(!line||educational.test(line))return null;
+   const pieces=line.replace(/(?:但是|可是|不过|而是|但我|可我|此刻|现在|这会儿|如今|此时|其实|后来|结果却|然而)/g,(a,j)=>j&&line[j-1]==='到'?a:'，'+a).split(/[。！？，、；,;!?\n…～]+/).filter(Boolean);
+   let best=null,otherSpeaker=false;
+   for(let n=0;n<pieces.length;n++){
+     const p=pieces[n];
+     if(/^(?:别|你别|您别|请你|请不要|不要再|希望你|祝你|愿你|你要|但愿|祝大家|愿大家)/.test(p)){otherSpeaker=true;continue}
+     if(/^(?:我|但我|可我|这会|现在|而我|可是我|自己|其实我|心里|此刻)/.test(p))otherSpeaker=false;
+     if(reported.test(p)){otherSpeaker=true;continue}
+     if(/^(?:之前|以前|从前|过去|曾经|昨天|上周|原来|一开始|本来|刚才|小时候|那时|曾有|上次)/.test(p)&&n<pieces.length-1)continue;
+     if(/^(?:现在|此刻|这会儿|如今|此时)/.test(p)&&best&&!/^(?:现在|此刻|这会儿|如今|此时)(?:还是|依然|仍然|也|更)/.test(p)&&
+        !(best.tone===8&&/(?:不再|不|没那么)(?:难过|生气|担心|烦|害怕)/.test(p)))best=null;
+     for(const [list,strength] of [[direct,3],[hints,1]]){
+       for(const [tone,word,pattern] of list){
+         const m=pattern.exec(p);
+         if(!m)continue;
+         const before=p.slice(0,m.index),after=p.slice(m.index+m[0].length);
+         if(negatives.test(before)||/(?:想要|希望能|希望我|以为会|假如|要是|想让人|如果|可能会|学会|装作|假装|让我别|看起来|别让|你能|不该)(?:很|更|再)?$/.test(before))continue;
+         if(/^不起来/.test(after)||/^(?:吗|是什么|怎么办才好|的时候应该|这个词|的反义词)/.test(after)&&!before.includes('我'))continue;
+         if(/(?:开不开心|生不生气|担不担心|难不难过|高不高兴|累不累|不开心吗|不开心吧|不紧张吗|快不快乐|开开心心每一天)/.test(p))continue;
+         const subject=before.replace(/想家|别人都说|我自己|我本人/g,'我').replace(/^(因为|虽然|当|看见|看到|听到)/,'');
+         const who=subject.match(others);
+         const self=subject.lastIndexOf('我');
+         if(/(?:我觉得|我认为|我看|我想|我知道|我发现|我猜|我感觉|好像)(?:他|她|你|妈妈|爸爸|我?朋友|我?同事|孩子)(?:现在|今天|也|是|很|特别|有点|一定|比较|应该|好像|非常|好|不|可能)*$/.test(before))continue;
+         if(who&&self<=subject.lastIndexOf(who[who.length-1])&&!/(?:让|令|使|害得|气得|弄得)我|为.+感到|对.+感到|替.+感到|我.{0,3}(觉得|感到|替|对|为|因为|怕)|没人|连个|没人提|都不|轮到|我的心|看得我|想起|给我/.test(before))continue;
+         if(otherSpeaker&&self<0&&!m[0].includes('我'))continue;
+         if(!before&&/^(?:你|他|她|您|大家)/.test(p))continue;
+         if(word==='失落'&&/没有不开心|没有不高兴|没不开心|不是不开心/.test(p))continue;
+         const score=strength+(n+1)/pieces.length*.55+(.2*m.index/Math.max(p.length,1))+
+           (/^(?:但|可我|而是|只是|其实|现在|这会|如今|此刻|结果|不过|后来)/.test(p)?1.3:0)+
+           (/我|心里/.test(before)?.24:0)+(/特别|太|非常|简直|真的很/.test(before)?.28:0);
+         if(!best||score>=best.score)best={tone,word,score};
+       }
+     }
+     if(/^(?:他|她|你|您|朋友|同事|孩子|老师|我[的]?(爸|妈|同事|朋友|孩子|女儿|儿子))/.test(p)&&!/(?:让我|使我|但我|我却)/.test(p))otherSpeaker=true;
+   }
+   return best?{tone:best.tone,word:best.word}:null;
+ };
+})();
+
+;
+'use strict';
+// Scene geometry is generated locally; moving water samples only our own illustrated sky.
+const Lake=(()=>{
+const el=document.querySelector('#lake'),ctx=el.getContext('2d',{alpha:false}),TAU=Math.PI*2,pi=Math.PI,sin=Math.sin,cos=Math.cos;
+const clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)),mix=(a,b,u)=>a+(b-a)*u,ease=v=>{let u=clamp(v);return u*u*(3-2*u)};
+let w=1,h=1,d=1,yh=1,rng=27,u=1,base=null,next=null,bg=null,last=0,clock=0,mode='dawn',lastMode='dawn',at=-6,run=0,rough=0,together=0,rest=0,sign=0,burden=0,p=0,before='',autoMove=false,lastRipple=-1;
+let rise=0, sink=0, sent=0, hand=null,flight=null, bounds=null,delegated=null, lastDrop=0,controls=()=>{},station=.5;
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A={x:0,y:0,dx:0,dy:0,tilt:0},dst={x:0,y:0},rings=[],sparks=[];
+function rand(){rng=Math.imul(rng,1664525)+1013904223|0;return (rng>>>0)/4294967296}
+const themes={
+ dawn:['#103857','#388699','#ffce99','#ffefbd','#edb38a','#828c93','#426d7c','#164961','#0c344b','#3d8790','#092844','#fff4b7'],
+ rain:['#101f3a','#294978','#809abe','#d0ddee','#8faacb','#687e9d','#354c71','#192f52','#0a1f3a','#45648a','#081a37','#d5e5ff'],
+ dusk:['#35204e','#674982','#df9d9d','#ffd6b1','#c496b7','#886994','#5e4774','#35294d','#1f1a35','#785e8c','#1c1432','#ffddac'],
+ fire:['#471f37','#a54543','#f08751','#ffdaa1','#de8466','#b25242','#853a3e','#4a2336','#33162a','#aa5843','#27162b','#ffda88'],
+ cloud:['#223345','#4f7185','#96aebc','#eddbbd','#8e9ca4','#6b8292','#365367','#223749','#142438','#53778a','#14273a','#f2ddc5'],
+ rest:['#0d444c','#367a75','#98c6ab','#f6e6ad','#95b6a3','#618d83','#3b726f','#194f58','#0b3a45','#53a498','#0a3544','#fff6bc'],
+ warm:['#433050','#ad5266','#fac583','#ffedb1','#f6b680','#c68676','#915671','#5d3957','#302137','#c67b67','#2b203c','#ffedaa'],
+ gold:['#154064','#577ca2','#ffb053','#ffe793','#db8f68','#ac7967','#604969','#332b4f','#14203f','#a5705d','#131f3f','#fff7b9'],
+ night:['#101337','#263f77','#936baa','#ffc0a7','#775f9b','#574c8a','#3e366e','#1f2249','#101b38','#50467c','#0c1433','#ffebba']
+};
+const poly=(c,a,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(...a[0]);for(let i=1;i<a.length;i++)c.lineTo(...a[i]);c.closePath();c.fill()}
+function gradient(c,a,b,cols){let g=c.createLinearGradient(0,a,0,b);cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));return g}
+function orb(c,x,y,r,color,alpha){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color+'00');c.globalAlpha*=alpha;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.globalAlpha/=alpha}
+function oval(c,x,y,rx,ry,color){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=color;c.fill()}
+function sheet(){let n=document.createElement('canvas');n.width=el.width;n.height=el.height;return n}
+function scene(id){
+ const a=themes[id],n=sheet(),c=n.getContext('2d'),sunx=w*.626,suny=yh-h*.198,R=Math.min(h*.049,w*.074);rng=9831;c.scale(d,d)
+ c.fillStyle=gradient(c,0,yh,a.slice(0,4));c.fillRect(0,0,w,yh+1);
+ // Sun and its atmospheric corona
+ orb(c,sunx,suny,R*4.8,a[11],.6);orb(c,sunx,suny,R*2.2,a[11],.75);
+ oval(c,sunx,suny,R,R,a[11]);
+ if(id==='night')oval(c,sunx+R*.31,suny+R*.18,R*.97,R*.97,'#755c98')
+ for(let k=0;k<90;k++){
+  let x=rand()*w,y=yh*(.48+rand()*.48),l=(.04+rand()*.22)*w,b=rand()*h*.014
+  c.save();c.translate(x,y);c.scale(l/90,1);c.rotate(-.028)
+  c.globalAlpha=.035+rand()*.075;for(let j=0;j<6;j++){oval(c,(rand()-.5)*106,(rand()-.5)*b,9+rand()*74,b*(.15+.55*rand()),a[11])}c.restore()
+ }
+ for(let k=0;k<6;k++){
+  const line=[],z=k/5,side=k%2===0?1:-1;
+  for(let i=0;i<=w+2;i+=2){
+   let f=i/w,off=(f-.53)*side,far=Math.pow(Math.abs(f-.5)*2,1.55)
+   let ridge=.44*sin(13*f+1.47*k)+.26*sin(24*f+k*3.2)+.105*sin(41*f+3*k)+.033*sin(144*f+1.7*k)+.044*rand()
+   const m=(.14-.147*z+far*(.10+.032*sin(f*8+k))+.05*off+ridge*(.052+.07*far))
+   let y=yh-h*Math.max(.001,m)
+   line.push([i,y])
+  }
+  const col=a[4+k-(k>3?1:0)]
+  poly(c,[[0,yh+1],...line,[w+2,yh+1]],gradient(c,yh-h*.21,yh,[col,col,col+'cb']))
+  if(k>1)for(const [x,y] of line){
+   const far=Math.pow(Math.abs(x/w-.5)*2,1.5),b=h*(.002+.012*far)*(k-1)*(.06+rand()**3)
+   if(b<1||y>yh-1)continue;
+   c.globalAlpha=.65
+   poly(c,[[x,y-b],[x-b*.22,y+b*.1],[x+b*.2,y+b*.1]],col)
+   if(b>7)for(let q=.26;q<1;q+=.18)poly(c,[[x,y-b+b*(q-.26)],[x-b*.23*q,y-b+b*q],[x+b*.23*q,y-b+b*q]],col)
+  }c.globalAlpha=1;
+  if(k<4){c.fillStyle=gradient(c,yh-h*.13,yh,[a[3]+'00',a[3]+'34']);c.fillRect(0,yh-h*.13,w,h*.13)}
+ }
+ c.fillStyle=gradient(c,yh,h,[a[9],a[7],a[10]]);c.fillRect(0,yh,w,h-yh);
+ c.save();c.translate(0,yh);c.scale(1,-.78);c.globalAlpha=.59;c.drawImage(n,0,0,n.width,Math.floor(yh*d),0,-yh,w,yh);c.restore();
+ c.fillStyle=gradient(c,yh,h,[a[9]+'17',a[10]+'63',a[10]+'ed']);c.fillRect(0,yh,w,h-yh);
+ for(let i=0;i<1300;i++){
+  let x=rand()*w,y=rand()**1.45*(h-yh),k=y/(h-yh),l=(.5+rand()*3)*(1+k*7)*u
+  c.globalAlpha=rand()*.22;c.fillStyle=i%2?a[11]:a[10];c.fillRect(x-l*.5,yh+y,l,(.4+k)*u);
+ }c.globalAlpha=1
+ c.fillStyle=gradient(c,0,h*.37,['#08152870','#08152800']);c.fillRect(0,0,w,h*.37);
+ c.fillStyle=gradient(c,h*.64,h,['#09102400','#06142ab0']);c.fillRect(0,h*.64,w,h*.36);
+ // paper grain
+ const m=document.createElement('canvas');m.width=m.height=124;let mc=m.getContext('2d'),im=mc.createImageData(124,124)
+ for(let i=0;i<im.data.length;i+=4){let v=rand()<.5?0:255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=rand()*13}
+ mc.putImageData(im,0,0);c.fillStyle=c.createPattern(m,'repeat');c.fillRect(0,0,w,h)
+ return n
+}
+function ripple(x,y,power=1){if(rings.length>22)rings.shift();rings.push({x,y,t:clock,power})}
+function shine(x,y){for(let i=0;i<9;i++)sparks.push({x,y,dx:(rand()-.5)*90*u,dy:-(20+rand()*75)*u,t:clock,l:rand()*.72+.35});if(sparks.length>110)sparks.splice(0,sparks.length-110)}
+function wake(c,t,a){
+ rng=145
+ for(let i=0;i<195;i++){
+  let k=rand()**1.5,y=yh+(h-yh)*k,x=w*.626+((rand()-.5)*(.15+k*.45)*w+sin(t*1.1+k*21)*6*u)*(.2+rand())
+  c.globalAlpha=Math.max(0,1-k*1.3)*(.4+.4*sin(t*(1+rand()*1.5)+i*9.8))
+  oval(c,x,y,(rand()*10+.6)*u,(.38+rand()*.72)*u,a[11])
+ }c.globalAlpha=1;
+ // Floating motes, birds and stars
+ for(let i=0;i<115;i++){
+  let x=rand()*w,y=rand()*h,rad=rand()*1.6,star=y>h*.38&&y<yh
+  x+=u*9*sin(t*.4+i);y+=u*7*cos(t*.32+i*5)
+  c.globalAlpha=(.5+.44*sin(t*1.25+i*.5))*(star?.27:.86)
+  oval(c,x,y,rad,rad,'#fff6c2');if(rad>1.3&&y>yh)orb(c,x,y,rad*6,'#ffdf78',.52)
+ }c.globalAlpha=1
+ for(let i=0;i<5;i++){
+  let x=(w*.218+i*u*24+t*4*u)%(w+45),y=yh-h*.135+cos(i*1.08)*10*u+7*u*sin(.45*t+i),dy=(sin(3*t+i*.84)*4+1)*u,b=(3.4+2*sin(i*.85))*u
+  c.strokeStyle=a[8]+'b8';c.lineWidth=1.1*u;c.beginPath();c.moveTo(x-b*1.4,y-dy);c.quadraticCurveTo(x-b*.36,y-dy-.6,x,y);c.quadraticCurveTo(x+b*.4,y-dy-1,x+b*1.4,y-dy);c.stroke()
+ }
+ if(rough>.03){
+  c.strokeStyle='#e2f2ff';c.lineWidth=1;c.beginPath()
+  for(let i=0;i<Math.min(235,w/2);i++){let x=((rand()*w-t*42)%(w+30)+w+30)%(w+30),y=(rand()*h+t*(270+rand()*215))%h;c.moveTo(x,y);c.lineTo(x-1.5,y+11)}
+  c.globalAlpha=rough*.21;c.stroke();c.globalAlpha=1
+ }
+ for(let k=rings.length-1;k>=0;k--){
+  let r=rings[k],z=(t-r.t)/2.3
+  if(z>1){rings.splice(k,1);continue}
+  for(let j=0;j<3;j++){
+   let size=(1-(1-z)**2)*135*u*r.power-j*12*u;if(size<=0)continue
+   c.globalAlpha=(1-z)*.68;c.beginPath();c.ellipse(r.x,r.y,size,size*(r.y>yh?.225:.55),0,0,TAU);c.strokeStyle=j%2?'#baf5ee':'#ffefba';c.lineWidth=(2-1.35*z)*u;c.stroke()
+  }
+ }c.globalAlpha=1
+}
+function rock(c,x,y,size,marked=false){
+ oval(c,x,y,18*size,12*size,gradient(c,y-12*size,y+10*size,['#8c9aaa','#4f6076','#1d2f44']))
+ oval(c,x-4*size,y-6*size,6*size,1.5*size,'#fff6dc70')
+ if(marked){
+  c.save();c.translate(x,y);c.scale(size,size)
+  c.beginPath();c.moveTo(4,-11);c.lineTo(-2,-6);c.lineTo(3,1);c.lineTo(-5,5);c.lineTo(-3,11)
+  c.strokeStyle='#ffcb52';c.lineWidth=2.8;c.lineJoin='round';c.shadowBlur=5;c.shadowColor='#ffc33d';c.stroke()
+  c.strokeStyle='#fff8c6';c.lineWidth=1.1;c.stroke();c.restore()
+ }
+}
+function boat(c,x,y,b,angle,blue,rocks,reflection){
+ c.save();c.translate(x,y);c.scale(b,b*(reflection?-.73:1));c.rotate(angle)
+ if(reflection)c.globalAlpha*=.23
+ let left=blue?'#e3fffa':'#fff8e2',right=blue?'#85d8da':'#ffd09a',shade=blue?'#3a92a0':'#b47757'
+ // back folds, lantern, three smooth pebbles, front folds
+ poly(c,[[-76,-27],[-16,-37],[72,-28],[0,0]],shade)
+ poly(c,[[-48,-12],[0,-62],[46,-18]],left);poly(c,[[0,-62],[48,-18],[1,-9]],right)
+ poly(c,[[0,-62],[1,-10],[-9,-17]],shade)
+ c.strokeStyle='#6b4434';c.lineWidth=1.6;c.beginPath();c.moveTo(-14,-41);c.lineTo(-14,-71);c.stroke()
+ c.fillStyle=blue?'#107781':'#ec5840';c.beginPath();c.moveTo(-14,-72);c.bezierCurveTo(-25,-77,-33,-64,-48,-71);c.lineTo(-42,-64);c.lineTo(-47,-58);c.bezierCurveTo(-33,-51,-25,-66,-14,-59);c.fill()
+ if(!reflection){orb(c,29,-32,42,'#ffca42',.78);orb(c,29,-32,24,'#fff4b5',.8)}
+ oval(c,29,-33,6,8,'#fff9bc')
+ for(let i=0;i<3;i++){
+  let k=clamp(rocks-i,0,1);if(!k)continue
+  const rx=[-29,3,-14][i],ry=[-27,-23,-45][i]
+  if(!blue && i===2 && tar.paired && sent===0 && !reflection && !hand && !flight)orb(c,rx,ry,28+5*sin(clock*3),'#fff49e',.8)
+  rock(c,rx,ry,1,blue?i===0:i===2)
+  if(!blue && tar.paired && i===Math.round(rocks)-1 && !reflection && !flight && !hand && sent<2){
+   c.lineWidth=1.7;c.strokeStyle='#fff2bc';c.beginPath();c.ellipse(rx,ry,18.7,12.8,0,0,TAU);c.stroke()
+  }
+  oval(c,rx-3,ry-6,7*k,1.2*k,'#ced5d574')
+ }
+ poly(c,[[-76,-27],[-43,1],[39,1],[73,-28],[0,-12]],right)
+ poly(c,[[-76,-27],[-43,1],[19,1]],left)
+ poly(c,[[73,-28],[39,1],[-29,1]],blue?'#b0f3f1':'#ffe5be')
+ poly(c,[[-29,1],[0,-8],[10,-5]],shade)
+ c.strokeStyle='#fff6d8';c.lineWidth=1.3;c.beginPath();c.moveTo(-76,-27);c.lineTo(0,-11);c.lineTo(73,-28);c.stroke()
+ c.restore()
+}
+function draw(t){
+ const c=ctx,a=themes[mode],transition=reduce?1:ease((t-at)/1.05)
+ c.setTransform(d,0,0,d,0,0);c.globalAlpha=1
+ if(transition<1&&base){c.drawImage(base,0,0,w,h);c.globalAlpha=transition}
+ c.drawImage(next,0,0,w,h);c.globalAlpha=1;
+ wake(c,t,a)
+ const b=Math.min(w/385,h/730)*1.05
+ let left=tar.rocks?3-sent-(hand?1:0)-(flight&&flight.from===0?1:0):0,
+ right=tar.rocks?sent-(flight&&flight.from===1?1:0):0
+ let elapsed=flight?clamp((t-flight.at)/.64):0
+ if(flight&&elapsed>=1){
+  sent+=flight.from===0?1:-1;let target=flight.from===0?bounds?.right:bounds?.left;
+  if(target)ripple(target.x,target.y+3*b,1.45)
+  flight=null;lastDrop=t
+  left=3-sent;right=sent;controls(sent)
+ }
+ let bounce=(reduce||lastDrop===0)?0:Math.max(0,1-(t-lastDrop)*1.55)*sin((t-lastDrop)*13)*5.5*b
+ let x=A.x,y=A.y+sin(t*1.5)*2.4*u+(6-rise*10)*b*burden-bounce,angle=sin(t*1.5)*.032+A.tilt+.067*burden-.033*sent
+ function vessel(x,y,b,rot,isBlue,rocks){
+  oval(c,x,y+3*u,b*61,5*b,'#08243f67')
+  boat(c,x,y+3,b,rot,isBlue,rocks,true)
+  for(let j=0;j<5;j++){
+   c.beginPath();c.ellipse(x,y+b*(1+j*5),b*(75+13*j+5*sin(t+j)),b*(5+j*2),0,.18,pi-.18);c.strokeStyle='#f6fbda65';c.lineWidth=.76*u;c.stroke()
+  }
+  boat(c,x,y,b,rot,isBlue,rocks,false)
+ }
+ let otherX=mix(w+110*b,w*.5+Math.min(114*b,w*.234),together),otherY=A.y-16*b+sin(t*1.65+1.2)*4+sink*9*b+bounce
+ bounds={left:{x,y},right:{x:otherX,y:otherY},b}
+ if(together>.02){
+  if(sent>0&&together>.86){
+    c.strokeStyle='#ffecc2bb';c.lineWidth=1.6*u;c.beginPath();c.moveTo(x+56*b,y-18*b);c.quadraticCurveTo((x+otherX)/2,Math.max(y,otherY)+15*b,otherX-44*b,otherY-16*b);c.stroke()
+  }
+  if(hand)orb(c,otherX,otherY-24*b,80*b,'#fff4ae',.85)
+  vessel(otherX,otherY,b*.91,-angle,true,right)
+ }
+ vessel(x,y,b,angle,false,left)
+ if(hand||flight){
+  let point=hand
+  if(flight){
+   let e=ease(elapsed),dst=flight.from===0?bounds.right:bounds.left;
+   point={x:mix(flight.x,dst.x,e),y:mix(flight.y,dst.y-27*b,e)-sin(pi*elapsed)*54*b}
+  }
+  orb(c,point.x,point.y,39*b,'#ffeb9d',.84);rock(c,point.x,point.y,b*1.14,flight?flight.from===0?sent===0:sent===1:sent===0)
+ }
+ if(rest>.01){c.globalAlpha=rest;orb(c,x+27*b,y-32*b,110*b,'#ffee9e',.54);c.globalAlpha=1}
+ for(let k=sparks.length-1;k>=0;k--){let z=sparks[k],age=t-z.t;if(age>=z.l){sparks.splice(k,1);continue}
+  let px=z.x+age*z.dx,py=z.y+age*z.dy+age*age*87*u;c.globalAlpha=(1-age/z.l)
+  orb(c,px,py,9*u,'#ffdb7c',.68);oval(c,px,py,2.2*u,2.2*u,'#fff6ae')
+ }c.globalAlpha=1
+}
+let tar={rough:0,paired:0,rocks:0,calm:0},anchor=.5,gesture=false;
+function resize(){
+ w=innerWidth;h=innerHeight;u=clamp(Math.min(w/420,h/780),.76,1.42);yh=Math.round(h*.52);
+ d=Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(2100000/(w*h))));el.width=Math.round(w*d);el.height=Math.round(h*d)
+ hand=null;
+ let b=Math.min(w/385,h/730)*1.05
+ A.x=dst.x=tar.paired?w*.5-Math.min(114*b,w*.234):w*anchor;A.y=dst.y=h*.598;A.dx=A.dy=A.tilt=0
+ base=null;next=scene(mode);rings.length=sparks.length=0;draw(clock)
+}
+function frame(now){
+ run=0
+ let dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
+ clock+=dt
+ let damp=(num,target,rate)=>mix(num,target,1-Math.exp(-dt*rate))
+ if(reduce){A.x=dst.x;A.y=dst.y;rough=0;together=tar.paired;burden=tar.rocks;rest=tar.calm}
+ else{
+  for(let k of ['x','y']){let v='d'+k;A[v]+=(dst[k]-A[k])*dt*77;A[v]*=Math.exp(-dt*12);A[k]+=dt*A[v]}
+  A.tilt=damp(A.tilt,clamp(A.dx/1500,-.16,.16),6)
+  rough=damp(rough,tar.rough,3);together=damp(together,tar.paired,3.7);rest=damp(rest,tar.calm,4);burden=damp(burden,tar.rocks,5)
+  if(clock-lastRipple>2.3){ripple(A.x,A.y+5*u,.73);lastRipple=clock}
+ }
+ const lift=sent+(hand||(flight&&flight.from===0)?1:0)
+ const fill=sent-(flight&&flight.from===1?1:0)
+ rise=reduce?lift:damp(rise,lift,17);sink=reduce?fill:damp(sink,fill,16)
+ draw(clock)
+ if(!reduce&&!document.hidden)run=requestAnimationFrame(frame)
+}
+function change(id,flags={}){
+ if(flags.reset)sent=0;
+ let pair=!!flags.pair;tar={paired:+pair,rocks:+!!flags.rocks,calm:+!!flags.calm,rough:+!!flags.rain}
+ if(id!==mode&&themes[id]){mode=id;at=clock;base=next;next=scene(id)}
+ sent=pair&&flags.rocks?clamp(flags.sent||0,0,2):0;hand=flight=null;
+ let b=Math.min(w/385,h/730)*1.05
+ anchor=.50;dst.x=pair?w*.5-Math.min(114*b,w*.234):w*anchor;dst.y=h*.598
+ if(!reduce){ripple(A.x,A.y,1.43);shine(A.x,A.y-20*u);A.dy=70}
+ else frame(performance.now())
+}
+function pass(from=0,src=null) {
+ if(!tar.paired||!tar.rocks||hand||flight||!bounds||from===0&&sent>=2||from===1&&sent<=0)return false
+ let origin=from===0?bounds.left:bounds.right
+ if(reduce){
+  sent+=from===0?1:-1;controls(sent);draw(clock)
+ }else{flight={from,x:src?.x??origin.x,y:src?.y??origin.y-46*bounds.b,at:clock}}
+ return true
+}
+function release(px,py,cancel=false){
+ if(!hand)return;
+ let old=hand;hand=null;
+ let b=bounds.b,hasMoved=Math.hypot(px-old.ox,py-old.oy)>11
+ let target=bounds.right,hit=Math.abs(px-target.x)<Math.max(79*b,w*.19)&&Math.abs(py-(target.y-24*b))<Math.max(71*b,h*.117)
+ if(!cancel&&(!hasMoved||hit))pass(0,hasMoved?{x:px,y:py-38}:null)
+ else{controls(sent,'miss');draw(clock)}
+}
+function touch(x,y,initial){
+ if(tar.paired){
+  if(!initial&&hand){hand.x=x;hand.y=y-38;draw(clock);return}
+  if(!initial||!bounds||flight)return
+  const b=bounds.b
+  if(tar.rocks&&Math.abs(x-bounds.left.x)<=Math.max(75*b,62)&&Math.abs(y-(bounds.left.y-31*b))<Math.max(55,62*b)&&sent<2&&together>.74){hand={x,y:y-35,ox:x,oy:y};controls(sent,"drag");draw(clock);return}
+  
+  ripple(x,y,1.2);shine(x,y);return
+ }
+ const left=Math.min(88*u,w*.24),max=tar.paired?w-left-118*u:w-left
+ dst.x=clamp(x,left,Math.max(left,max));dst.y=clamp(y,h*.565,h*.698)
+ if(initial||clock-gesture>.095){ripple(x,y,initial?1.12:.54);shine(x,y);gesture=clock}
+ if(reduce)frame(performance.now())
+}
+addEventListener('resize',resize)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(run);run=0;last=0}else if(!run)run=requestAnimationFrame(frame)})
+resize();run=requestAnimationFrame(frame)
+return {change,touch,release,pass,onPass(fn){controls=fn},reset(){rings.length=sparks.length=0;change('dawn')}}
+})()
+
+
+;
+'use strict';
+let divided=0,redo=null;
+const $=s=>document.querySelector(s),topline=$('#top'),down=$('#lower'),veil=$('#veil'),area=$('#inner'),reset=$('#reset');
+const keymoods=['害羞','骄傲','担心','疲惫','委屈','困惑','平静','想静静','释然','渴望','温暖','放松','内疚','生气','欣喜','开心','有了干劲'];
+const shades=['dusk','gold','night','cloud','rain','dusk','rest','night','dawn','warm','warm','rest','dusk','fire','gold','gold','rest'];
+const choices=[['share','这回，能搭把手吗？','两只船，一起分担。','warm'],['rest','让我先歇一会儿。','事情还在。先停靠一会儿。','rest'],['no','这回，我想说不。','给自己的选择留个位置。','dusk'],['light','想把这份开心分给你。','一起看今天的天光。','gold'],['linger','我想多待一会儿。','在这里，不用赶时间。','night'],['first','我能先做一点点。','小船动了。方向由你来定。','dawn']];
+let phase=0,example=false,phrase='',mood=null,chosen=null,focusBack=null,gesture=0,trail=0;
+const esc=s=>String(s).replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const short=s=>esc([...s].slice(0,26).join('')+([...s].length>26?'…':''));
+const btn=(id,t,cl='')=>'<button data-id="'+id+'" class="'+cl+'">'+esc(t)+'</button>';
+const row=(s,cl='')=>'<div class="row '+cl+'">'+s+'</div>';
+function title(head,sub,tag=''){
+ topline.innerHTML='<div class="reveal">'+(tag?'<label>'+esc(tag)+'</label>':'')+'<h1>'+short(head)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'
+ reset.hidden=phase===0
+}
+function start(){
+ closePanel();divided=0;redo=null;phase=0;example=false;phrase='';chosen=null;mood=null;Lake.reset()
+ title('换句话，看小船怎么变。','')
+ down.innerHTML='<p class="intro">先试一句</p>'+row(btn('example','怎么又轮到我了？   ›','cta'))
+}
+function local(line){
+ if(/测试|举例|如果|假如|转述|配色|造句|怎么写|“|「|翻译|她说|他说|她告诉我|他告诉我/.test(line))return null;
+ if(/^(我)?(心里)?(好|有点|真的|很)?反感/.test(line)||/我.{0,6}(很|有点)反感/.test(line))return {tone:13,word:'反感'}
+ if(/不是生气|没生气/.test(line)&&/委屈/.test(line))return {tone:4,word:'委屈'}
+ if(/(我)?(还是|真的|有点)?(很)?生气/.test(line)&&/再说|画面|色光|屏幕/.test(line)&&!/没生气|不生气|她|他/.test(line))return {tone:13,word:'生气'}
+ return inferMood(line)
+}
+function positive(){return [1,6,7,8,10,11,14,15,16].includes(mood?.tone)}
+function options(){if(positive())return [3,4,5];if([3,5,12].includes(mood?.tone))return [1,0,5];if(mood?.tone===13)return [2,1,0];return [0,1,2]}
+function first(again=false){
+ if(!again){divided=0;redo=null}
+ phase=1;let yes=positive(),a=mood?.tone;
+ Lake.change(shades[a]||'dawn',{rain:a===4||a===2,rocks:!!mood&&!yes,calm:yes})
+ title(phrase,mood?(example?'这句话里，可能有点'+mood.word+'。':'更像是「'+mood.word+'」吗？'):'这一句，你想给它什么心情？',example?'试一试 · 原来的话':'我的话')
+ const o=options()
+ down.innerHTML='<span class="boatTag">'+(mood?'换句话试试':'先停一停也好。')+'</span>'+row(mood?(redo?btn('after',redo[1].slice(0,15),'cta'):btn('c'+o[0],choices[o[0]][1],'cta')):btn('fix','我来选','cta'))+row((mood?btn('other','换个说法')+btn('fix','不太像'):'')+btn('mine',example?'换我来说':'重新说'),'link')
+}
+function second(c,again=false){
+ if(!again&&c!==redo)divided=0
+ chosen=redo=c; phase=2
+ let [kind,line,feedback,color]=c, pair=kind==='share'&&!positive()
+ Lake.change(color,{rain:false,rocks:!positive()&&kind!=='no',pair:pair||kind==='light',calm:kind!=='share',sent:divided})
+ if(pair){guide(divided);return}
+ title(line,feedback,example?'试一试 · 换过的话':'换个说法')
+ down.innerHTML='<span class="boatTag">'+(kind==='light'?'点一点水面，泛起涟漪。':'在湖面点一点，让小船跟着你。')+'</span>'+row(btn('back','看原来','faint')+btn('other','再换一句','faint'))+row(btn('mine',example?'换我来说':'再说一句')+btn('end','先到这里'),'link')
+}
+function guide(n,miss=false){
+ if(miss==='drag'){let hint=topline.querySelector('p'); if(hint)hint.textContent='松手，放在右边小船上。';return}
+ divided=n
+ let hint=miss?'没接上，石头回原位了。':n===0?'把金纹石拖到右边的小船上。':n===1?'金纹石到另一只船上了。':'两边都装着石头。'
+ title(chosen[1],hint,example?'试一试 · 换过的话':'换个说法')
+ down.innerHTML=(n===0?row(btn('pass','点这里也能递一颗','faint')):row(btn('undo','放回一颗','faint')+(n<2?btn('pass','再递一颗','faint'):'<span class="count">递出两颗</span>')+btn('invite','邀朋友接','faint'),'fixed'))+row(btn('back','看原来')+btn('mine',example?'换我来说':'再说一句')+btn('end','先到这里'),'link')
+}
+Lake.onPass((n,miss)=>{
+ if(phase!==2)return
+ guide(n,miss)
+ if(!miss&&n===1){const b=down.querySelector('[data-id=pass]');if(b){b.disabled=true;setTimeout(()=>b.disabled=false,520)}}
+})
+const shareURL="https://mujin-ai.github.io/zhuannian-spectrum/xinzhou29.html#friend"
+function invite(){
+ friend()
+ veil.classList.add('handoff')
+ openPanel('<h2 id="caption">给朋友留一只空船</h2><p>“我这儿有块石头，你愿意接一下吗？”</p><div class="address">'+shareURL+'</div><p class="foot">已清掉刚才的话。只分享示例，朋友在自己的湖面玩，两边不实时同步。</p>'+btn('copy','复制试玩链接','go')+(navigator.share?btn('system','选择分享方式','go'):'')+btn('hand','当面玩 · 只用示例','go')+'<p id="result"  aria-live="polite"></p>')
+}
+function stop(){
+ closePanel();phase=3;title('','');reset.hidden=false
+ down.innerHTML=row(btn('mine','再说一句','faint')+btn('flowers','去种心花  ›','faint'))+row(btn('invite','邀请朋友试玩'),'link')
+ phrase='';mood=chosen=redo=null;divided=0;Lake.change('dawn',{calm:true})
+}
+function extra(id){
+ if(id==='back')first(true)
+ if(id==='after'&&redo)second(redo,true)
+ if(id==='pass')Lake.pass()
+ if(id==='undo')Lake.pass(1)
+ if(id==='invite'){if(!example&&phrase){openPanel('<h2 id="caption">换成示例再给朋友</h2><p>接下来会清掉这次输入，只留下示例。返回也看不到之前的话。</p>'+btn('clean','清掉原话，继续','go'))}else invite()}
+ if(id==='clean')invite()
+ if(id==='hand')friend()
+ if(id==='flowers')location.href='xinhua29.html'
+ if(id==='system')navigator.share({title:'一叶心舟 · 转念色谱',text:'给你留了一只小船，来接一颗石头吧。',url:shareURL}).catch(e=>{if(e.name!=='AbortError'&&$('#result'))$('#result').textContent='可以复制上面的链接。'})
+ if(id==='copy'){
+   const copied=()=>{if($('#result'))$('#result').textContent='已复制。由你决定发给谁。'}
+   const select=()=>{let box=$('.address');if(!box)return;let range=document.createRange();range.selectNodeContents(box);getSelection().removeAllRanges();getSelection().addRange(range);$('#result').textContent='长按选中的链接复制。'}
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(shareURL).then(copied,select);else select()
+ }
+ if(id==='end')stop()
+}
+
+function openPanel(markup){
+ for(let el of [reset,topline,down])el.inert=true
+ if(veil.hidden)focusBack=document.activeElement
+ area.innerHTML=markup;veil.hidden=false
+ let input=area.querySelector('textarea')||area.querySelector('button')
+ if(input)input.focus({preventScroll:true})
+}
+function closePanel(){if(veil.hidden)return;veil.hidden=true;veil.classList.remove("handoff");for(let el of [reset,topline,down])el.inert=false;area.replaceChildren();if(focusBack?.isConnected)focusBack.focus({preventScroll:true})}
+function panel(id){
+ if(id==='mine'||id==='free'){
+ const free=id==='free'
+ openPanel('<h2 id="caption">'+(free?'还有哪种说法？':'这会儿，想说什么？')+'</h2><p>用你平时的话就好。</p><form id="write"><textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="90" aria-label="一句心里话" placeholder="'+(free?'比如，今天先做一件小事。':'比如，我今天好累呀。')+'"></textarea><button class="go" type="submit" disabled>放到湖面上</button></form><div class="foot">在本机试配，不上传，重来就清空。</div>')
+ const box=$('textarea'),f=$('#write')
+ box.oninput=()=>{f.querySelector('button').disabled=!box.value.trim()}
+ f.onsubmit=e=>{e.preventDefault();let v=box.value.trim();if(!v)return;closePanel();example=false;
+ if(free){let m=local(v);second([/帮我|一起|搭把手|分担/.test(v)?'share':'quiet',v,'这一句，听起来怎么样？',shades[m?.tone]||'rest']);return}
+ phrase=v;mood=local(v);chosen=null;first()}
+ box.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!f.querySelector('button').disabled)f.requestSubmit()}}
+ }else if(id==='fix'){
+ const words=[['委屈',4],['累了',3],['生气',13],['困惑',5],['担心',2],['难过',4],['不甘心',12],['反感',13],['孤独',4],['轻松',8],['开心',15],['平静',6]]
+ openPanel('<h2 id="caption">哪一个更像？</h2><div class="chips">'+words.map(([s,n],j)=>btn('m'+j,s)).join('')+'</div><form class="other"><input type="text" autocomplete="off" spellcheck="false" placeholder="也能自己写" aria-label="自己的感受词" maxlength="10"><button>用这个</button></form>'+btn('stay','暂时说不清','go'))
+ area.querySelectorAll('.chips button').forEach((b,j)=>b.onclick=()=>{mood={tone:words[j][1],word:words[j][0]};closePanel();first()})
+ area.querySelector('form').onsubmit=e=>{e.preventDefault();let val=area.querySelector('input').value.trim();if(!val)return;mood={tone:local(val)?.tone??7,word:val};closePanel();first()}
+ }else if(id==='other'){
+ openPanel('<h2 id="caption">想试试哪一种？</h2><p>点一句，看看这次有什么不同。</p>'+options().map(i=>btn('c'+i,choices[i][1],'go')).join('')+btn('free','我自己写一句','go'))
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'),id=b?.dataset.id
+ if(e.target===veil||b?.classList.contains('x')){closePanel();return}if(!id)return
+ if(['mine','fix','other','free'].includes(id)){panel(id);return}
+ if(/^c\d$/.test(id)){closePanel();second(choices[+id[1]]);return}
+ if(id==='example'){mood={tone:4,word:'委屈'};phrase='怎么又轮到我了？';example=true;first()}
+ extra(id)
+ if(id==='stay'){closePanel();mood=null;first()}
+
+})
+reset.onclick=start
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){veil.hidden?start():closePanel()}
+ if(e.key==='Tab'&&!veil.hidden){let l=[...veil.querySelectorAll('button:not(:disabled),input,textarea')];if(e.shiftKey&&document.activeElement===l[0]){e.preventDefault();l.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===l.at(-1)){e.preventDefault();l[0].focus()}}
+})
+const canvas=$('#lake');let pointer=null
+canvas.addEventListener('pointerdown',e=>{if(pointer!=null)return;pointer=e.pointerId;canvas.setPointerCapture(e.pointerId);Lake.touch(e.clientX,e.clientY,true)})
+canvas.addEventListener('pointermove',e=>{if(pointer===e.pointerId)Lake.touch(e.clientX,e.clientY,false)})
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(pointer!==e.pointerId)return;pointer=null;Lake.release(e.clientX,e.clientY,e.type!=='pointerup')}
+addEventListener('pagehide',start);start()
+
+
+function friend(){
+ start(); pointer=null
+
+ example=true;phrase='怎么又轮到我了？';mood={tone:4,word:'委屈'};second(choices[0]);
+}
+if(location.hash==='#friend')friend()
+function cancelGesture(){
+ if(pointer===null)return
+ const prev=pointer;pointer=null;Lake.release(0,0,true)
+ if(canvas.hasPointerCapture(prev))canvas.releasePointerCapture(prev)
+}
+addEventListener('blur',cancelGesture)
+addEventListener('resize',cancelGesture,{capture:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture()})
+</script></body></html>

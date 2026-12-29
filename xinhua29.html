@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';base-uri 'none';form-action 'none'">
+<title>心花 · 转念色谱</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#092127;color:#fff9e6;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,"PingFang SC","Microsoft Yahei",sans-serif}body{--gold:#ffdd9b;--paper:#fffaeb;--ink:#183537;--top:max(14px,env(safe-area-inset-top));--bottom:max(22px,env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}button,input{font:inherit;border:none;color:inherit;margin:0}button{cursor:pointer;background:none;min-height:44px;touch-action:manipulation}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ffce5f;outline-offset:3px}input{-webkit-user-select:text;user-select:text}button,a,input,summary{pointer-events:auto}button,a{transition:transform .12s,background-color .22s}#app{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden}#pond{position:absolute;inset:0;display:block;cursor:crosshair;touch-action:none;width:100%;height:100%}#ui{position:absolute;inset:0;pointer-events:none;text-align:center}header{display:flex;align-items:center;justify-content:space-between;position:absolute;top:var(--top);left:clamp(14px,4vw,44px);right:clamp(14px,4vw,44px);z-index:2}#brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;letter-spacing:.08em}#brand svg{height:34px;width:34px;color:var(--gold)}#brand em{font-style:normal;font-weight:400;font-size:14px;letter-spacing:.1em;color:#dee9db}#brand em:before{content:'· ';font-size:16px}.ghost{border:1px solid #fff9dc66;border-radius:26px;background:#051b288a;color:#fffef1;padding:0 16px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;box-shadow:0 2px 14px #04213216}.ghost svg{width:19px;height:19px}.ghost:hover{background:#153942d9}#intro,#game{position:absolute;inset:0}h1,h2,p{margin:0}h1,#label,h2,#saveTitle{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:600;letter-spacing:.05em}h1{position:absolute;top:clamp(75px,12.5%,160px);inset-inline:0;font-size:clamp(28px,5.1vmin,53px);line-height:1.43;text-shadow:0 3px 18px #041b27a3}h1 span{color:var(--gold)}.entry{position:absolute;bottom:calc(var(--bottom) + 3%);width:min(500px,calc(100% - 34px));left:50%;translate:-50% 0;display:flex;flex-direction:column;gap:12px;align-items:center}.paper{background:var(--paper);color:var(--ink);border-radius:36px;display:flex;padding:6px;align-items:center;box-shadow:0 6px 24px #03222950;gap:4px;width:100%}.paper input{background:transparent;min-width:0;width:0;flex:1;padding:6px 0 6px 15px;font-size:18px;color:var(--ink)}.paper input::placeholder{color:#576665;opacity:1}.button,.paper button{border-radius:34px;background:#116062;color:white;font-size:17px;font-weight:600;white-space:nowrap;min-height:46px;padding:0 20px;display:inline-flex;justify-content:center;align-items:center;gap:7px}.paper button:hover,.button:hover{background:#0c5050}.paper input:focus-visible{outline:none}.paper:focus-within{outline:3px solid #efb451;outline-offset:3px}#try{display:inline-flex;gap:12px;align-items:center;justify-content:center;color:#fff9e9;padding:8px 16px;font-size:17px;background:#102e39d9;border:1px solid #ffe7b377;border-radius:30px;min-height:48px}#try span{color:var(--gold);font-weight:500;font-size:15px;border-right:1px solid #fff6cf6b;padding-right:11px}#try svg{height:15px;width:12px}.privacy{font-size:14px;color:#f3f6e8;text-shadow:0 1px 5px #04202d}.heroHit{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;width:220px;height:220px}.heroHit:active{transform:none}.heroHit b{display:none}
+#status{position:absolute;top:clamp(69px,10%,92px);left:0;right:0;text-shadow:0 1px 13px #10202fbd}.eyebrow{font-size:16px;color:#fff4d7;padding:3px 14px 5px;line-height:1.4;overflow-wrap:anywhere;letter-spacing:.02em}.response{display:flex;gap:12px;justify-content:center;align-items:center}#label{margin:0;font-size:clamp(24px,4.3vmin,42px);line-height:1.25}#edit{border:none;text-decoration:underline;text-underline-offset:4px;background:transparent;box-shadow:none;font-size:17px;padding:0 4px;color:var(--gold);text-shadow:0 2px 5px #0007}.gameBar{position:absolute;bottom:var(--bottom);left:0;right:0;display:flex;align-items:center;flex-direction:column;gap:14px}#prompt{font-size:clamp(17px,2.4vmin,21px);line-height:1.45;color:#fff9e8;letter-spacing:.02em;text-shadow:0 1px 6px #041a23,0 0 12px #041a23;max-width:96%}.row{display:flex;justify-content:center;align-items:center;gap:10px}.row button{min-height:48px;font-size:17px}.gold{background:#ffe1a2;color:#173839;font-weight:600;box-shadow:0 2px 17px #0001}.gold:hover{background:#ffeecc}.row svg{height:20px;width:20px}#game .row .ghost{background:#061a23c2}dialog{cursor:default;overscroll-behavior:contain;position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 28px);background:var(--paper);color:var(--ink);border:0;padding:30px 23px 25px;width:min(450px,calc(100% - 24px));max-width:unset;box-shadow:0 15px 80px #0003;border-radius:28px;text-align:center}dialog::backdrop{background:#022127ba;backdrop-filter:blur(6px)}h2{font-size:26px;line-height:1.35;margin:0 27px 20px}dialog p{line-height:1.65;font-size:17px;margin-bottom:15px;text-align:left}dialog p:last-child{margin-bottom:0}.close{position:absolute;right:10px;top:10px;font-size:26px;line-height:1;width:45px;color:#29525a}.words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.words button{background:#e7e9db;border-radius:15px;font-size:17px;border:1px solid #13403520;min-height:49px;display:flex;gap:7px;justify-content:center;align-items:center}.words button:before{content:"";height:12px;width:12px;border-radius:50%;background:var(--c)}.words button:hover{background:#f7ddaf}.small{font-size:15px;color:#405850;text-align:center}.text{font-size:17px;color:#255954;text-decoration:underline;text-underline-offset:4px}.line{border-radius:24px;border:1px solid #49746b55;display:flex;padding:4px;margin:7px 0 4px}dialog input{background:none;min-width:0;flex:1;width:0;padding-left:12px;color:var(--ink);font-size:17px}dialog input:focus-visible{outline:none}.line:focus-within{outline:3px solid #f6bc51}#postcard{max-height:45vh;max-width:100%;border-radius:15px;display:block;margin:0 auto 12px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}a.button{text-decoration:none}.replay{animation:fade .43s ease-out}@keyframes fade{from{opacity:.15;transform:translateY(6px)}}[hidden]{display:none!important}
+@media(max-width:390px){.row{gap:6px}.row button{padding:0 13px;font-size:16px}.paper input{font-size:17px;padding-left:10px}.paper button{font-size:16px;padding:0 15px}.entry{gap:10px}.words button{font-size:16px;padding:0 4px}.words{gap:6px}#label{font-size:23px}#try{font-size:16px}}
+@media(max-height:690px){h1{top:12%;font-size:clamp(23px,4.1vh,30px);line-height:1.3}.entry{bottom:var(--bottom);gap:7px}#status{top:62px}.gameBar{gap:8px}#try{min-height:44px}.privacy{font-size:13px}body{--bottom:13px;--top:8px}}
+@media(max-height:470px){header{top:5px;left:10px;right:10px}#brand em{display:none}h1{font-size:21px;top:6px;line-height:1.25}.entry{width:96%;gap:10px;bottom:8px;display:flex;flex-direction:row-reverse;justify-content:center}#inputBox{max-width:400px}#try{font-size:15px;white-space:nowrap;padding:8px 13px;gap:6px}.entry .privacy{display:none}.gameBar{bottom:8px;gap:4px}#status{top:7px;margin:0 90px}#label{font-size:21px}.eyebrow{font-size:14px;padding-bottom:0}.row button{min-height:44px}#prompt{font-size:15px}.response{height:34px}.paper input{font-size:16px}}
+@media(max-height:470px) and (max-width:540px){#try{display:none}h1{top:56px}.entry{bottom:14px}.paper{width:94%}#brand{font-size:15px}#status{margin:0;top:50px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+h1{font-size:clamp(28px,6vmin,54px);top:17%}
+#hint{font-size:clamp(18px,2.8vmin,26px);color:#fff7d6;text-shadow:0 2px 9px #021528,0 0 15px #021528;letter-spacing:.05em}
+.entry{bottom:calc(var(--bottom) + 9%)}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+#card .button{padding:0 14px;font-size:16px}
+#card .disclose{font-size:14px;margin:12px 0 4px}
+#card .small{margin-bottom:6px}
+#share{background:#fae3b0;color:#184746}
+#lake{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font-weight:600}
+#postcard{max-height:36dvh}
+#copyArea{margin-top:10px}
+#shareURL{font-size:16px}
+#card h2{margin-bottom:10px}
+#card:has(#copyArea:not([hidden])) #postcard{max-height:22dvh}
+@media(max-height:470px){h1{top:13px;font-size:22px}.entry{bottom:6%}#postcard{max-height:22dvh}#card:has(#copyArea:not([hidden])) #postcard{display:none}}
+@media(max-width:480px) and (max-height:470px){h1{top:57px}}
+@media(max-width:350px){#card .button{padding:0 10px}}
+</style>
+<body>
+<div id="app">
+<canvas id="pond" role="button" tabindex="0" aria-label="点一下，种下一朵花"></canvas>
+<main id="ui">
+<header><div id="brand"><svg viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><defs><path id="petal" d="M0 0Q-10 -12 0 -20Q10 -12 0 0Z"/></defs><use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="3.7" fill="currentColor"/></svg>心花<em>转念色谱</em></div>
+<button id="help" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.25"/></svg>玩法</button>
+<button id="end" class="ghost" hidden>收起　×</button></header>
+<section id="intro"><h1>点哪儿，哪儿开花</h1>
+<div class="entry"><p id="hint">再写一句心情，花会换颜色</p></div></section>
+<section id="game" hidden><div id="status" aria-live="polite"><p class="eyebrow" id="source"></p><div class="response"><h2 id="label"></h2><button id="edit" class="ghost">换个词</button></div></div>
+<div class="gameBar"><div id="prompt" aria-live="polite">点点空白处，再开一朵</div>
+<div class="row"><button class="ghost" id="undo">退一笔</button><button class="ghost" id="save">存花笺</button><button class="button gold" id="again">写一句</button></div></div>
+</section>
+</main>
+</div>
+<dialog id="guide"><button aria-label="关闭" class="close">×</button><h2>用手指种一片花</h2><p>① 在画面上点一下，先种一朵。点「写一句」，可以点例句，也可以写自己的心情。</p><p>② 点哪儿，花就开在哪儿。沿着屏幕划一笔，看看谁会来。</p><p>③ 觉得没说到心里？点「换个词」。再说一句，就能给原来的花园添一种颜色。</p><p class="small">使用本机词句规则，可能猜错。收起后清空。</p><button class="button okay">知道了</button></dialog>
+<dialog id="choose"><button aria-label="关闭" class="close">×</button><h2 id="chooseTitle">哪个词更像？</h2><p id="unknownNote" class="small" hidden>这一句我没听准。可以自己选，也可以只种花。</p><div class="words" id="options"></div>
+<form id="ownWord" class="line" autocomplete="off"><input aria-label="换成自己的词" placeholder="也能自己写个词" required maxlength="6" spellcheck="false"><button class="button">用这个</button></form><button id="only" class="text">不选词，只种花</button></dialog>
+<dialog id="more"><button aria-label="关闭" class="close">×</button><h2>写一句，花会换颜色</h2><p class="small">这朵新花，和原来的花开在一起。</p><form class="line" id="moreForm" autocomplete="off"><input placeholder="写自己的心情…" aria-label="再写一句" maxlength="140" required spellcheck="false"><button class="button">添花</button></form><button id="otherExample" class="text">点例句试试 · 怎么又轮到我了？</button><p class="small">本机配色，不上传、不保存输入。</p></dialog>
+<dialog id="card"><button aria-label="关闭" class="close">×</button><h2>我的一幅花笺</h2><img alt="只有花园画面，不带输入的心情" id="postcard"><p class="small">只留画面。也可以长按图片保存。</p>
+<div class="actions"><a download="我的心花.png" id="copy" class="button">保存图片</a><button class="button" id="share">邀朋友种花</button></div>
+<p class="small disclose">邀请只发玩法链接，不带文字或图片。</p>
+<div id="copyArea" hidden><p id="shareStatus" class="small" role="status"></p><div class="line"><input aria-label="固定试玩链接" readonly id="shareURL"><button class="button" id="copyURL">复制</button></div></div>
+<a id="lake" class="text" href="xinzhou29.html" rel="noreferrer" referrerpolicy="no-referrer">去湖上搭把手　›</a></dialog>
+<script>
+// This is a small, explainable Chinese phrase matcher. All outputs are fixed wording.
+// There is no storage, network, microphone, history or diagnosis.
+const inferMood=(()=>{
+ const direct=[
+  [7,'想静一静',/想静静|想静一静|想安静一会|想一个人(待|呆|静|坐)|想自己(待|呆)一会/],
+  [4,'委屈',/明明不是.{0,7}意思|为什么.{0,4}不听我|没人.{0,3}替我|怎么.{0,4}都怪我|没做错.{0,6}怪我|就不能.{0,6}给我.{0,4}(时间|机会)|我也需要有人/],
+  [4,'委屈',/明明.{0,8}(不是我|我没|不关我|我也尽力)|凭什么(要|让|得|是)我|都要我去|明明.{0,8}(被骂|错怪|怪我)|我都已经尽力了|说了也没人听/],
+  [4,'失落',/没心情|心里.{0,3}空空|心里.{0,3}发空|开心不起来|高兴不起来|怎么都笑不出|心凉了|白费功夫|没人理我|心情.{0,3}(不好|不太好|不怎么好|不大好)/],
+  [3,'疲惫',/我累$|[好很太]困[啊了呀呐]?$|困死|又困又累|不想起|想睡一觉|想好好睡|想放个假|提不起精神|想躺平|想歇歇|身心俱疲|好想休息|好想躺|真想躺|又熬夜|忙到现在|还在.{0,3}加班|不想干了/],
+  [3,'无聊',/无聊|没意思透了|无所事事|好没趣/],
+  [4,'郁闷',/郁闷|心情很糟|不痛快|垂头丧气|心里.{0,4}(发堵|压得慌|沉甸甸)/],
+  [2,'不安',/心里.{0,4}乱|好乱啊|在怕什么|好担忧|怕得|心跳加速|有点儿?慌|一团乱麻|脑子.{0,3}乱|心情.{0,3}乱/],
+  [13,'烦躁',/真.{0,2}无语|好无语|不想理他|不想理她|忍不了|我烦$|烦透|烦人|烦死|心情.{0,3}烦|一肚子火/],
+  [8,'放松',/放松了|很放松|好放松|舒服多了|终于可以歇|感觉轻松|如释重负/],
+  [6,'平静',/我挺好的|我很好[啊呀]?$|心情还行|挺安静的|心里很静|心平气和/],
+  [10,'喜欢',/(?:真的|特别|很|非常|太|好|我)喜欢(?!吃|上网|用|喝|买)|好爱呀/],
+  [10,'想念',/想你了|想他了|想她了|好想回家|很想回家/],
+  [15,'开心',/心情.{0,4}(很好|好极|很棒|不错|真好|真棒|大好|特别好)|真美好|美滋滋|美极了|太美了|好好玩|太好玩|太有意思|喜出望外|美妙|笑得合不拢嘴|太幸运|真幸运|好激动|很激动|太激动/],
+  [0,'羞愧',/羞愧|羞耻|丢脸|丢人|没脸|无地自容|想钻.{0,3}地缝/],
+  [0,'想躲起来',/想躲|想藏起来|不想见人|不敢见人|不敢抬头|特别尴尬|好尴尬/],
+  [0,'不太自信',/不够好|不如别人|好没用|一无是处|自卑|不自信|我不配|觉得自己.{0,4}没用|不值得被|怀疑自己|自我怀疑|我怎么这么笨/],
+  [1,'自豪',/骄傲|自豪|挺佩服自己|为自己点赞|自己真棒|我真厉害|我做到了/],
+  [2,'有压力',/有压力|压力.{0,4}(大|重|山)|压得.{0,6}(喘|透)|喘不过气|快要崩溃|顶不住|绷得太紧/],
+  [2,'担心',/担心|担忧|放心不下|牵挂|操心|发愁|愁死|愁得|怕.{0,6}(搞砸|迟到|来不及|漏|出错|考|失去|赶不上|失败|做不到|做不好|错过|被|来不及|麻烦)/],
+  [2,'焦虑',/焦虑|焦急|忧虑|着急|心急|急死|火烧眉毛|静不下心|坐立不安|心烦意乱|心乱如麻|心里乱|心里.{0,2}乱糟糟/],
+  [2,'害怕',/害怕|恐惧|恐慌|吓死|吓得|吓坏|后怕|越想越怕|我.{0,2}好怕|心惊|发怵|胆战心惊|提心吊胆/],
+  [2,'紧张',/紧张|心慌|慌张|心跳.{0,2}快|手心.{0,3}汗|捏.{0,2}汗|心跳到嗓子眼|慌得|好慌/],
+  [2,'不安',/不安(?!排|装|全)|忐忑|不踏实|七上八下|没底|心.{0,3}悬着|心神不宁|睡不着|失眠|心里.{0,3}打鼓/],
+  [3,'疲惫',/疲惫|疲倦|疲劳|心好?累|好累|很累|太累|真累|有点儿?累|累[了啊死坏惨瘫得透趴到爆呀哇]|^累$|精疲力尽|筋疲力尽|吃不消|累觉不爱|扛不动|累成|身心俱疲|没电了|浑身没劲|😩|😫/],
+  [3,'无力',/无力|无助|无奈|没力气|没办法了|没劲|没精神|提不起|打不起精神|使不上劲|有心无力|一点劲|撑不住|撑不下去|一点动力|什么都不想[做干动]|啥也不想[做干动]|动不了|不想动|不想起床|不想上班|不想说话|懒得动|想躺平|好想躺|只想躺|心好空|麻木/],
+  [4,'委屈',/委屈|冤枉|不公平|没人理解我|谁.{0,2}理解我|没人心疼|没人.{0,3}(看见我|在乎我|听我)|鼻子.{0,2}酸|憋屈|心酸|窝囊|有苦说不出|被忽视|被误解/],
+  [4,'失落',/失落|失望|落空|遗憾|可惜了|白忙|空欢喜|错过了|高兴不起来|开心不起来|没盼头|不开心|不高兴|不快乐|有点儿?丧/],
+  [4,'沮丧',/沮丧|低落|消沉|灰心|泄气|挫败|心灰意冷|看不到希望|没希望|一败涂地|打击很大|心情.{0,4}(不好|糟|差)|好失败|垂头丧气|好丧/],
+  [4,'孤单',/孤单|孤独|寂寞|空落落|空荡荡|没.?人陪|没人说话|没人懂|没人听|连个说话的人|只剩我一个/],
+  [4,'难过',/难过|悲伤|伤心|悲哀|难受|悲痛|心痛|想哭|哭了|眼泪|掉泪|眼圈.{0,3}红|心碎|心塞|心里.{0,3}(堵|闷|酸|苦|涩)|闷闷不乐|不是滋味|😭|😢|🥺|😔|🙁/],
+  [5,'困惑',/困惑|迷茫|困扰|迷惑|不理解|搞不懂|不明白|想不明白|想不通|看不懂|糊涂|懵了|摸不着头脑|不知道.{0,4}(怎么办|如何是好|往哪走|怎么选|该选)|纠结/],
+  [5,'心里清楚了',/理清|弄懂了|搞懂了|明白了|看清了|想明白了|知道怎么做了|有头绪了|思路.{0,2}清晰/],
+  [6,'平静',/平静|平和|平复|安宁|安定下来|安静下来|静下来了|心静|安稳|踏实|安心|心里.{0,2}静|安下心|安然|心如止水/],
+  [7,'从容',/从容|不慌不忙|不着急|不赶时间|慢慢来|顺其自然|不急了|不急不躁|淡定|自在|挺轻松|很轻松|好轻松|好惬意|悠闲/],
+  [8,'释然',/释然|释怀|想开了|放下了|想通了|放过自己|接受了|看开了|如释重负|松了?.{0,3}口气|轻松多了|好多了|好受多了|没事了|放心了|缓过来了|雨过天晴|总算结束了/],
+  [9,'期待',/期待|盼着|盼望|好想(?!哭|躲|睡|歇|放假|躺|休息|你|妈妈|爸爸|他|她|家|回家)|真想再|渴望|向往|羡慕|巴不得|等不及|迫不及待|要是能.{1,24}就好|好希望/],
+  [10,'想念',/想念|思念|想家|好想你|好想他|好想她|好想爸|好想妈|好想我[爸妈]|怀念|挂念|想妈妈|想爸爸/],
+  [10,'温暖',/温暖|暖心|暖暖|心里一暖|心头一热|被爱|被惦记|被懂得|被理解|被看见|心疼|好感动|很感动|感动了|感恩|幸福|爱你|🥰|❤️/],
+  [11,'豁然开朗',/豁然开朗|一下子开朗|眼前一亮|茅塞顿开|恍然大悟|一下子通透|醍醐灌顶|柳暗花明/],
+  [12,'内疚',/内疚|愧疚|自责|过意不去|亏欠|很愧|怪我自己|都是我的错|都怪我|怪自己|对不起(他|她|家人|孩子|父母|自己)|良心不安/],
+  [12,'后悔',/后悔|懊悔|懊恼|早知道|早知如此|我不该|当初就该|真不该|悔不当初/],
+  [13,'反感',/反感|讨厌|恶心死|真恶心|厌恶|很抵触|很排斥|忍无可忍/],
+  [13,'烦躁',/烦躁|烦恼|烦(?!请|劳|人家|琐|难|我帮)(?=[啊了死透人得惨呀呐爆心着呢闷]|$)|心烦|有点烦|好烦|很烦|烦不烦|受不了|够了$|没完没了|不耐烦|抓狂|真是服了|😤/],
+  [13,'生气',/生气|气愤|愤怒|火大|火冒三丈|气死|气炸|气坏|气到|气得|气不打|好气|真气|越想越气|气人|来气|可恶|太过分|发火|恼火|窝火|欺负人|😡|😠|🤬/],
+  [14,'有了勇气',/勇气|勇敢|敢于|鼓起勇|豁出去了|硬着头皮|敢试|我敢|敢迈|准备好了/],
+  [15,'开心',/开心|高兴|快乐|喜悦|兴奋|惊喜|特别棒|好棒|太棒|真棒|太好了|太好啦|真好[啊呀了]?$|好幸福|好美|满足感|好满足|笑出声|哈哈哈|笑死我|乐开花|嘴角.{0,5}(下来|翘|上扬|上扬|压不住)|忍不住笑|好幸运|🥳|😁|😄|😊|🤣|😆/],
+  [16,'有了干劲',/干劲|充满动力|充满希望|有希望了|跃跃欲试|有信心|有动力|动力十足|我决定了|愿意.{0,5}试|想试试看|今天就开始|现在就开始|先迈.{0,3}步|先试.{0,4}步|试一试|迈出了第一步/]
+ ];
+ const hints=[
+  [4,'委屈',/(怎么|凭什么|为什么|为啥).{0,6}(又|总|老|全|都|还).{0,7}(我|轮到)|又(得|是|要|让|轮到|剩下)我(来|去|干|一个人|收拾|承担|了)|每次.{0,4}(让我|是我)|没人.{0,4}(提我|看见|在意|听我|问我|注意到)|明明.{0,14}(没做错|做了|努力|出了力|帮了)|我做什么都不对|都怪到我|好心.{0,6}没好报|我也想被|谁来.{0,4}(管我|帮我|照顾我)/],
+  [4,'失落',/又没(有)?(做|画|赶|考|等|办|完|成|过)|努力了?.{0,6}还是没|还是没.{0,5}(成|完|做好|通过|成功|回我|等到)|一直没.{0,4}回我|等了.{0,7}没.{0,4}来|怎么都做不好|说好的.{0,6}(又|没)|白等|被拒绝|又失败|又搞砸|全白费|没有人记得/],
+  [2,'担心',/万一.{1,16}(呢|怎么办|不|又|没|错)|总怕|生怕|就怕|我怕|还是怕|怕自己|怕来不及|老是想.{0,5}怎么办|会不会.{0,10}(迟到|来不及|出错|失败|又|不好|不行)|来不及了|等消息.{0,6}(看|刷)|一直.{0,3}(刷|看)手机|翻来覆去|辗转反侧|脑子.{0,5}停不下来/],
+  [3,'疲惫',/忙了?.{0,3}(整?天|从早到晚|整夜|一宿|一天|一晚上)|忙到现在|忙不完|忙得.{0,8}(没|不)|又要加班|加班到|总有.{0,4}做不完|干不完|做不完的|连.{0,6}(坐|歇|喘|喝口水).{0,7}(没|不)|好想休息|只想.{0,6}(睡|躺|休息|歇|瘫)|想瘫|眼睛.{0,3}睁不开|不想干了|不想说一句话/],
+  [13,'烦躁',/能不能.{0,6}(别|不要|安静)|别再.{0,6}(催|烦|说)|一直催|又在催|催个不停|一遍又一遍|说了.{0,3}遍|又来了[啊呀！!]*$|烂摊子|还要等多久|怎么还没完|有完没完/],
+  [12,'后悔',/要是当时|就不该|要是没说|说重了|又搞砸了/],
+  [10,'温暖',/有人.{0,6}(记得|特意|给我留)|还记得我|给我留了.{0,6}(灯|饭|汤)|给了我一个拥抱/],
+  [15,'开心',/终于.{0,9}(做到|成功|完成|考上|通过|实现|做完|学会|找到了|等到)|收到.{0,4}(好消息|录取通知)|太顺利了|美好的一天/],
+  [7,'从容',/慢一点也|不必赶|不赶了|慢一点没关系/],
+  [16,'有了干劲',/打算先|可以先试|先做一点|就从.{0,6}开始|我愿意.{0,6}开始/]
+ ];
+ const others=/他|她|他们|她们|对方|朋友|同事|同学|老婆|丈夫|老公|家人|老师|同桌|邻居|[爸妈]爸?|妈妈|孩子|小孩|儿子|女儿|你|您|别人|大家|同伴|妹妹|弟弟|姐姐|哥哥|同事|小[王刘李张赵陈黄]/g;
+ const negatives=/(?:不再|不是|不太|不怎么|不|没那么|没觉得|没有|没|并非|千万别|不要|无需|不会|不觉得|没有感到|并没有|谈不上|好像不|用不着|不能|没法)(?:再|很|太|真|觉得|感到|感觉|特别|那么|什么|什么好|一点儿?|那么的|是|多|够)?$/;
+ const reported=/(?:他说|她说|你说|别人说|有人说|转述|引用|告诉我|他说他|她说她|说自己|说他|说她|问我|听说|听人说|说你|举例|假如我|如果我|假设|比如我)/;
+ const educational=/翻译|造句|的意思是|是什么(?:意思|情绪|颜色)|什么意思|怎么读|这个词|这个字|举个例子|怎么写|代表什么|举例说明|歌词|这句话|讲个故事|请分析|写一首|帮我写/;
+ return function inferMood(raw){
+   const line=String(raw||'').slice(0,420).replace(/[“「『《‘"'【][^”」』》’"'】]*[”」』》’"'】]/g,'。').replace(/[\s\u200b-\u200d\ufeff]/gu,'').replace(/麻烦(?:你|您|请|帮|问|一下|了|事|大|小|多|$)/g,'');
+   if(!line||educational.test(line))return null;
+   const pieces=line.replace(/(?:但是|可是|不过|而是|但我|可我|此刻|现在|这会儿|如今|此时|其实|后来|结果却|然而)/g,(a,j)=>j&&line[j-1]==='到'?a:'，'+a).split(/[。！？，、；,;!?\n…～]+/).filter(Boolean);
+   let best=null,otherSpeaker=false;
+   for(let n=0;n<pieces.length;n++){
+     const p=pieces[n];
+     if(/^(?:别|你别|您别|请你|请不要|不要再|希望你|祝你|愿你|你要|但愿|祝大家|愿大家)/.test(p)){otherSpeaker=true;continue}
+     if(/^(?:我|但我|可我|这会|现在|而我|可是我|自己|其实我|心里|此刻)/.test(p))otherSpeaker=false;
+     if(reported.test(p)){otherSpeaker=true;continue}
+     if(/^(?:之前|以前|从前|过去|曾经|昨天|上周|原来|一开始|本来|刚才|小时候|那时|曾有|上次)/.test(p)&&n<pieces.length-1)continue;
+     if(/^(?:现在|此刻|这会儿|如今|此时)/.test(p)&&best&&!/^(?:现在|此刻|这会儿|如今|此时)(?:还是|依然|仍然|也|更)/.test(p)&&
+        !(best.tone===8&&/(?:不再|不|没那么)(?:难过|生气|担心|烦|害怕)/.test(p)))best=null;
+     for(const [list,strength] of [[direct,3],[hints,1]]){
+       for(const [tone,word,pattern] of list){
+         const m=pattern.exec(p);
+         if(!m)continue;
+         const before=p.slice(0,m.index),after=p.slice(m.index+m[0].length);
+         if(negatives.test(before)||/(?:想要|希望能|希望我|以为会|假如|要是|想让人|如果|可能会|学会|装作|假装|让我别|看起来|别让|你能|不该)(?:很|更|再)?$/.test(before))continue;
+         if(/^不起来/.test(after)||/^(?:吗|是什么|怎么办才好|的时候应该|这个词|的反义词)/.test(after)&&!before.includes('我'))continue;
+         if(/(?:开不开心|生不生气|担不担心|难不难过|高不高兴|累不累|不开心吗|不开心吧|不紧张吗|快不快乐|开开心心每一天)/.test(p))continue;
+         const subject=before.replace(/想家|别人都说|我自己|我本人/g,'我').replace(/^(因为|虽然|当|看见|看到|听到)/,'');
+         const who=subject.match(others);
+         const self=subject.lastIndexOf('我');
+         if(/(?:我觉得|我认为|我看|我想|我知道|我发现|我猜|我感觉|好像)(?:他|她|你|妈妈|爸爸|我?朋友|我?同事|孩子)(?:现在|今天|也|是|很|特别|有点|一定|比较|应该|好像|非常|好|不|可能)*$/.test(before))continue;
+         if(who&&self<=subject.lastIndexOf(who[who.length-1])&&!/(?:让|令|使|害得|气得|弄得)我|为.+感到|对.+感到|替.+感到|我.{0,3}(觉得|感到|替|对|为|因为|怕)|没人|连个|没人提|都不|轮到|我的心|看得我|想起|给我/.test(before))continue;
+         if(otherSpeaker&&self<0&&!m[0].includes('我'))continue;
+         if(!before&&/^(?:你|他|她|您|大家)/.test(p))continue;
+         if(word==='失落'&&/没有不开心|没有不高兴|没不开心|不是不开心/.test(p))continue;
+         const score=strength+(n+1)/pieces.length*.55+(.2*m.index/Math.max(p.length,1))+
+           (/^(?:但|可我|而是|只是|其实|现在|这会|如今|此刻|结果|不过|后来)/.test(p)?1.3:0)+
+           (/我|心里/.test(before)?.24:0)+(/特别|太|非常|简直|真的很/.test(before)?.28:0);
+         if(!best||score>=best.score)best={tone,word,score};
+       }
+     }
+     if(/^(?:他|她|你|您|朋友|同事|孩子|老师|我[的]?(爸|妈|同事|朋友|孩子|女儿|儿子))/.test(p)&&!/(?:让我|使我|但我|我却)/.test(p))otherSpeaker=true;
+   }
+   return best?{tone:best.tone,word:best.word}:null;
+ };
+})();
+
+</script>
+<script>
+'use strict'
+;(()=>{
+const $=s=>document.getElementById(s),cv=$("pond"),c=cv.getContext("2d",{alpha:false})
+const TAU=Math.PI*2,rand=Math.random,sin=Math.sin,cos=Math.cos,mix=(a,b,k)=>a+(b-a)*k,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+const rnd=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+const rgba=(hex,a)=>hex+' '+a
+const reduced=window.matchMedia('(prefers-reduced-motion:reduce)')
+const layer=(w,h)=>{let s=document.createElement('canvas');s.width=Math.round(w);s.height=Math.round(h);return s}
+function linear(ctx,x,y,x2,y2,stops){let g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([n,col])=>g.addColorStop(n,col));return g}
+function radial(ctx,x,y,r,stops){let g=ctx.createRadialGradient(x,y,0,x,y,r);stops.forEach(([n,col])=>g.addColorStop(n,col));return g}
+function dot(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+function blob(ctx,x,y,r,color){let g=radial(ctx,x,y,r,[[0,color],[1,color.substring(0,7)+'00']]);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+function shape(ctx,d,fill,stroke,width=1){if(fill){ctx.fillStyle=fill;ctx.fill(d)}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke(d)}}
+function star(ctx,x,y,r,a){ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.globalAlpha*=a;shape(ctx,new Path2D("M0 -1 Q.03 -.04 .72 0 Q.03 .04 0 1 Q-.03 .04 -.72 0 Q-.03 -.04 0 -1Z"),"#fff5ce");ctx.restore()}
+// Sky, horizon, foliage, petals, pollen and veins.
+const themes=[
+["#241335","#713e6b","#cb8391","#efb3d1","#af5b9d"],["#231743","#674687","#b584ca","#dcb6ff","#8957ce"],
+["#171643","#343365","#796ec1","#c8bffc","#6457c6"],["#182831","#4f626e","#b7ac9e","#f6deba","#b99881"],
+["#0b1b42","#235591","#799bc1","#aed9ff","#437cd5"],["#192f50","#4679a6","#88cfc8","#c2f3ff","#5babe0"],
+["#042c3a","#0b696c","#6ac1b2","#baf4db","#43bdb3"],["#22323a","#4b6e74","#a7b6ad","#d9e6db","#7eafa8"],
+["#0a3136","#286154","#8db980","#a4e7b0","#319683"],["#421c3b","#9b3566","#df8367","#ffb8d6","#d34178"],
+["#512139","#ad4d69","#f2997f","#ffc0ce","#dc577d"],["#213042","#716c78","#cdb69a","#fff2db","#e3af94"],
+["#301f34","#87493f","#bf7966","#ffd4ad","#cf7357"],["#411722","#a7393d","#ed8655","#ffbb9e","#ef423c"],
+["#431e2a","#a65742","#ef9959","#ffc774","#e96d39"],["#412224","#b26637","#efb766","#ffe492","#f8a041"],
+["#173333","#34745a","#8ab86e","#d8ec9a","#76bf53"],["#071d2e","#104850","#649682","#ffcb9c","#e16d65"]
+]
+const labels=["暗梅紫","葡萄紫","暗靛紫","雾蓝灰","雨幕蓝","霁蓝","天水青","烟青灰","松叶绿","玫瑰红","海棠粉","珠光白","铁锈褐","朱砂红","琥珀橙","桂花金","新芽绿","松石青"]
+let W,H,D,game=false,tone=17,choice=null,sample=false,sceneImage,prev=null,change=0,firstTime=0
+let plants=[],pollen=[],trails=[],ripples=[],drag=null,visitor=null,erase=[],session=0,stroke=0,actions=0,start=performance.now(),paused=0,seedCount=1
+const weather=rnd(1229)
+const glints=Array.from({length:76},()=>({x:weather(),y:weather(),s:weather()*1.65+.46,f:weather()*0.46+.3,t:weather()*TAU}))
+let cache=new Map(),settled=new Map()
+function petalSheet(index,type){
+ let key=index+'-'+type
+ if(cache.has(key)){let sprite=cache.get(key);cache.delete(key);cache.set(key,sprite);return sprite}
+ let R=rnd(97+index*19+type*233),p=themes[index],top=p[3],end=p[4]
+ let layers=[]
+ // Rounded cosmos, translucent lotus, serrated poppy, and camellia.
+ let n=[8,11,6,9][type],b=[.47,.29,.72,.49][type]
+ for(let l=0;l<3;l++){
+   let s=layer(420,420),g=s.getContext("2d");g.translate(210,210);g.rotate(.35+l*Math.PI/n)
+   let m=n-l,length=[182,140,91][l],alpha=[.80,.90,1][l]
+   for(let k=0;k<m;k++){
+      g.save();g.rotate(k*TAU/m+.05*(R()-.5))
+      let L=length*(.9+.16*R()),B=b*L*(.89+.16*R()),h=B*(.5-R())*.25
+      g.translate(0,-7);g.beginPath();g.moveTo(0,0)
+      if(type==1){
+        g.bezierCurveTo(-B*.77,-L*.32,-B,-L*.54,h,-L)
+        g.bezierCurveTo(B,-L*.6,B*.95,-L*.29,0,0)
+      }else if(type==2){
+        g.bezierCurveTo(-B*.52,-L*.35,-B*1.3,-L*.55,-B*.7,-L*.89)
+        for(let i=0;i<15;i++){let x=(i+1)/15*1.4-.7;g.lineTo(B*x,-L*(1.01-Math.pow(x,2)*.33+R()*.035))}
+        g.bezierCurveTo(B*1.1,-L*.65,B*.7,-L*.21,0,0)
+      }else{
+        g.bezierCurveTo(-B*.36,-L*.28,-B*1.32,-L*.83,-B*.46,-L)
+        g.bezierCurveTo(-B*.18,-L*1.055,-B*.08,-L*.91,h,-L*.94)
+        g.bezierCurveTo(B*.36,-L*1.12,B*.92,-L*.91,B*.74,-L*.6)
+        g.bezierCurveTo(B*.67,-L*.38,B*.25,-L*.19,0,0)
+      }
+      g.closePath();g.globalAlpha=alpha
+      g.fillStyle=linear(g,0,0,B*.15,-L,[[0,'#5d354bd9'],[.18,end],[.63,top],[.96,'#fffbec'],[1,'#fff4d6']])
+      g.fill();g.strokeStyle='#ffeac0d9';g.lineWidth=1.4;g.stroke();g.clip()
+      g.globalAlpha=.90
+      g.fillStyle=linear(g,-B,0,B,0,[[0,'#3a203759'],[.35,end+'35'],[.45,'#fff6c525'],[.75,'#ffffff3d'],[1,'#86355355']]);g.fillRect(-B,-L*1.1,2*B,1.2*L)
+      for(let j=-9;j<=9;j++){
+        let k=j/9,deep=.56+R()*.53
+        g.beginPath();g.moveTo(0,0)
+        g.bezierCurveTo(k*B*.09,-L*.26,k*B*.98,-L*.6,k*B*.76+h*.5,-L*deep)
+        g.strokeStyle=j%4==0?'#fff6c39b':(j%2?'#8b46442e':'#fffce370')
+        g.lineWidth=.65+R()*1.1;g.stroke()
+      }
+      for(let j=0;j<50;j++)dot(g,(R()-.5)*B*1.5,-L*R(),R()*.95,'#fff6dc6d')
+      g.restore()
+   }
+   layers.push(s)
+ }
+ let disk=layer(420,420),g=disk.getContext('2d')
+ g.translate(210,210);dot(g,0,0,48,radial(g,0,0,48,[[0,"#fffccf"],[.32,"#ffc554"],[.76,"#c1622d"],[1,"#9a463a00"]]))
+ for(let i=0;i<97;i++){
+   let theta=i*2.399963,rad=6+Math.sqrt(i/97)*46*(.87+R()*.29)
+   let x=cos(theta)*rad,y=sin(theta)*rad
+   g.beginPath();g.moveTo(.33*x,.33*y);g.quadraticCurveTo(.62*x-3,.7*y+2,x,y)
+   g.strokeStyle=i%3?'#8c392dab':'#fffacfc9';g.lineWidth=1.2;g.stroke()
+   dot(g,x,y,R()*1.5+1.3,i%4?'#ffe082':'#fffdd4')
+ }
+ blob(g,0,0,37,'#fff6ba');dot(g,0,0,5,'#fffade');layers.push(disk)
+ if(cache.size>=10)cache.delete(cache.keys().next().value)
+ cache.set(key,layers);return layers
+}
+function flower(g,x,y,r,index,type,rotation=0,progress=1,sy=1) {
+ g.save();g.translate(x,y);g.scale(1,sy);g.rotate(rotation)
+ if(progress>=1){
+   let large=r>87,key=index+'-'+type+'-'+Number(large),sprite=settled.get(key)
+   if(!sprite){
+     let edge=large?420:224
+     sprite=layer(edge,edge);let ctx=sprite.getContext("2d")
+     for(let part of petalSheet(index,type))ctx.drawImage(part,0,0,edge,edge)
+     if(settled.size>=66)settled.delete(settled.keys().next().value)
+     settled.set(key,sprite)
+   }
+   g.drawImage(sprite,-r,-r,2*r,2*r);g.restore();return
+ }
+ let parts=petalSheet(index,type)
+ if(progress<1)blob(g,0,0,r*1.5,'#ffe4a07a')
+ for(let j=0;j<4;j++){
+   let v=clamp((progress-.09*j)/(.73))
+   let mag=v>=1?1:1+1.42*Math.pow(v-1,3)+.42*Math.pow(v-1,2)
+   if(mag<.02)continue
+   g.save();g.rotate((1-v)*(.8-j*.08));let rad=r*mag
+   g.drawImage(parts[j],-rad,-rad,rad*2,rad*2);g.restore()
+ }
+ g.restore()
+}
+function leaf(g,x,y,r,rot,shade,light,flip){
+ g.save();g.translate(x,y);g.rotate(rot);g.scale(r*(flip?-1:1),r)
+ const path=new Path2D("M0 0Q.18 -.76 -.23 -1 Q.1 -.88 .26 -.61Q.37 -.33 0 0Z")
+ shape(g,path,linear(g,.26,0,-.32,-.25,[[0,shade],[.47,light],[1,shade]]),'#ffffd132',.011)
+ shape(g,new Path2D("M0 0Q.26 -.55 -.23 -1"),null,'#f8eed88c',.012)
+ for(let i=1;i<=6;i++){
+   let a=i/9;g.beginPath();g.moveTo(.3*a-.4*a*a,-a);g.lineTo(.27-a*.14,-a-.095)
+   g.lineWidth=.006;g.strokeStyle='#fffacd4a';g.stroke()
+ }
+ g.restore()
+}
+function stem(g,x,y,r,delta,height,alpha=1,leaves=2){
+ g.save();g.globalAlpha*=alpha
+ let startX=x+delta,startY=y+height
+ let a=[startX,startY],b=[startX+delta*.5,y+height*.46],e=[x-delta*.48,y+height*.29]
+ g.beginPath();g.moveTo(...a);g.bezierCurveTo(...b,...e,x,y)
+ g.lineWidth=clamp(r*.045,1.3,5)
+ g.strokeStyle=linear(g,0,y,0,startY,[[0,'#f3de95'],[.39,'#94b386'],[1,'#154f51']]);g.stroke()
+ for(let j=0;j<leaves;j++){
+   let t=1-(.29+.34*j),q=1-t
+   let X=q*q*q*a[0]+3*q*q*t*b[0]+3*q*t*t*e[0]+t*t*t*x,Y=q*q*q*a[1]+3*q*q*t*b[1]+3*q*t*t*e[1]+t*t*t*y
+   let sign=(j%2===0)===(delta>0)?1:-1
+   leaf(g,X,Y,clamp(r*(1.15+j*.22),10,height*.44),sign*1.22,'#084847','#83b299',sign<0)
+ }
+ g.restore()
+}
+function backdrop(idx,home){
+ let R=rnd(816),p=themes[idx],L=Math.min(W,H),s=layer(W*D,H*D),g=s.getContext("2d")
+ g.scale(D,D);g.fillStyle=linear(g,0,0,0,H,[[0,p[0]],[.34,p[1]],[.64,p[2]],[.79,p[1]],[1,p[0]]])
+ g.fillRect(0,0,W,H)
+ let glow=radial(g,W*.53,H*.57,L*.72,[[0,p[3]+(home?'42':'78')],[.72,p[3]+'0a'],[1,p[3]+'00']])
+ g.fillStyle=glow;g.fillRect(0,0,W,H)
+ for(let i=0;i<46;i++){
+   let r=L*(.006+R()*.08),x=R()*W,y=H*(.28+R()*.55)
+   blob(g,x,y,r,i%2?p[3]+'25':'#e0ffe719')
+ }
+ for(let i=0;i<235;i++)dot(g,R()*W,R()*H,R()*.96+.08,'#fff8de'+['49','66','80','35'][i%4])
+ // Hand-cut layers of mist and receding hills. Their silhouettes stay fixed on a colour change.
+ const horizon=H*.62
+ for(let j=0;j<5;j++){
+   g.beginPath();g.moveTo(0,H)
+   let offset=R()*7,micro=0
+   for(let x=0;x<=W+8;x+=3){
+     let f=x/W,dist=(f-.50)**2*3.2
+     micro=micro*.88+(R()-.5)*2.9
+     let y=horizon+H*.048*j+L*(.05*sin(f*7+offset)+.018*sin(f*21+offset)+.006*cos(f*57+2*offset)-dist*(.135+j*.021))+micro
+     g.lineTo(x,y)
+   }
+   g.lineTo(W,H);g.closePath()
+   g.fillStyle=linear(g,0,horizon-.15*L+j*H*.05,0,horizon+.19*L+j*H*.05,[[0,p[0]+['50','73','8f','b6','ea'][j]],[1,p[0]+'15']]);g.fill()
+ }
+ g.fillStyle=linear(g,0,H*.48,0,H,[[0,p[0]+'00'],[.67,p[0]+'c2'],[1,p[0]]]);g.fillRect(0,H*.48,W,H*.53)
+ for(let k of [-1,1]){
+   g.save();g.translate(k<0?0:W,H);g.scale(k<0?1:-1,1)
+   let base=Math.min(L,610)
+   for(let i=0;i<35;i++){
+     let x=R()*.45*base,y=-(.1+R()*.44)*H*(1-x/(.58*base))
+     let r=(.034+R()*.047)*base;g.globalAlpha=.19+R()*.39
+     stem(g,x,y,r,-x*.51-R()*base*.22,-y*1.12,1,2)
+     if(i%2==0) {
+       g.save();g.translate(x,y);g.rotate(-.22+R()*.7)
+       for(let j=0;j<6;j++){
+          g.beginPath();g.ellipse(0,-r*.42,.19*r,r*.46,0,0,TAU);g.fillStyle=(i%4?p[2]:p[3])+'99';g.fill();g.rotate(TAU/6)
+       }
+       dot(g,0,0,.12*r,'#e8d58f');g.restore()
+     }
+   }
+   for(let i=0;i<6;i++){
+     let x=base*(.012+i*.052)+(R()-.5)*base*.07,y=-(.15+R()*.14)*H*(1-i/9)
+     let r=base*(.052+R()*.055)*(i===1?1.45:1)
+     g.globalAlpha=home?.89:.61
+     stem(g,x,y,r,-.19*x-R()*r,-y*1.1)
+     flower(g,x,y,r,[idx,6,15,idx,11,idx][i],(i+(k>0?1:0))%4,R()*2,1,.8+R()*.2)
+   }
+   g.restore()
+ }
+ // paper texture
+ let tx=layer(160,160),ct=tx.getContext('2d'),data=ct.createImageData(160,160)
+ for(let i=0;i<data.data.length;i+=4){
+   let n=R()<.5?0:255
+   data.data[i]=n;data.data[i+1]=n;data.data[i+2]=n;data.data[i+3]=R()*12
+ }
+ ct.putImageData(data,0,0);g.fillStyle=g.createPattern(tx,'repeat');g.fillRect(0,0,W,H)
+ g.fillStyle=linear(g,0,0,0,H,[[0,'#011a2b49'],[.35,'#011a2b00'],[.68,'#011a2b00'],[1,'#02182574']]);g.fillRect(0,0,W,H)
+ return s
+}
+function dimensions() {
+ let h=Math.min(H*.20,W*.29,163)
+ let y=H*.50
+ if(H<690)y=H*.466
+ if(H<471){h=Math.min(H*.21,W*.24);y=H*.48}
+ return {x:W*.5,y,r:h}
+}
+function seed(g,t){
+ let {x,y,r}=dimensions(),b=sin(t*1.9),swing=sin(t*.94)*r*.017
+ x+=swing;y-=r*b*.021
+ stem(g,x,y+r*.13,r*.93,r*.31,H-y,.95,2)
+ blob(g,x,y,r*(1.56+.06*b),'#ffc7843d')
+ g.save();g.translate(x,y)
+ for(let i=0;i<2;i++){
+   g.beginPath();g.arc(0,0,r*(1.08+i*.05),0,TAU)
+   g.setLineDash(i===0?[1,6]:[]);g.lineWidth=i===0?1.27:.8;g.strokeStyle='#ffedba99';g.stroke()
+ }
+ g.setLineDash([])
+ for(let j=0;j<10;j++){
+   let a=j*TAU/10+t*.075
+   star(g,r*1.13*cos(a),r*1.13*sin(a),j%2?3.3:5.1,.8)
+ }
+ g.restore()
+ flower(g,x,y,r*(1+.038*b),17,0,.12+.03*sin(t*.7),1,.93)
+ blob(g,x,y,r*.36,'#fff59eec')
+ star(g,x,y,r*(.165+.024*b),1)
+}
+function wingArt(){
+ let s=layer(175,190),g=s.getContext("2d")
+ g.scale(1.7,1.7)
+ let edge='#3c2639'
+ const main=linear(g,15,34,89,12,[[0,'#bf3823'],[.34,'#fa782b'],[.68,'#ffdd6c'],[1,'#fffac8']])
+ const back=linear(g,0,52,70,80,[[0,'#ef6740'],[1,'#ffd875']])
+ shape(g,new Path2D("M 3 59 Q 61 30 75 56 Q80 69 68 78 Q71 87 55 91 Q44 93 52 109 Q33 100 31 95 Q18 97 15 83 Z"),back,edge,4)
+ shape(g,new Path2D("M 4 62 Q24 14 84 4 Q99 0 94 13 Q91 23 87 32 Q90 38 83 42 Q82 53 71 55 Q66 61 50 61Z"),main,edge,5)
+ shape(g,new Path2D("M3 62Q25 52 47 37L87 11 M45 38 L87 27 M26 50 L80 39 M32 58L72 52 M5 63L70 67 M5 63Q34 70 61 84 M6 63Q23 84 33 94"),null,edge,1.7)
+ shape(g,new Path2D("M65 8Q93 -1 96 9L88 33 Q82 42 75 45Z"),edge)
+ for(let j=0;j<5;j++) dot(g,83+5*sin(j),11+j*6,2.2,'#fffae2')
+ for(let j=0;j<6;j++)dot(g,27+7*j,85+4*sin(j*.9),2.4,edge)
+ return s
+}
+const wing=wingArt()
+function butterfly(g,x,y,size,t,angle){
+ g.save();g.translate(x,y);g.rotate(angle);let unit=size/96;g.scale(unit,unit)
+ blob(g,0,0,130,'#ffdd646b')
+ let flap=reduced.matches?.86:.25+.75*Math.abs(cos(t*11+.7*sin(t*5)))
+ for(let dir of [-1,1]){
+   g.save();g.scale(dir*flap,1);g.rotate(.06*sin(t*18))
+   g.drawImage(wing,0,-61,103,112)
+   g.restore()
+ }
+ g.beginPath();g.ellipse(0,3,5,29,0,0,TAU);g.fillStyle='#241e2b';g.fill()
+ dot(g,0,-22,6,'#392737')
+ shape(g,new Path2D("M0 -21Q7 -48 19 -52M0 -21Q-7 -48 -19 -52"),null,'#352739',2.3)
+ dot(g,-19,-52,2.9,'#ffde8b');dot(g,19,-52,2.9,'#ffde8b')
+ g.restore()
+}
+function splash(x,y,r,t,idx){
+ if(reduced.matches)return
+ let p=themes[idx]
+ for(let i=0;i<(r>40?16:7);i++){
+   let rad=r*(.5+rand()),ang=rand()*TAU
+   pollen.push({x:x/W,y:y/H,dx:rad*cos(ang),dy:rad*sin(ang),size:rand()*2.3+.7,life:430+rand()*640,t,color:i%2?p[3]:'#fff3b2'})
+ }
+ if(pollen.length>170)pollen.splice(0,pollen.length-170)
+ ripples.push({t,x:x/W,y:y/H,r})
+ if(ripples.length>10)ripples.shift()
+}
+function seedPlant(x,y,r,t,kind=0){
+ let type=(tone+seedCount++)%4
+ let item={x:x/W,y:y/H,r:r/Math.min(W,H),t,kind,tone,type,theta:rand()*1.6,sy:.84+rand()*.16,stem:rand()>.5?1:-1,id:stroke,session}
+ plants.push(item)
+ splash(x,y,r,t,tone)
+ if(plants.length>70)plants.splice(0,plants.length-70)
+ return item
+}
+function plant(ctx,p,now,frozen=false){
+ let f=reduced.matches||frozen?1:clamp((now-p.t)/(p.kind?670:460)),r=p.r*Math.min(W,H),x=p.x*W,y=p.y*H
+ if(f<=0)return
+ let sway=frozen||reduced.matches?0:sin((now-p.t)*.0012+p.theta*7)*r*.022
+ x+=sway
+ if(p.kind) {
+   let h=Math.min(H-y+4,Math.max(r*3,r*4.4))
+   ctx.save();ctx.globalAlpha=.7*smooth(f*3)
+   stem(ctx,x,y,r*.8,p.stem*r*.47,h,1,2)
+   ctx.restore()
+ }
+ flower(ctx,x,y,r,p.tone,p.type,p.theta+.8*sway/r,f,p.sy)
+}
+function drawTrail(g,path,now,print=false) {
+ let list=path.list
+ if(list.length<2)return
+ let get=i=>[list[i].x*W,list[i].y*H]
+ let draw=()=>{g.beginPath();g.moveTo(...get(0));for(let i=1;i<list.length-1;i++){
+    let [x,y]=get(i),[X,Y]=get(i+1);g.quadraticCurveTo(x,y,(x+X)*.5,(y+Y)*.5)
+ }g.lineTo(...get(list.length-1));g.stroke()}
+ g.save();g.lineCap='round'
+ let a=print||reduced.matches?0:clamp(1-(now-path.t)/2000)
+ g.strokeStyle='#ffbd7e';g.lineWidth=7;g.globalAlpha=.11+a*.11;draw()
+ g.strokeStyle='#fff2bc';g.lineWidth=1.9;g.globalAlpha=.56+a*.39;draw()
+ g.restore()
+}
+function renderGarden(g,now,print=false){
+ for(let path of trails)drawTrail(g,path,now,print)
+ for(let p of plants)plant(g,p,now,print)
+}
+function introduceBird(points,t){
+ let p=points.slice()
+ if(!p.length)return
+ let map=[0]
+ for(let j=1;j<p.length;j++)map.push(map[j-1]+Math.hypot((p[j].x-p[j-1].x)*W,(p[j].y-p[j-1].y)*H))
+ let length=map[map.length-1]
+ visitor={p,map,length,when:t,duration:clamp(length*3.6,950,6100)}
+}
+function visit(g,now,print=false){
+ if(!visitor)return
+ const {p,map,length,when,duration}=visitor
+ let clock=(now-when)
+ let f=reduced.matches||print?1:clamp(clock/duration),s=length*smooth(f)
+ let x,y,angle=0
+ if(f<.997&&length>0){
+    let i=1
+    while(i<p.length-1&&map[i]<s)i++
+    let a=p[i-1],b=p[i],k=(s-map[i-1])/(map[i]-map[i-1]||1)
+    x=W*mix(a.x,b.x,k);y=H*mix(a.y,b.y,k)
+    angle=clamp((b.x-a.x)*8,-.51,.51)
+ }else{
+    x=p[p.length-1].x*W;y=p[p.length-1].y*H
+ }
+ let w=clamp(Math.min(W,H)*.087,28,56)
+ let t=reduced.matches||print?0:clock*.001
+ x+=w*.54*sin(t*2.15);y-=w*(1.20-.34*sin(t*4.8))
+ x=clamp(x,w,W-w);y=clamp(y,78,H-65)
+ butterfly(g,x,y,w,t,angle+.35*sin(t*1.6))
+}
+let lastFrame=-500,lastSize=0,frameKey=0,redraw=true,activeUntil=0
+function wake(hold=1800){activeUntil=performance.now()+hold;redraw=true;if(!frameKey&&!document.hidden)frameKey=requestAnimationFrame(frame)}
+function frame(now){
+ frameKey=0
+ if(document.hidden)return
+ if(reduced.matches&&!redraw)return
+ let speed=(drag||now<activeUntil)?21:40
+ if(!redraw&&now-lastFrame<speed){frameKey=requestAnimationFrame(frame);return}
+ lastFrame=now;redraw=false
+ let t=reduced.matches?0:(now-start)*.001
+ c.globalAlpha=1;c.setTransform(D,0,0,D,0,0)
+ if(prev){
+   let p=reduced.matches?1:smooth((now-change)/620)
+   c.drawImage(prev,0,0,W,H);c.globalAlpha=p;c.drawImage(sceneImage,0,0,W,H);c.globalAlpha=1
+   if(p>=1)prev=null
+ }else c.drawImage(sceneImage,0,0,W,H)
+ for(let i=0;i<glints.length;i++){
+   let q=glints[i],x=q.x*W+sin(t*q.f+q.t)*15,y=(q.y*H-t*q.f*10+H*500)%H
+   c.globalAlpha=.52+.42*sin(t*1.2+q.t)
+   if(i%7===0){blob(c,x,y,9,'#ffda7489');star(c,x,y,q.s*2.35,1)}
+   else dot(c,x,y,q.s*.8,'#fff4bb')
+ }
+ c.globalAlpha=1
+ if(game) {
+   renderGarden(c,now)
+   if(drag&&drag.path)drawTrail(c,drag.path,now)
+   for(let v of ripples){
+      let f=clamp((now-v.t)/800)
+      c.beginPath();c.arc(v.x*W,v.y*H,v.r*.2+v.r*1.34*(1-(1-f)**2),0,TAU);c.strokeStyle='#fff3ca';c.lineWidth=1.85;c.globalAlpha=(1-f)**1.3;c.stroke()
+   }
+   ripples=ripples.filter(v=>now-v.t<800)
+   for(let p of pollen){
+      let f=clamp((now-p.t)/p.life)
+      c.globalAlpha=1-f*f
+      dot(c,p.x*W+p.dx*(1-(1-f)**3),p.y*H+p.dy*(1-(1-f)**3)+47*f*f,p.size*(1-f*.7),p.color)
+   }
+   c.globalAlpha=1;pollen=pollen.filter(p=>now-p.t<p.life)
+   visit(c,now)
+   c.fillStyle=linear(c,0,0,0,H,[[0,'#041927a4'],[.15,'#04192757'],[.28,'#04192700'],[.72,'#04192700'],[.91,'#04192786'],[1,'#041927bc']])
+   c.fillRect(0,0,W,H)
+ }else seed(c,t)
+ if(!reduced.matches)frameKey=requestAnimationFrame(frame)
+}
+function resize(){
+ let b=$('app').getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height)
+ if(w<50||h<50)return
+ if(w===W&&h===H)return
+ W=w;H=h;D=Math.min(2,devicePixelRatio||1,Math.sqrt(1600000/(W*H)))
+ cv.width=Math.round(W*D);cv.height=Math.round(H*D)
+ prev=null;sceneImage=backdrop(tone,!game);wake()
+}
+function transition(next){
+ prev=sceneImage;tone=next;sceneImage=backdrop(tone,!game)
+ change=performance.now();wake()
+}
+let daily='',replaceMode=false,tried=false,exampleIndex=-1,unknown=false,composing=false
+const demos=['怎么又轮到我了？','我今天真开心','我有点累了','现在心里很平静','我有点生气']
+const words=[['委屈',4],['疲惫',3],['生气',13],['不安',2],['难过',4],['想念',10],['平静',6],['开心',15],['期待',16]]
+for(const [word,index] of words){
+ let el=document.createElement('button')
+ el.textContent=word;el.style.setProperty('--c',themes[index][1]);el.addEventListener('click',()=>select(word,index));$('options').append(el)
+}
+function prompt(line){$('prompt').textContent=line}
+function modal(el){
+ for(let d of document.querySelectorAll('dialog[open]'))if(d!==$(el))d.close()
+ if(!$(el).open)$(el).showModal()
+}
+function hideDialog(d){
+ if(!d)return
+ d.close()
+ d.querySelectorAll("input").forEach(i=>i.value='')
+ if(d.id==='card'){inviteTicket++;$('postcard').removeAttribute('src');$('copy').removeAttribute('href');$('copyArea').hidden=true;$('shareURL').value='';$('shareStatus').textContent=''}
+}
+for(let d of document.querySelectorAll('dialog')){
+ d.querySelector('.close').onclick=()=>hideDialog(d)
+ d.addEventListener('cancel',e=>{e.preventDefault();hideDialog(d)})
+ d.addEventListener('click',e=>{
+   let r=d.getBoundingClientRect()
+   if(e.target===d&&(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom))hideDialog(d)
+ })
+}
+function label(){
+ $('source').textContent=(daily?'例句 · '+daily:'这一次')+'　·　'+labels[tone]
+ $('label').textContent=!choice?'随心种一朵':tried?choice:('有点'+choice+'吗？')
+ if(choice&&!tried&&/^(开心|愉快|兴奋|想|有|很|自我|提不|不想|放松|从容|心里|渴望|没有)/.test(choice))$('label').textContent=choice+'吗？'
+ $('edit').textContent=choice?'换个词':'选个词'
+ $('status').classList.remove('replay');void $('status').offsetWidth;$('status').classList.add('replay')
+}
+function firstTap(x,y,t){
+ game=true;session=1;actions=0;stroke=0;sample=false;choice=null;tried=false;daily='';erase=[]
+ $('intro').hidden=true;$('game').hidden=false;$('help').hidden=true;$('end').hidden=false
+ cv.setAttribute('aria-label','点下开花，按住划出花径。回车也能种花。')
+ $('source').textContent='';$('label').textContent='划一笔，种出花径';$('edit').hidden=true;$('again').textContent='写一句'
+ stroke++
+ drag={x,y,ox:x,oy:y,t,path:null,lastX:x,lastY:y,step:clamp(Math.min(W,H)*.087,28,61)}
+ seedPlant(x,y,dimensions().r*.9,t,1)
+ updateUndo();prompt('写一句自己的心情，看看花怎么变色');wake()
+}
+function launch(mood,manual=false){
+ $('edit').hidden=false;$('again').textContent='再写一句'
+ let first=!game
+ if(!first&&replaceMode){
+    choice=mood.word;tried=manual;transition(mood.tone)
+    for(let f of plants)if(f.session===session){f.tone=tone;f.t=performance.now()}
+    label();prompt("这次的颜色，听你的。继续点点或划一笔")
+    return
+ }
+ game=true;session++;actions=0;erase=[];daily=sample||'';tried=manual
+ choice=mood.word;transition(mood.tone)
+ $('intro').hidden=true;$('game').hidden=false;$('help').hidden=true;$('end').hidden=false
+ cv.setAttribute('aria-label','点下落花，按住划出花径。回车也能种花。')
+ label()
+ let {r}=dimensions()
+ let point=first?{x:W*.5,y:H*.49}:{x:W*(.34+.33*(session%2)),y:H*(.36+(session%3)*.12)}
+ stroke++
+ let flower=seedPlant(point.x,point.y,first?r:r*.76,performance.now(),1)
+ flower.type=tone===4?1:tone%4
+ prompt(first?'点点空白处，再开一朵':'新花和旧花可以一起开。试试划一笔')
+ updateUndo()
+ wake(2400)
+}
+function choose(editing){
+ replaceMode=editing
+ $('chooseTitle').textContent=editing?'哪个词更像？':'想选一个词吗？'
+ $('unknownNote').hidden=editing
+ $('ownWord').querySelector('input').value=''
+ modal('choose')
+}
+function select(word,index){
+ hideDialog($('choose'))
+ launch({word,tone:index},true)
+}
+function classify(raw){
+ if(/^[「『“"‘]|^举例|^如果|^假如|我朋友说|^别人说|是(什么|哪种)颜色|怎么配色|联动|表情包|^她跟我说|试着造句|分不清|什么意思/.test(raw))return null
+ let m=inferMood(raw)
+ if(/^(?:我)?(?:刚才|原来|昨晚|之前|昨天|当时|曾经|那时|以前)/.test(raw)&&!/(?:此刻|现在|这会儿)/.test(raw))return null
+ if(/^(?:我)?(不是|没|没有)(?:很|在)?生气[，, ]*(?:我)?(?:只是|是)(?:觉得|有点)?委屈/.test(raw))return {tone:4,word:"委屈"}
+ return m
+}
+function submit(text,asExample=false){
+ let s=text.trim().slice(0,140);if(!s)return
+ for(let d of document.querySelectorAll('dialog[open]'))hideDialog(d)
+ sample=asExample?s:'';replaceMode=false
+ let m=classify(s);if(!m){choose(false);return}
+ launch(m)
+}
+function cancelPlay(){
+ for(let d of document.querySelectorAll('dialog[open]'))hideDialog(d)
+ for(let input of document.querySelectorAll('input'))input.value=''
+ plants=[];pollen=[];trails=[];ripples=[];drag=null;visitor=null;erase=[];session=0;stroke=0;actions=0;choice=null;daily='';sample=false;tried=false;game=false;exampleIndex=-1;seedCount=1
+ composing=false;$('game').hidden=true;$('intro').hidden=false;$('end').hidden=true;$('help').hidden=false;$('source').textContent='';$('label').textContent=''
+ cv.setAttribute('aria-label','点一下，种下一朵花');transition(17)
+}
+function gestureStart(x,y,t){
+ let r=clamp(Math.min(W,H)*(.095+rand()*.068),35,106)
+ stroke++
+ drag={x,y,ox:x,oy:y,t,path:null,lastX:x,lastY:y,step:clamp(r*.72,28,61)}
+ actions++;erase.push(stroke);if(erase.length>24)erase.shift()
+ seedPlant(x,y,r,t,1)
+ if(!visitor||actions<3)prompt('按住划一笔，看看谁会飞来')
+ else{introduceBird([{x:x/W,y:y/H}],t);prompt('再点一朵，让蝴蝶跟过来')}
+ updateUndo();wake()
+}
+function drawPath(x,y,t){
+ let d=drag
+ if(!d)return
+ if(!d.path){
+    if(Math.hypot(x-d.ox,y-d.oy)<12)return
+    d.path={list:[{x:d.ox/W,y:d.oy/H}],t,id:stroke}
+ }
+ if(Math.hypot(x-d.x,y-d.y)<4)return
+ d.path.list.push({x:x/W,y:y/H});d.x=x;d.y=y;d.path.t=t
+ if(d.path.list.length>240)d.path.list=d.path.list.filter((_,i)=>i%2===0||i===d.path.list.length-1)
+ let dist=Math.hypot(x-d.lastX,y-d.lastY)
+ while(dist>d.step){
+    let k=d.step/dist
+    d.lastX=mix(d.lastX,x,k);d.lastY=mix(d.lastY,y,k)
+    seedPlant(d.lastX,d.lastY,d.step*(.48+rand()*.39),t,0)
+    dist-=d.step
+ }
+ wake()
+}
+function gestureEnd(){
+ if(!drag)return
+ if(drag.path){
+    if(!choice&&session===1)$('label').textContent='花间飞来一只蝶';
+    trails.push(drag.path);if(trails.length>8)trails.shift()
+    introduceBird(drag.path.list,performance.now())
+    prompt('蝴蝶沿着花径飞。再画一条吧')
+ }else if(!visitor&&actions>=3){introduceBird(plants.slice(-3),performance.now());prompt('划出一条花径，让蝴蝶跟着飞')}
+ drag=null;wake(3200)
+}
+function updateUndo(){
+ $('undo').hidden=erase.length===0
+}
+function undo(){
+ let prior=erase.pop()
+ if(!prior)return
+ plants=plants.filter(p=>p.id!==prior)
+ trails=trails.filter(p=>p.id!==prior)
+ visitor=null;pollen=[];ripples=[];drag=null;if(!choice&&session===1)$('label').textContent='划一笔，种出花径';actions=Math.max(0,actions-1)
+ updateUndo();prompt("再点一点，或画一条新的花径");wake()
+}
+function picture(){
+ let ratio=Math.min(3,Math.sqrt(2900000/(W*H))),image=layer(W*ratio,H*ratio),g=image.getContext('2d')
+ g.scale(ratio,ratio);g.drawImage(sceneImage,0,0,W,H)
+ renderGarden(g,performance.now(),true);visit(g,performance.now(),true)
+ let url=image.toDataURL('image/png')
+ $('copyArea').hidden=true;$('shareStatus').textContent='';$('postcard').src=url;$('copy').href=url;modal('card')
+}
+const inviteURL='https://mujin-ai.github.io/zhuannian-spectrum/xinhua29.html'
+let inviteTicket=0
+function showCopy(note){
+ $('shareStatus').textContent=note;$('copyArea').hidden=false
+ $('shareURL').value=inviteURL
+ $('copyArea').scrollIntoView({block:'nearest'})
+}
+$('share').onclick=async()=>{
+ const ticket=++inviteTicket
+ if(typeof navigator.share!=='function')return showCopy('复制下面的链接，发给朋友。')
+ try{await navigator.share({url:inviteURL})}
+ catch(e){
+   if(ticket!==inviteTicket||!$('card').open)return
+   if(e.name==='AbortError'){hideDialog($('card'));return}
+   showCopy('此处无法系统分享，可以复制链接。')
+ }
+}
+$('copyURL').onclick=async()=>{
+ const ticket=inviteTicket
+ try{
+   await navigator.clipboard.writeText(inviteURL)
+   if(ticket===inviteTicket)$('shareStatus').textContent='链接已复制。'
+ }catch{
+   if(ticket!==inviteTicket)return
+   showCopy('请长按选中的地址，手动复制。')
+   $('shareURL').focus();$('shareURL').select();$('shareURL').setSelectionRange(0,inviteURL.length)
+ }
+}
+$('shareURL').onclick=()=>{$('shareURL').select()}
+function fromPress(e){
+ let box=cv.getBoundingClientRect()
+ return [clamp(e.clientX-box.left,0,W),clamp(e.clientY-box.top,0,H),performance.now()]
+}
+cv.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||drag)return
+ cv.setPointerCapture(e.pointerId)
+ if(!game){firstTap(...fromPress(e));return}
+ gestureStart(...fromPress(e))
+})
+cv.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;drawPath(...fromPress(e))})
+cv.addEventListener('pointerup',e=>{if(e.isPrimary&&drag){drawPath(...fromPress(e));gestureEnd()}})
+cv.addEventListener('pointercancel',gestureEnd)
+cv.addEventListener('lostpointercapture',gestureEnd)
+cv.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){
+ ev.preventDefault();if(!game){firstTap(W*.5,H*.48,performance.now());gestureEnd();return}
+ gestureStart(W*(.16+rand()*.68),H*(.30+rand()*.4),performance.now());gestureEnd()
+}})
+window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.querySelector('dialog[open]')&&game)cancelPlay()})
+$('help').onclick=()=>modal('guide')
+$('guide').querySelector('.okay').onclick=()=>hideDialog($('guide'))
+$('end').onclick=cancelPlay
+
+$('again').onclick=()=>{
+ let next=demos[(exampleIndex+1)%demos.length]
+ $('otherExample').textContent='点例句试试 · '+next
+ modal('more')
+}
+$('otherExample').onclick=()=>submit(demos[++exampleIndex%demos.length],true)
+$('undo').onclick=undo;$('save').onclick=picture;$('edit').onclick=()=>choose(true)
+$('only').onclick=()=>select(null,game?tone:17)
+for(let f of document.querySelectorAll('form')){
+ let input=f.querySelector('input')
+ input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>composing=false)
+ input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.isComposing||composing||ev.keyCode===229))ev.stopPropagation()})
+ f.addEventListener('submit',ev=>{
+   ev.preventDefault()
+   let s=input.value.trim();if(composing||!s)return
+   input.blur();input.value=''
+   if(f.id==='ownWord'){let m=classify(s);select(Array.from(s).slice(0,6).join(''),m?m.tone:(game?tone:17))}
+   else submit(s)
+ })
+}
+let resizeRequest
+window.addEventListener('resize',()=>{cancelAnimationFrame(resizeRequest);resizeRequest=requestAnimationFrame(resize)})
+window.addEventListener('pagehide',cancelPlay)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frameKey);frameKey=0}else wake()})
+if(reduced.addEventListener)reduced.addEventListener("change",()=>wake())
+resize()
+})()
+
+</script>
+</body></html>
