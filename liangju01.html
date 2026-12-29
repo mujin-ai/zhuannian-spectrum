@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f7f5eb">
+<meta name="description" content="想想上一次你需要人搭把手的时候，让 AI 帮你试做一件小事。">
+<title>学了 AI，我拿它做什么？ · 爱AI美</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1d3b32;--jade:#13574b;--rust:#a84329;--mute:#54665e;--edge:#d9dbca;--paper:#fffefa}
+body{margin:0;background:radial-gradient(ellipse at 96% 12%,#e4efdc88,transparent 64%),#f7f5eb;color:var(--ink);font:18px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:590px;margin:auto;padding:clamp(18px,4.8vw,30px) clamp(16px,5.1vw,32px) max(30px,env(safe-area-inset-bottom))}
+header,.flex{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{font-size:15px;letter-spacing:.04em;color:var(--jade);padding:0 0 15px;border-bottom:1px solid #244d3829}header strong{display:flex;align-items:center;gap:9px}
+header span{font-size:14px;color:var(--mute)}
+.brand{width:25px;height:25px;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,.title{font-family:"Songti SC",STSong,"Noto Serif CJK SC","Songti TC",serif;letter-spacing:.01em}
+h1{font-size:clamp(31px,8.7vw,45px);line-height:1.32}
+h2{font-size:26px;line-height:1.42}
+h3{font-size:19px;font-weight:600}
+h1 em{font-style:normal;color:var(--rust)}
+.hero{position:relative;display:flex;justify-content:space-between;align-items:center;padding:24px 0 14px}
+.hero svg{width:32%;max-width:151px;flex-shrink:0;overflow:visible;pointer-events:none}
+@media(max-width:354px){.hero svg{width:26%}h1{font-size:clamp(26px,8.7vw,32px)}}
+.intro{color:#314e44;font-size:17px;margin-bottom:17px}
+.paper{background:var(--paper);border:1px solid #dddac7;border-radius:19px;box-shadow:0 7px 23px -16px #27381b52;padding:clamp(15px,4.8vw,24px)}
+.paper strong.tag,.tag{font-size:15px;letter-spacing:.05em;display:block;color:var(--rust);font-weight:600;margin-bottom:8px}
+#words{font-size:clamp(18px,4.72vw,21px);line-height:1.7;white-space:pre-line;-webkit-user-select:all;user-select:all}
+button,summary{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{min-height:52px;display:block;width:100%;padding:12px 11px;border-radius:15px;border:1px solid var(--edge);background:#fffef9;color:var(--ink);font-weight:600}
+.primary{background:var(--jade);color:white;border:0;font-size:19px;margin-top:17px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px}
+button:active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible{outline:3px solid #c16a45;outline-offset:4px}
+.hint,.note,.msg{font-size:15px;line-height:1.65;color:var(--mute)}
+.msg:not(:empty){margin-top:11px;background:#eff6eb;border-radius:10px;padding:10px 12px;color:#194938;font-size:16px}
+.hint{text-align:center;margin:12px 0 18px}
+details{border-top:1px solid #d1d7c6}
+summary{display:flex;list-style:none;gap:8px;align-items:center;justify-content:space-between;padding:16px 1px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--jade);font-size:21px}
+details[open]>summary:after{content:"−"}
+.fold{padding:0 0 18px;font-size:17px}
+.fold>p{margin:6px 0 10px}
+.scene{cursor:pointer;text-align:left;padding:16px 17px;position:relative;background:#fff9ec;font-size:19px;line-height:1.56;display:block;margin-top:11px;font-weight:500}
+.scene:nth-of-type(2){background:#e6f0e7}
+.scene small{font-size:15px;display:block;color:#6d4a2b;margin-bottom:6px}
+.scene[aria-expanded=true] span{display:block;animation:show .38s ease-out}
+.scene[aria-expanded=false] span{font-size:16px;color:#34574b}
+#pair{padding:12px 0 0}#pair p{margin-top:8px}
+#return{scroll-margin-top:15px}
+#choices button{font-weight:500;text-align:left;margin-top:8px;padding:12px 16px;font-size:17px}
+#choices button strong{display:block}
+#choices .reset{border:none;color:var(--jade);text-decoration:underline;text-align:center;background:transparent}
+#result{font-size:17px}
+#result:not(:empty){padding:15px 16px;border-left:3px solid #c56b40;background:var(--paper);border-radius:3px 14px 14px 3px;margin:10px 0}
+#result p+p{margin-top:9px}
+#result strong{color:var(--rust)}
+footer{border-top:1px solid #d1d7c6;padding-top:16px}
+footer p+p{margin-top:7px}
+#question{outline:none}
+@keyframes show{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+@media(min-width:630px){main{padding-top:44px}.hero{padding:28px 0 16px}.paper{padding:25px}.intro{font-size:18px}}
+[hidden]{display:none!important}
+#way button{margin-top:9px;font-size:17px;text-align:left;padding:11px 15px;font-weight:500}
+#way button[aria-pressed=true]{background:var(--jade);color:white}
+#tip:not(:empty){margin:12px 0;padding:13px;background:#e2ebdc;border-radius:12px}
+#go{padding:15px;background:var(--paper);border-radius:15px}
+#littleText,#stepText{-webkit-user-select:all;user-select:all}
+#result .nextlink{margin-top:12px;border-color:#478376;color:#104d40}
+@media(max-width:340px){.intro{font-size:16px}.hero{padding:14px 0 10px}.paper{padding:13px}#words{font-size:17px;line-height:1.6}}
+h1{font-size:clamp(26px,8vw,41px)}
+.hero svg{width:28%}
+.hero{padding:28px 0 22px}
+.lead{font-size:clamp(20px,5.55vw,25px);line-height:1.62;background:#fffdf7;border:1px solid #e4decc;padding:19px 21px;border-radius:18px}
+#choose{scroll-margin-top:10px;padding-top:5px}
+#choose button{font-size:19px}
+#choose span{margin-left:9px}
+#choose .other{margin-top:11px;border-color:#b3c7b9;color:var(--jade)}
+#choose button[aria-expanded=true]{border-color:var(--jade);background:var(--jade);color:white}
+#choose:has(button[aria-expanded=true]) button[aria-expanded=false]{color:#37574e;background:#ffffff70;border:1px solid #cedbcf}
+.branch{padding-top:18px}#task{padding-bottom:18px}
+#recall .intro{margin-top:8px}
+#taskWords,#sceneWords{-webkit-user-select:all;user-select:all;font-size:19px;line-height:1.65}
+.after{margin-top:14px}
+#how button{font-size:17px;text-align:left;margin:8px 0;font-weight:500;padding:10px 15px}
+#how button[aria-pressed=true]{background:var(--jade);color:white}
+#record:not(:empty){padding:12px 14px;border-radius:14px;background:#e0ebd9}
+.ticket{border-radius:14px;border:1px dashed #56816b;padding:17px;background:#fffef9;margin:12px 0}
+.ticket label{padding:10px 10px 10px 0;display:inline-flex;gap:8px;align-items:center}
+.ticket input{width:21px;height:21px;accent-color:#14574a}
+.ticket label:has(:checked){text-decoration:line-through;color:#47634b}
+#sceneWords{background:#e7eee2;padding:14px;border-radius:13px;margin-top:12px;font-size:17px}
+@media(max-width:354px){h1{font-size:7.8vw}.lead{padding:13px 16px}.hero{padding:18px 0}.hero svg{width:27%}}
+</style>
+</head>
+<body><main>
+<header><strong><svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5 Q18 4 15 23 Q0 24 2 5" fill="#226556"/><path d="M29 10 Q16 6 16 25 Q30 25 29 10" fill="#7f9f69"/><circle cx="21" cy="4" r="3.3" fill="#c46340"/><path d="M8 13q9 10 8 17" stroke="#f7f5eb" stroke-width="1.3" fill="none"/></svg>爱AI美</strong><span>看见自己 · 体验版</span></header>
+<div class="hero"><h1>学了 AI，<br>我拿它<em>做什么？</em></h1>
+<svg viewBox="0 0 160 130" aria-hidden="true">
+ <ellipse cx="83" cy="113" rx="66" ry="7" fill="#cdd7bb" opacity=".58"/>
+ <g transform="rotate(-12 67 60)"><path d="M19 19Q19 10 28 10H104Q113 10 113 19V77Q113 86 104 86H56L35 100V86H28Q19 86 19 77Z" fill="#f4c890" stroke="#945a35" stroke-width="1.5"/>
+ <path d="M31 40Q31 26 44 26V31Q37 31 37 36H44V47H31ZM49 40Q49 26 62 26V31Q55 31 55 36H62V47H49Z" fill="#9f4125"/>
+ <path d="M31 59h62M31 69H79" fill="none" stroke="#a16439" stroke-width="2.3" stroke-linecap="round"/></g>
+ <g transform="rotate(8 110 84)"><path d="M57 52Q57 43 66 43H141Q150 43 150 52V97Q150 106 141 106H131L134 120L108 106H66Q57 106 57 97Z" stroke="#326156" fill="#fffef8" stroke-width="1.7"/>
+ <path d="M71 60h48M71 71h59M71 82h30" fill="none" stroke="#65917f" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M108 81h11v7q0 11-11 11v-4q6 0 6-5h-6ZM124 81h11v7q0 11-11 11v-4q6 0 6-5h-6Z" fill="#206052"/></g>
+ <path d="M123 12l3 11 10 3-10 3-3 11-3-11-10-3 10-3Z" fill="#c86337"/>
+</svg></div>
+<p class="lead" id="lead">上一次你想“要是有人帮我一下就好了”，那会儿你在忙什么？</p>
+<div id="choose">
+<button class="primary" id="know" aria-controls="task" aria-expanded="false">我想起一件事了 <span aria-hidden="true">→</span></button>
+<button class="other" id="unsure" aria-controls="recall" aria-expanded="false">一时想不起来</button>
+</div>
+<p class="hint" id="privacy">在心里想就行。这里不收你的聊天和答案。</p>
+<section id="task" class="branch" hidden>
+<div class="paper">
+<strong class="tag">带给你常用的 AI</strong>
+<p id="taskWords">先问我一句“最近哪件小事，你想找个人搭把手？”等我说完，用一句话复述，等我确认。然后帮我做出一份现在就能用的小样。一次只问一句，别替我发出去。</p>
+<button class="primary" id="taskCopy">复制这段话</button>
+<div class="msg" id="taskMsg" role="status"></div>
+<p class="note after">发给 AI 后，用你平时说话的方式回答就好。它听错了，可以直接纠正。不用提供姓名、住址和私人记录。</p>
+</div>
+</section>
+<section id="recall" class="branch" hidden>
+<h2>翻翻自己说过的话</h2>
+<p class="intro">回到一段聊过生活小事的 AI 旧对话，发下面这段话。没聊过也可以看看下方的例子。</p>
+
+<div class="paper">
+<strong class="tag">发给我的 AI</strong>
+<p id="words">只看这段聊天，从我说的两件不同的小事里，各摘一句能看出相似做法的原话。避开隐私，别改字。先别解释，只问我“放在一起，你看到了什么？”找不到就说不够，别编。</p>
+<button class="primary" id="copy"><svg width="21" height="22" viewBox="0 0 21 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="12" height="13" rx="2"/><path d="M14 4V3Q14 2 13 2H3Q2 2 2 3V14Q2 15 3 15H4"/></svg><span>复制这段话</span></button>
+<div class="msg" id="copied" role="status"></div>
+</div>
+<p class="hint">不用把聊天发给别人。本页读不到你的对话。</p>
+</section>
+<div id="pairMore" hidden><details id="return"><summary>试过了，核对一下</summary><div class="fold"><h3 tabindex="-1" id="question"></h3><div id="result" aria-live="polite"></div><div id="choices"></div><p class="note">选择只在这次打开的页面里，刷新或关闭就会消失。没有自动回传。</p></div></details>
+<details id="do"><summary>接下来，我能用 AI 做什么？</summary>
+<div class="fold">
+<h3>这会儿，你更想怎样？</h3>
+<div id="way">
+<button data-act="more">有件事，我还想再来一次</button>
+<button data-act="easy">有件事，我想省点力气</button>
+<button data-act="idea">我有主意，就是不会做</button>
+<button data-act="wait">暂时没想好，或想歇歇</button>
+</div>
+<div id="tip" aria-live="polite"></div>
+<div id="go" hidden><p id="stepText">先问我想做哪件小事。等我回答，再和我一起做出一个今天就能试的小样。缺什么只问一句，别列计划，也别替我发布或联系别人。</p><button class="primary" id="copyStep">复制，接着跟 AI 说</button><div class="msg" role="status" id="copiedStep"></div></div></div></details>
+<details id="little"><summary>没有旧对话怎么办？</summary><div class="fold">
+<p>另开一段 AI 对话，从今天的小事聊起。新聊的这一次，先不用来判断自己的习惯。</p>
+<div class="paper"><p id="littleText">先问我，最近哪件小事让我高兴，或让我觉得费劲？等我说完，再问我想多做一点，还是想省点力。一次只问一句，先别给建议。我说不想聊就停。</p><button class="primary" id="copyLittle">复制这段开场白</button><div class="msg" role="status" id="copiedLittle"></div></div>
+</div></details>
+<details id="demo"><summary>两句话放一起，举个例子</summary><div class="fold">
+<p class="note">下面是虚构的两件小事。点一下，看看她当时说了什么。</p>
+<button class="scene" aria-expanded="false"><small>周日 · 一家人聚餐</small><span>翻开第一句 ↗</span></button>
+<button class="scene" aria-expanded="false"><small>周三 · 老同学出游</small><span>翻开第二句 ↗</span></button>
+<div id="pair" hidden><h3>放在一起，你看到了什么？</h3><p>也许她喜欢张罗，也许那两次恰好轮到她。还有别的可能。换成你自己的两句话，意思由你来定。</p></div></div></details>
+
+</div><details id="example"><summary>先看一件做得出来的小事</summary><div class="fold"><p class="note">举个例子，你收到一条群通知。</p>
+<div class="paper" id="story">“周六上午八点半，公园东门集合。记得带水和小板凳。要是下雨，等群里通知。”</div>
+<button id="try" class="primary" aria-expanded="false" aria-controls="sample">把通知变成出门小条</button>
+<div id="sample" hidden><div class="ticket">
+<strong class="tag">周六出门前</strong>
+<p>上午 8 点半 · 公园东门</p>
+<label><input type="checkbox">水</label><label><input type="checkbox">小板凳</label>
+<p class="note">如果下雨，先看群通知。</p>
+</div><p>出门前，带一样，勾一样。想给同学也做一张，把这句话发给自己的 AI。</p>
+<p id="sceneWords">我会给你一段去掉隐私的活动通知。请把时间、地点、要带的东西和临时变动整理成一张出门小条。没写的别猜。</p>
+<button class="primary" id="sceneCopy">复制做小条的问法</button><div class="msg" role="status" id="sceneMsg"></div>
+</div>
+<p class="note">例子预先写好。试自己的通知时，先去掉个人信息，时间地点再对一下原文。</p></div></details>
+<details id="used"><summary>试完了，给自己留个结果</summary>
+<div class="fold"><h3>你走到了哪一步？</h3>
+<div id="how"><button data-done="stuck">我还没想起具体的事</button><button data-done="named">我想到了，还没动手</button><button data-done="did">试做了，还没用上</button><button data-done="help">已经帮我解决了一件事</button><button data-done="skip">今天想停在这里</button></div>
+<p id="record" aria-live="polite"></p><p class="note">你的点选不会发出去，刷新页面就清空。如果愿意让邀请你的人知道，说说走到了哪一步就好，不用交出聊天。</p>
+</div></details>
+<footer class="note"><p>这里只提供问法和示例。真正的回答由你自己使用的 AI 生成，记得回到原话核对。</p><p>不要粘贴别人的聊天、姓名、电话或私密往事。你的 AI 对话仍由你使用的服务处理。</p></footer>
+</main>
+<script>
+'use strict'
+const get=id=>document.getElementById(id)
+function copyAction(button,words,output,success){
+get(button).onclick=async()=>{
+ const t=get(words)
+ try{
+  await navigator.clipboard.writeText(t.textContent)
+  get(output).textContent=success
+ }catch(e){
+  try{const r=document.createRange();r.selectNodeContents(t);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}
+  get(output).textContent='请长按上面的文字，选中整段后点“复制”。回到 AI 对话，粘贴、发送。'
+ }
+}}
+copyAction('copy','words','copied','已复制。回到原来那段 AI 对话，粘贴、发送。看完两句话，再回来核对。')
+copyAction('copyStep','stepText','copiedStep','已复制。回到 AI 对话里粘贴、发送，接下来由你说想做什么。')
+copyAction('copyLittle','littleText','copiedLittle','已复制。在自己的 AI 里开一段新对话，粘贴、发送。只聊愿意说的事。')
+copyAction('taskCopy','taskWords','taskMsg','已复制。打开你常用的 AI，粘贴、发送。它问你的时候，说一件小事就好。')
+copyAction('sceneCopy','sceneWords','sceneMsg','已复制。发给自己的 AI，等它请你提供通知。')
+const pick=(current)=>{
+ for(const [btn,block] of [['know','task'],['unsure','recall']]){
+  const on=block===current
+  get(block).hidden=!on;get(btn).setAttribute('aria-expanded',String(on))
+ }
+ get('pairMore').hidden=current!=='recall';get('privacy').hidden=!!current
+ if(current)get('choose').scrollIntoView({block:'start'})
+}
+get('know').onclick=()=>pick(get('task').hidden?'task':null)
+get('unsure').onclick=()=>pick(get('recall').hidden?'recall':null)
+get('try').onclick=()=>{
+ const open=get('sample').hidden
+ get('sample').hidden=!open;get('try').setAttribute('aria-expanded',String(open));get('try').textContent=open?'收起小条':'把通知变成出门小条'
+ if(open)get('sample').scrollIntoView({block:'nearest'})
+}
+const outcomes={stuck:'没想起来就停一停。有时下次真遇到了麻烦，反倒容易说清。',named:'可以只跟 AI 说一句“我想做这件事，你先听听我的意思”。',did:'先自己用一回。哪里不顺手，就把那一个地方告诉 AI。',help:'如果愿意，把做法留成一句“下次遇到……，我就……”。别人的需要，可以再问问他们。',skip:'好，今天就到这里。不需要补记录。'}
+for(const b of document.querySelectorAll('#how button')){
+ b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+  document.querySelectorAll('#how button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  get('record').textContent=outcomes[b.dataset.done];get('record').scrollIntoView({block:'nearest'})
+ }
+}
+const tips={
+more:'例如，给朋友挑照片很开心，想做一本小相册。可以先让 AI 和你一起给第一张照片配一句话。',
+easy:'例如，每次同学聚会，通知总要改好几遍。可以请 AI 先做个只用填时间、地点的通知样式。',
+idea:'就拿你自己的主意试一次。想做一本食谱，也可以从一道菜的做法开始。',
+wait:'没想好、想休息，都可以停在这里。哪天有了兴趣，再从一件小事开始。'
+}
+for(const b of document.querySelectorAll('#way button')){
+ b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+  document.querySelectorAll('#way button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  get('tip').textContent=tips[b.dataset.act];get('go').hidden=b.dataset.act==='wait';get('copiedStep').textContent=''
+  get('tip').scrollIntoView({block:'nearest'})
+ }
+}
+const scenes=[...document.querySelectorAll('.scene')],examples=['“你们先吃，我把汤端来。”','“你们站好，我来给你们拍。”']
+scenes.forEach((b,i)=>{
+ const v=b.querySelector('span'),first=v.textContent
+ b.onclick=()=>{
+  const on=b.getAttribute('aria-expanded')==='false'
+  b.setAttribute('aria-expanded',String(on));v.textContent=on?examples[i]:first
+  get('pair').hidden=!scenes.every(x=>x.getAttribute('aria-expanded')==='true')
+ }
+})
+const states={
+ a:['回到原聊天，能对上吗？',[['两句都对，确实是两件事','b'],['它找不到两句','few'],['同一件事说了两遍','one'],['有改写、编造或认错人','bad'],['还没来得及核对','later']]],
+ b:['两句摆在一起，感觉怎样？',[['有点意外，以前没留意','c'],['这事我早就知道','old'],['我觉得两件事没关系','no'],['没什么感觉','none'],['AI 先说了它的看法','led']]],
+ c:['先不看 AI 的解释，你能指出是哪两个细节吗？',[['能，是我自己先发现的','new'],['还说不清','maybe'],['AI 先提醒了我','led']]]
+}
+const answers={
+ few:['材料还不够','不用补日记，等哪天刚好又聊到生活小事，再试也行。'],
+ one:['其实只是一件事','一次经历讲了两遍，不能据此说自己总是这样。'],
+ bad:['这次没对上','这两句先不用。把 AI 写错的地方指出来，也可以直接停下。'],
+ later:['还没核对','先到原聊天找一找。只要一句不是自己的原话，这一对就先不用。'],
+ old:['早就知道了','再看一眼也可以到此为止。已经知道的，就照实算。'],
+ no:['两件事不相干','你的判断更重要。没有必要硬找一个共同点。'],
+ none:['没什么感觉','那就停在这里。两句真实的话，也不一定能带来新发现。'],
+ led:['先听到了 AI 的解释','可以保留自己的不同看法。如果想再试，换两件事，先请它只摆原话。'],
+ maybe:['有点意外，还说不清','先让这两句话放一放，不急着下结论。'],
+ new:['自己看到了新细节','再想想，哪一次你做得不一样？如果愿意留一笔，就用自己的话写下“这两回我都……，可有一次我……”。留给自己就好。']
+}
+function show(key,focus){
+ const question=get('question'),items=get('choices'),res=get('result')
+ items.replaceChildren();res.replaceChildren()
+ function option(label,target,reset){
+  const b=document.createElement('button');b.textContent=label
+  b.onclick=()=>show(target,true);if(reset)b.className='reset';items.appendChild(b)
+ }
+ if(states[key]){
+  question.textContent=states[key][0]
+  states[key][1].forEach(([label,next])=>option(label,next))
+ }else{
+  const [label,body]=answers[key];question.textContent=label
+  const p=document.createElement('p');p.textContent=body;res.appendChild(p)
+  const r=document.createElement('p');r.textContent='如果愿意让邀请你的人知道，回一句“'+label+'”就够了，不用发原话。';res.appendChild(r)
+  if(['new','old','none','maybe','no','led'].includes(key)){
+   const jump=document.createElement('button');jump.className='nextlink';jump.textContent='想用 AI 试做一件事'
+   jump.onclick=()=>{get('do').open=true;get('do').scrollIntoView({block:'start'});get('do').querySelector('summary').focus({preventScroll:true})}
+   res.appendChild(jump)
+  }
+ }
+ if(key!=='a')option('重新核对','a',true)
+ if(focus){question.focus({preventScroll:true});get('return').scrollIntoView({block:'start'})}
+}
+show('a',false)
+</script></body></html>
