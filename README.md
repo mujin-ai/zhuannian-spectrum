@@ -1,5 +1,15 @@
 # 情绪与屏幕联动｜转念色谱
 
+## 在沙滩上写字
+
+**[如果这阵浪能带走一个字，你想写什么？](https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html)**
+
+不用告诉任何人。直接写，停两秒，看浪把字带走。笔迹不保存，也不上传。
+
+愿意帮忙试试节奏吗？点右上角的对话图标，选一项，去飞书第 5 题确认后再提交。也可以[只去沙滩玩](https://cunshiguang.cn/shatan)，或[在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=沙滩写字%E3%80%80操作和节奏)。公开区请只聊使用体验，别贴笔迹或个人资料。
+
+---
+
 **[给喜欢的事留一点今天 · 点这里试一试](https://mujin-ai.github.io/zhuannian-spectrum/step.html)**
 
 「等忙完这一阵，我再画画吧。」这句话你也说过吗？点一下，看屏幕怎么回应。可以换个词、换颜色、换一幅画，也可以直接在手机或电脑上画下第一笔。画作想留下就先保存，关掉画纸会清空。

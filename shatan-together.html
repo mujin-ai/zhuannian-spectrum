@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b303d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'sha256-IrB9aqnoFCZTc0k+K9J3H8f8uuGi+IawY+v5BG7xkRY='; script-src 'sha256-WYkNrbSfOltrSWh+5HOYSLuPRuHkiw/5w1ocNbz86v4='; base-uri 'none'; form-action 'none'">
+<title>在沙滩上写字 · 一起来调海浪</title>
+<meta name="description" content="如果这阵浪能带走一个字　你想写什么　不用告诉任何人">
+<meta property="og:title" content="在沙滩上写字">
+<meta property="og:description" content="写字　停两秒　浪来">
+<meta property="og:image" content="https://cunshiguang.cn/shatan-heart-006d1cffa09c.jpg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b303d;color:#fff9e9;font:17px/1.6 system-ui,"PingFang SC",sans-serif}
+iframe{display:block;border:0;height:100%;width:100%}
+button,a{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;text-underline-offset:4px}
+button{border:none;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #eaa244;outline-offset:2px}
+#invite{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;min-width:44px;min-height:44px;padding:7px 10px;border:1px solid #fff8dc99;border-radius:28px;background:#072936db;display:flex;align-items:center;gap:8px;transition:opacity .45s}
+#invite svg{width:22px;height:22px}
+#invite span{font-weight:550;letter-spacing:.04em;padding-right:5px}
+#invite.quiet:not(:focus-visible):not(:hover){opacity:.77}
+#invite.quiet:not(:focus-visible):not(:hover) span{display:none}
+#invite.busy:not(:focus-visible){opacity:0;pointer-events:none}
+dialog{background:#fffbf2;color:#143b42;padding:24px;border:none;width:min(92vw,410px);border-radius:26px;max-height:88dvh;box-shadow:0 15px 90px #08253359}
+dialog::backdrop{background:#09243085}
+h1{font:650 26px/1.4 "Songti SC","STSong",serif;margin:0 0 17px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+#options button{background:#f3e9d8;border:2px solid transparent;border-radius:15px;padding:10px 3px;font-weight:550;min-height:50px}
+#options button[aria-pressed=true]{background:#154453;color:#fff9e9}
+p{margin:12px 0;font-size:16px}
+#go,#back{display:block;text-align:center;text-decoration:none;border-radius:26px;width:100%;padding:11px;font-weight:600}
+#go{background:#154453;color:white}
+#back{margin-top:2px}
+footer{border-top:1px solid #1647552e;padding-top:14px;display:flex;justify-content:space-between;font-size:16px;gap:12px}
+#hint{color:#496164;font-size:15px}
+#help{position:fixed;top:40%;width:100%;text-align:center;padding:20px;background:#0b303d}
+[hidden]{display:none!important}
+@media(max-width:365px){dialog{padding:18px}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#invite{transition:none}}
+</style>
+</head>
+<body>
+<iframe id="sea" src="./shatan06.html" title="在沙滩上写字" referrerpolicy="no-referrer" allowfullscreen></iframe>
+<div id="help" hidden><a href="https://cunshiguang.cn/shatan">直接去沙滩写字</a></div>
+<button id="invite" aria-label="提建议" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18q-1-1-1-3V8q0-4 4-4h10q4 0 4 4v6q0 4-4 4h-6l-5 3v-3z"/><path d="M7 11q2-3 5 0t5 0"/></svg>
+<span>提建议</span></button>
+<dialog id="panel" aria-labelledby="question">
+<h1 id="question">浪来得怎么样</h1>
+<div id="options" role="group" aria-label="选一项或直接去写建议">
+<button aria-pressed="false">来早了</button><button aria-pressed="false">刚刚好</button>
+<button aria-pressed="false">来晚了</button><button aria-pressed="false">没等到浪</button>
+<button aria-pressed="false">没能写</button><button aria-pressed="false">其他想法</button>
+</div>
+<p id="hint" aria-live="polite">不用说写了什么　笔迹留在本页</p>
+<p>去飞书核对第 5 题　提交才送达<br>若未带入可直接填写</p>
+<a id="go" rel="noopener noreferrer" target="_blank">去飞书确认</a>
+<button id="back">继续玩</button>
+<footer><a href="https://cunshiguang.cn/">逛爱AI美</a><a href="https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=沙滩写字　操作和节奏" rel="noopener noreferrer" target="_blank">公开提建议</a></footer>
+</dialog>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),sea=by('sea'),invite=by('invite'),panel=by('panel'),help=by('help');
+const notes=Array.from(document.querySelectorAll('#options button')),form='https://icnctq2bi1yo.feishu.cn/share/base/form/shrcnG7jfFpeuwwWsikvFTQBzSc';
+const answers=['来早了','刚刚好','来晚了','没等到浪','没能写','其他想法'];
+function choose(idx){
+ const u=new URL(form);
+ notes.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
+ const pick=answers[idx];
+ u.searchParams.set('prefill_哪个细节打动了你？','在沙滩上写字　'+(pick||'我的建议'));
+ by('go').href=u.href;
+ by('hint').textContent=pick?'只带上　沙滩写字　'+pick:'不用说写了什么　笔迹留在本页';
+}
+choose(-1);
+notes.forEach((b,i)=>b.onclick=()=>choose(b.getAttribute('aria-pressed')==='true'?-1:i));
+by('back').onclick=()=>panel.close();
+panel.onclick=e=>{const r=panel.getBoundingClientRect();if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))panel.close()};
+invite.onclick=()=>panel.showModal();
+let fade,observer,asked=false;
+function promptFor(ms){clearTimeout(fade);invite.classList.remove('quiet');fade=setTimeout(()=>invite.classList.add('quiet'),ms)}
+panel.onclose=()=>{invite.classList.add('quiet');sea.focus()};
+promptFor(3800);
+let slow=setTimeout(()=>{help.hidden=false},16000);
+function connect(){
+ let beach;try{beach=sea.contentDocument.getElementById('beach')}catch{}
+ if(!beach){help.hidden=false;return}
+ clearTimeout(slow);help.hidden=true;
+ if(observer)observer.disconnect();
+ // Only the activity state is needed. No canvas access, event coordinates or user content.
+ function sync(){
+  const s=beach.dataset.stage;
+  const busy=beach.dataset.scene!=='sand'||['writing','ready','wave'].includes(s);
+  invite.classList.toggle('busy',busy);
+  if(!busy&&s==='empty'&&!asked){asked=true;invite.querySelector('span').textContent='浪来得怎么样';promptFor(7300)}
+ }
+ observer=new MutationObserver(sync);observer.observe(beach,{attributes:true,attributeFilter:['data-stage','data-scene']});sync()
+}
+sea.addEventListener('load',connect);
+if(sea.contentDocument?.getElementById('beach'))connect()
+</script></body></html>

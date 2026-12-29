@@ -2,6 +2,14 @@
 
 [回到项目首页](README.md)　·　[观看演示](https://icnctq2bi1yo.feishu.cn/file/WvL2b3vcHoi1TlxTQuHcJyAQnde)　·　[匿名投稿](https://icnctq2bi1yo.feishu.cn/share/base/form/shrcnG7jfFpeuwwWsikvFTQBzSc)
 
+## 沙滩共创　这阵浪来得合适吗
+
+[直接写一个字](https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html)。字留给自己，我们只想知道浪来得早了、晚了，还是刚刚好。没能写、没等到浪也值得告诉我们。
+
+- 点右上角的对话图标，选一项，或选「其他想法」。点「去飞书确认」会把项目名和所选建议放进网址，在第 5 题预填。没有带入时可以自己写上「沙滩写字」和建议。在飞书点提交才会收到。别的题可跳过。
+- [在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=沙滩写字%E3%80%80操作和节奏)只谈操作、画面和节奏，不要上传截图、笔迹或个人资料。这里的发言及账号对外可见。
+- 想安静地写，可以用[纯体验页](https://cunshiguang.cn/shatan)，没有反馈提示。两种玩法都不保存或上传笔迹。
+
 ## 选一个适合自己的入口
 
 | 你想做的事 | 去哪里 |
