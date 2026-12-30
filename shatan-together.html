@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b303d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'sha256-IrB9aqnoFCZTc0k+K9J3H8f8uuGi+IawY+v5BG7xkRY='; script-src 'sha256-WYkNrbSfOltrSWh+5HOYSLuPRuHkiw/5w1ocNbz86v4='; base-uri 'none'; form-action 'none'">
-<title>在沙滩上写字 · 一起来调海浪</title>
-<meta name="description" content="如果这阵浪能带走一个字　你想写什么　不用告诉任何人">
-<meta property="og:title" content="在沙滩上写字">
-<meta property="og:description" content="写字　停两秒　浪来">
-<meta property="og:image" content="https://cunshiguang.cn/shatan-heart-006d1cffa09c.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'sha256-IrB9aqnoFCZTc0k+K9J3H8f8uuGi+IawY+v5BG7xkRY='; script-src 'sha256-BhHXZ3rHdqLIU4Xuu/G47d8Z6L1WWrUSWMqqeD18SLM='; base-uri 'none'; form-action 'none'">
+<title>浪花橡皮擦 · 一起来调海浪</title>
+<link rel="canonical" href="https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html">
+<meta property="og:url" content="https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html">
+<meta name="description" content="随手写画，停两秒浪花自己来擦。愿意的话，帮我们调一调海浪的节奏。">
+<meta property="og:title" content="浪花橡皮擦">
+<meta property="og:description" content="你写你画　大海来擦　一起调海浪">
+<meta property="og:image" content="https://cunshiguang.cn/shatan-sun-1230.jpg">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0b303d;color:#fff9e9;font:17px/1.6 system-ui,"PingFang SC",sans-serif}
@@ -43,8 +45,8 @@ footer{border-top:1px solid #1647552e;padding-top:14px;display:flex;justify-cont
 </style>
 </head>
 <body>
-<iframe id="sea" src="./shatan06.html" title="在沙滩上写字" referrerpolicy="no-referrer" allowfullscreen></iframe>
-<div id="help" hidden><a href="https://cunshiguang.cn/shatan">直接去沙滩写字</a></div>
+<iframe id="sea" src="./shatan06.html" title="浪花橡皮擦" referrerpolicy="no-referrer" allowfullscreen></iframe>
+<div id="help" hidden><a href="https://cunshiguang.cn/shatan">直接玩浪花橡皮擦</a></div>
 <button id="invite" aria-label="提建议" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18q-1-1-1-3V8q0-4 4-4h10q4 0 4 4v6q0 4-4 4h-6l-5 3v-3z"/><path d="M7 11q2-3 5 0t5 0"/></svg>
 <span>提建议</span></button>
@@ -55,11 +57,11 @@ footer{border-top:1px solid #1647552e;padding-top:14px;display:flex;justify-cont
 <button aria-pressed="false">来晚了</button><button aria-pressed="false">没等到浪</button>
 <button aria-pressed="false">没能写</button><button aria-pressed="false">其他想法</button>
 </div>
-<p id="hint" aria-live="polite">不用说写了什么　笔迹留在本页</p>
+<p id="hint" aria-live="polite">笔迹不保存　也不上传</p>
 <p>去飞书核对第 5 题　提交才送达<br>若未带入可直接填写</p>
 <a id="go" rel="noopener noreferrer" target="_blank">去飞书确认</a>
 <button id="back">继续玩</button>
-<footer><a href="https://cunshiguang.cn/">逛爱AI美</a><a href="https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=沙滩写字　操作和节奏" rel="noopener noreferrer" target="_blank">公开提建议</a></footer>
+<footer><a href="https://cunshiguang.cn/">逛爱AI美</a><a href="https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=浪花橡皮擦　操作和节奏" rel="noopener noreferrer" target="_blank">公开提建议</a></footer>
 </dialog>
 <script>
 'use strict';
@@ -70,9 +72,9 @@ function choose(idx){
  const u=new URL(form);
  notes.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
  const pick=answers[idx];
- u.searchParams.set('prefill_哪个细节打动了你？','在沙滩上写字　'+(pick||'我的建议'));
+ u.searchParams.set('prefill_哪个细节打动了你？','浪花橡皮擦　'+(pick||'我的建议'));
  by('go').href=u.href;
- by('hint').textContent=pick?'只带上　沙滩写字　'+pick:'不用说写了什么　笔迹留在本页';
+ by('hint').textContent=pick?'只带上　浪花橡皮擦　'+pick:'笔迹不保存　也不上传';
 }
 choose(-1);
 notes.forEach((b,i)=>b.onclick=()=>choose(b.getAttribute('aria-pressed')==='true'?-1:i));
@@ -84,9 +86,12 @@ function promptFor(ms){clearTimeout(fade);invite.classList.remove('quiet');fade=
 panel.onclose=()=>{invite.classList.add('quiet');sea.focus()};
 promptFor(3800);
 let slow=setTimeout(()=>{help.hidden=false},16000);
+let attached=null;
 function connect(){
  let beach;try{beach=sea.contentDocument.getElementById('beach')}catch{}
- if(!beach){help.hidden=false;return}
+ if(!beach)return false;
+ if(beach===attached)return true;
+ attached=beach;
  clearTimeout(slow);help.hidden=true;
  if(observer)observer.disconnect();
  // Only the activity state is needed. No canvas access, event coordinates or user content.
@@ -96,8 +101,14 @@ function connect(){
   invite.classList.toggle('busy',busy);
   if(!busy&&s==='empty'&&!asked){asked=true;invite.querySelector('span').textContent='浪来得怎么样';promptFor(7300)}
  }
- observer=new MutationObserver(sync);observer.observe(beach,{attributes:true,attributeFilter:['data-stage','data-scene']});sync()
+ observer=new MutationObserver(sync);observer.observe(beach,{attributes:true,attributeFilter:['data-stage','data-scene']});sync();return true
 }
-sea.addEventListener('load',connect);
-if(sea.contentDocument?.getElementById('beach'))connect()
+// Listen as soon as sand is interactive, even while the optional film is arriving.
+let timer,remaining=160;
+function detect(){
+ if(connect())return;
+ if(--remaining>0)timer=setTimeout(detect,100)
+}
+sea.addEventListener('load',()=>{clearTimeout(timer);if(!connect())help.hidden=false});
+detect()
 </script></body></html>

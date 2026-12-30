@@ -1,12 +1,14 @@
 # 情绪与屏幕联动｜转念色谱
 
-## 在沙滩上写字
+## 浪花橡皮擦
 
-**[如果这阵浪能带走一个字，你想写什么？](https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html)**
+**[你写你画　大海来擦](https://mujin-ai.github.io/zhuannian-spectrum/shatan-together.html)**
 
-不用告诉任何人。直接写，停两秒，看浪把字带走。笔迹不保存，也不上传。
+随手写画，停两秒，浪花自己来擦。等浪退了再写，也可以坐会，听浪。笔迹不保存，也不上传。
 
-愿意帮忙试试节奏吗？点右上角的对话图标，选一项，去飞书第 5 题确认后再提交。也可以[只去沙滩玩](https://cunshiguang.cn/shatan)，或[在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=沙滩写字%E3%80%80操作和节奏)。公开区请只聊使用体验，别贴笔迹或个人资料。
+[直接玩](./shatan06.html)　·　[看完 30 秒演示就能写](https://cunshiguang.cn/shatan-demo)　·　[一起调海浪](./shatan-together.html)
+
+愿意帮忙试试节奏吗？点右上角的对话图标，选一项，去飞书第 5 题确认后再提交。也可以[只去沙滩玩](https://cunshiguang.cn/shatan)，或[在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=浪花橡皮擦%E3%80%80操作和节奏)。公开区请只聊使用体验，别贴笔迹或个人资料。
 
 ---
 
