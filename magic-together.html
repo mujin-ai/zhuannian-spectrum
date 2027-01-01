@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://cunshiguang.cn; style-src 'sha256-oi07wNGdnCd3p7imSsryZ4rKLdD0aLpj2Q8d4lHyWKM='; script-src 'sha256-dXVNIoBUMh8i0blHGVCykwcjZfz9GCCKzJy94mejiAE='; base-uri 'none'; form-action 'none'">
+<title>魔法屏幕共创 · 这束光，浓淡合适吗？</title>
+<meta name="description" content="调一调屏幕边缘的色光，告诉我们哪一层最舒服。">
+<meta name="theme-color" content="#312944">
+<link rel="canonical" href="https://cunshiguang.cn/magic-together">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#50366d;--muted:#645270;--bg:#312944;--light:#f2e5fa;--edge:#dacde6;--paper:#fffbff}
+body{font:17px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;color:var(--ink);background:var(--bg);display:flex;height:100vh;height:100dvh;flex-direction:column}
+iframe{display:block;flex:1;min-height:0;width:100%;border:0;background:var(--bg)}
+nav{flex:none;display:grid;align-items:center;width:min(100%,930px);margin:auto;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:6px max(14px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));color:#fff8eb}
+a,button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-underline-offset:4px}
+button{border:0;background:none}
+nav a{text-decoration:none;gap:4px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav span{font-size:17px;text-align:center;text-wrap:balance}
+nav button{font-size:17px;background:var(--light);color:var(--bg);gap:7px;font-weight:650;border-radius:28px;padding:6px 17px;white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+dialog{width:min(444px,calc(100vw - 24px));border:0;max-height:90vh;max-height:calc(100dvh - 30px);padding:22px 22px 14px;overscroll-behavior:contain;border-radius:25px;color:var(--ink);background:var(--paper);box-shadow:0 18px 100px #10081769}
+dialog::backdrop{background:#1711219c;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+header{display:flex;justify-content:space-between;align-items:center}
+header span{font-weight:600;letter-spacing:.025em}
+#close{font-size:28px;width:44px;margin:-7px -6px -7px auto}
+h1{font:700 26px/1.4 "Songti SC","STSong",serif;letter-spacing:.02em;margin:10px 0 16px}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#choices button{background:var(--light);color:var(--ink);border:2px solid transparent;padding:8px 2px;border-radius:15px;min-height:51px;font-weight:550;font-size:17px}
+#choices button[aria-pressed=true]{background:var(--ink);color:white}
+#choices button[aria-pressed=true]::before{content:"";width:9px;height:5px;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg);margin:-3px 7px 0 0;flex:none}
+p{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+#answer{font-weight:600;color:var(--ink);font-size:16px;min-height:26px}
+#send,#resume{display:flex;width:100%;text-decoration:none;border-radius:26px;min-height:48px;font-weight:650}
+#send{background:var(--ink);color:white;margin-top:15px}#send:focus-visible{outline-color:var(--ink)}
+footer{border-top:1px solid var(--edge);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+footer a{font-size:16px}
+footer p{width:100%;margin-top:0}
+noscript{color:white;padding:8px 15px}
+@media(max-width:475px){nav{gap:7px;padding-inline:12px}nav button{padding-inline:12px;gap:5px;font-size:16px}nav a,nav span{font-size:16px}nav a{gap:1px}nav a svg{width:15px}}
+@media(max-width:383px){nav{gap:4px;padding-inline:8px}nav span{font-size:15px}nav button{padding-inline:9px;font-size:15px}nav button svg{display:none}dialog{padding:17px 14px 12px}h1{font-size:22px}#choices button{font-size:16px}footer a{font-size:15px}}
+@media(max-height:490px){nav{padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px)}nav button{min-height:42px}dialog{width:min(580px,95vw)}#choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<iframe id="experience" title="魔法屏幕 · 直接体验" src="https://cunshiguang.cn/magic" referrerpolicy="no-referrer" allowfullscreen></iframe>
+<nav aria-label="魔法屏幕共创">
+  <a href="https://cunshiguang.cn/" aria-label="回爱AI美乐园"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>乐园</a>
+  <span>色光浓淡合适吗？</span>
+  <button id="invite" aria-haspopup="dialog" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4v-4a3 3 0 0 1-2-3zM8 9h8M8 13h5"/></svg>共创建议</button>
+</nav>
+<dialog id="panel" aria-labelledby="question">
+  <header><span>魔法屏幕共创</span><button id="close" aria-label="关闭">×</button></header>
+  <h1 id="question">这束光，浓淡合适吗？</h1>
+  <div id="choices" role="group" aria-label="选一项，再点一次可取消"><button type="button" aria-pressed="false">光太强了</button>
+<button type="button" aria-pressed="false">光太淡了</button>
+<button type="button" aria-pressed="false">浓淡刚好</button>
+<button type="button" aria-pressed="false">想换配色</button>
+<button type="button" aria-pressed="false">想换幅画</button>
+<button type="button" aria-pressed="false">其他想法</button></div>
+  <p id="answer" aria-live="polite"></p>
+  <p>打开飞书时，项目名和所选建议会填进第 5 题。没带上时可自己写。<strong>在飞书点「提交」才送达。</strong></p>
+  <p>这里不带入你写的心情、照片或试过的颜色。</p>
+  <a id="send" href="https://icnctq2bi1yo.feishu.cn/share/base/form/shrcnG7jfFpeuwwWsikvFTQBzSc" target="_blank" rel="noopener noreferrer">去飞书确认</a>
+  <button id="resume">继续玩</button>
+  <footer>
+    <a href="https://cunshiguang.cn/magic" target="_blank" rel="noopener noreferrer">单独打开体验</a>
+    <a id="issue" href="https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=%E9%AD%94%E6%B3%95%E5%B1%8F%E5%B9%95%E3%80%80%E8%89%B2%E5%85%89%E5%92%8C%E7%94%BB%E9%9D%A2" target="_blank" rel="noopener noreferrer">GitHub 公开提建议</a>
+    <p>公开讨论会显示你的账号和发言，请勿贴私人资料。</p>
+  </footer>
+</dialog>
+<noscript>可以<a href="https://cunshiguang.cn/magic">直接体验</a>，或<a href="https://icnctq2bi1yo.feishu.cn/share/base/form/shrcnG7jfFpeuwwWsikvFTQBzSc">到飞书提建议</a>。</noscript>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const panel=el('panel'),choices=Array.from(el('choices').querySelectorAll('button'));
+const form=new URL(el('send').href),project='魔法屏幕';
+function select(pick){
+  for(const b of choices)b.setAttribute('aria-pressed',String(b===pick));
+  const text=project+'　'+(pick?pick.textContent:'我的建议');
+  form.searchParams.set('prefill_哪个细节打动了你？',text);
+  el('send').href=form.href;
+  el('answer').textContent=pick?'将带入「'+text+'」':'选一项，也可以直接去写。';
+}
+choices.forEach(b=>b.onclick=()=>select(b.getAttribute('aria-pressed')==='true'?null:b));
+select(null);
+el('invite').onclick=()=>{panel.showModal();panel.scrollTop=0};
+el('close').onclick=el('resume').onclick=()=>panel.close();
+panel.addEventListener('click',e=>{
+  const r=panel.getBoundingClientRect();
+  if(e.target===panel&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))panel.close();
+});
+</script>
+</body></html>

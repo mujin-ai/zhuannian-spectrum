@@ -10,6 +10,22 @@
 - [在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=浪花橡皮擦%E3%80%80操作和节奏)只谈操作、画面和节奏，不要上传截图、笔迹或个人资料。这里的发言及账号对外可见。
 - 想安静地写，可以用[纯体验页](https://cunshiguang.cn/shatan)，没有反馈提示。两种玩法都不保存或上传笔迹。
 
+## 魔法屏幕共创　一起调色光
+
+[打开魔法屏幕共创](https://mujin-ai.github.io/zhuannian-spectrum/magic-together.html)。试试同一种颜色的不同深浅，再换幅画。哪一步看着舒服，哪一步想收起？[在 GitHub 公开讨论](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=%E9%AD%94%E6%B3%95%E5%B1%8F%E5%B9%95%E3%80%80%E8%89%B2%E5%85%89%E5%92%8C%E7%94%BB%E9%9D%A2)时，可以只说设备、操作和感受，不用讲自己的经历。
+
+## 洞洞窝共创　一起布置小窝
+
+[打开洞洞窝共创](https://mujin-ai.github.io/zhuannian-spectrum/dongdongwo-together.html)。试试换身份、换宠物，进窝后点「换个姿势」。想让翻身慢一点，或是某个按钮不好找？可以告诉我们第一处想改的细节。[在 GitHub 公开讨论](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=%E6%B4%9E%E6%B4%9E%E7%AA%9D%E3%80%80%E7%9D%A1%E5%A7%BF%E3%80%81%E5%A3%B0%E9%9F%B3%E5%92%8C%E7%8E%A9%E6%B3%95)时，只说玩法。请勿贴照片、私人留言、定制需求或联系方式。
+
+### 从这两个共创页提建议
+
+1. 直接体验，愿意再点底部「共创建议」。选一个方向，也可不选，再点同一项会取消。
+2. 点「去飞书确认」，网址会带项目名和所选建议。未选时带上项目名和「我的建议」。第 5 题可以改写，没带入时请手动写上项目名。最后点「提交」才送达。
+3. 不想送出，可以关掉表单，回原页「继续玩」。小窝的「提个愿望」「定制」与这里分开，私人内容不会自动发到 GitHub 或飞书。
+
+[回爱AI美乐园](https://cunshiguang.cn/)
+
 ## 选一个适合自己的入口
 
 | 你想做的事 | 去哪里 |

@@ -10,6 +10,26 @@
 
 愿意帮忙试试节奏吗？点右上角的对话图标，选一项，去飞书第 5 题确认后再提交。也可以[只去沙滩玩](https://cunshiguang.cn/shatan)，或[在 GitHub 公开提建议](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=浪花橡皮擦%E3%80%80操作和节奏)。公开区请只聊使用体验，别贴笔迹或个人资料。
 
+## 魔法屏幕共创
+
+**[一起调色光](https://mujin-ai.github.io/zhuannian-spectrum/magic-together.html)**
+
+点一个词，试试「浅一点」和「再深一层」。这束光在哪一层让你觉得舒服？也可以说说哪种颜色或画面还想换一换。
+
+[单独体验魔法屏幕](https://cunshiguang.cn/magic)　·　[在 GitHub 公开讨论色光和画面](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=%E9%AD%94%E6%B3%95%E5%B1%8F%E5%B9%95%E3%80%80%E8%89%B2%E5%85%89%E5%92%8C%E7%94%BB%E9%9D%A2)
+
+## 洞洞窝共创
+
+**[一起布置小窝](https://mujin-ai.github.io/zhuannian-spectrum/dongdongwo-together.html)**
+
+大橘是摊开睡自在，还是捂住眼睛更可爱？进窝后试试「换个姿势」，也可以听一会儿夜海。睡姿、声音、按钮，你最想先改哪一处？
+
+[单独体验洞洞窝](https://wo.cunshiguang.cn/)　·　[在 GitHub 公开讨论小窝的玩法](https://github.com/mujin-ai/zhuannian-spectrum/issues/new?title=%E6%B4%9E%E6%B4%9E%E7%AA%9D%E3%80%80%E7%9D%A1%E5%A7%BF%E3%80%81%E5%A3%B0%E9%9F%B3%E5%92%8C%E7%8E%A9%E6%B3%95)
+
+两个共创页都可以先玩。点页面底部的「共创建议」，可选一项，也可以直接去飞书写。打开飞书时，链接只带项目名和所选建议。核对第 5 题，点「提交」才会送达。GitHub 的讨论公开可见，请不要贴个人经历、照片、昵称或联系方式。
+
+[查看共创说明](CONTRIBUTING.md)　·　[逛爱AI美乐园](https://cunshiguang.cn/)
+
 ---
 
 **[给喜欢的事留一点今天 · 点这里试一试](https://mujin-ai.github.io/zhuannian-spectrum/step.html)**
